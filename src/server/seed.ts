@@ -1,0 +1,144 @@
+import "server-only";
+import crypto from "node:crypto";
+import { ASSETS, DEFAULT_RULES, PORTFOLIOS } from "@/data/finals";
+import pack from "@/data/news_pack.json";
+import workbook from "@/data/workbook_extract.json";
+import { hashPassword, randomTeamCode } from "./auth";
+import type { Db, Tx } from "./db";
+
+interface PackEffect {
+  phase: number;
+  story: number;
+  headline: string;
+  asset: string;
+  effect: string;
+  realEvent: string;
+  explanation: string;
+  realMove: string;
+  source: string;
+}
+
+export type NewsPreset = "news_pack" | "workbook";
+
+/** Writes the news of a preset: the stories teams see and the confidential effect of each asset. */
+export async function applyNewsPreset(tx: Db, preset: NewsPreset) {
+  await tx`delete from news_items`;
+  await tx`delete from news_effects`;
+  await tx`delete from news_intros`;
+  const assetId = new Map(ASSETS.map((a) => [a.name, a.id]));
+  if (preset === "news_pack") {
+    for (const ph of [1, 2, 3]) {
+      await tx`insert into news_intros (phase, text) values (${ph}, ${(pack.intros as Record<string, string>)[String(ph)]})`;
+      for (const s of (pack.stories as Record<string, { number: number; headline: string; body: string }[]>)[String(ph)]) {
+        await tx`insert into news_items (phase, number, headline, body, status) values (${ph}, ${s.number}, ${s.headline}, ${s.body}, 'draft')`;
+      }
+    }
+    for (const e of pack.effects as PackEffect[]) {
+      await tx`
+        insert into news_effects (phase, asset_id, effect, story_no, headline, real_event, explanation, real_move, source)
+        values (${e.phase}, ${assetId.get(e.asset)!}, ${(Number(e.effect) / 100).toFixed(6)}, ${e.story}, ${e.headline},
+                ${e.realEvent}, ${e.explanation}, ${e.realMove}, ${e.source})`;
+    }
+  } else {
+    // the News sheet of Round2_Model.xlsx: 1 story per asset, read with the company named
+    const wn = workbook.workbookNews as Record<string, { asset: number; readToTeams: string; effect: string; realEvent: string; when: string; realMove: string; source: string }[]>;
+    for (const ph of [1, 2, 3]) {
+      await tx`insert into news_intros (phase, text) values (${ph}, ${"Read every item carefully. The news does not tell you whether to buy, sell or hold."})`;
+      for (const n of wn[String(ph)]) {
+        const a = ASSETS[n.asset - 1];
+        await tx`insert into news_items (phase, number, headline, body, status) values (${ph}, ${n.asset}, ${`${a.fullName} · ${a.sector}`}, ${n.readToTeams}, 'draft')`;
+        await tx`
+          insert into news_effects (phase, asset_id, effect, story_no, headline, real_event, explanation, real_move, source)
+          values (${ph}, ${n.asset}, ${Number(n.effect).toFixed(6)}, ${n.asset}, ${a.fullName}, ${n.realEvent}, ${`When: ${n.when}`}, ${n.realMove}, ${n.source})`;
+      }
+    }
+  }
+}
+
+/** Puts back the black swan cards of Round2_Model.xlsx (names, read-aloud text, impacts). */
+export async function restoreBlackSwans(tx: Db) {
+  const swans = workbook.blackSwans as Record<string, { name: string | null; readAloud: string | null; realEvent: string | null; source: string | null; impacts: string[] }>;
+  for (const ph of [1, 2, 3]) {
+    const b = swans[String(ph)];
+    await tx`update black_swans set name = ${b.name ?? ""}, read_aloud = ${b.readAloud ?? ""}, real_event = ${b.realEvent ?? ""}, source = ${b.source ?? ""} where phase = ${ph}`;
+    for (let i = 0; i < 10; i++)
+      await tx`insert into black_swan_impacts (phase, asset_id, impact) values (${ph}, ${i + 1}, ${Number(b.impacts[i]).toFixed(6)})
+               on conflict (phase, asset_id) do update set impact = excluded.impact`;
+  }
+}
+
+/** Puts back the rules agreed for the Finals: 15% circuit band, fixed band, 50% and 50% weights, 35% position limit. */
+export async function restoreDefaultRules(tx: Db) {
+  await tx`update app_settings set circuit_pct = ${DEFAULT_RULES.circuitPct}, circuit_base = ${DEFAULT_RULES.circuitBase},
+             news_weight = ${DEFAULT_RULES.newsWeight}, trading_weight = ${DEFAULT_RULES.tradingWeight},
+             min_price_setting_value = ${DEFAULT_RULES.minPriceSettingValue}, position_limit_pct = ${DEFAULT_RULES.positionLimitPct}
+           where id = 1`;
+}
+
+export interface SeedResult {
+  organiser: { username: string; password: string };
+  brokers: { username: string; password: string; desk: string }[];
+  teams: { name: string; code: string; portfolioNo: number }[];
+}
+
+/** Loads the Finals reference data into an empty database. */
+export async function seedDatabase(tx: Tx, opts: { organiserUsername?: string; organiserPassword?: string; brokerPassword?: string } = {}): Promise<SeedResult> {
+  const [{ n }] = await tx`select count(*)::int as n from assets`;
+  if (n > 0) throw new Error("The database already holds data. Use --force to wipe it first.");
+  await tx`insert into app_settings (id, circuit_pct, circuit_base, news_weight, trading_weight, min_price_setting_value, position_limit_pct, starting_value)
+           values (1, ${DEFAULT_RULES.circuitPct}, ${DEFAULT_RULES.circuitBase}, ${DEFAULT_RULES.newsWeight}, ${DEFAULT_RULES.tradingWeight},
+                   ${DEFAULT_RULES.minPriceSettingValue}, ${DEFAULT_RULES.positionLimitPct}, ${DEFAULT_RULES.startingValue})
+           on conflict (id) do nothing`;
+  for (const [code, name] of [["A", "Equity Desk A"], ["B", "Equity Desk B"], ["C", "Commodity Desk"]])
+    await tx`insert into desks (code, name) values (${code}, ${name}) on conflict do nothing`;
+  for (const a of ASSETS) {
+    await tx`insert into assets (id, name, full_name, code, desk, desk_position, sector, quote_unit, units_per_lot, lot_label, phase1_opening, opening_source)
+             values (${a.id}, ${a.name}, ${a.fullName}, ${a.code}, ${a.desk}, ${a.deskPosition}, ${a.sector}, ${a.quoteUnit}, ${a.unitsPerLot},
+                     ${a.lotLabel}, ${a.phase1Opening}, ${a.openingSource})`;
+  }
+  for (const p of PORTFOLIOS) {
+    await tx`insert into portfolios (portfolio_no, cash) values (${p.portfolioNo}, ${p.cash})`;
+    for (let i = 0; i < 10; i++) await tx`insert into portfolio_lots (portfolio_no, asset_id, lots) values (${p.portfolioNo}, ${i + 1}, ${p.lots[i]})`;
+  }
+  for (const ph of [1, 2, 3]) await tx`insert into phases (no) values (${ph})`;
+  const swans = workbook.blackSwans as Record<string, { name: string | null; readAloud: string | null; realEvent: string | null; source: string | null; impacts: string[] }>;
+  for (const ph of [1, 2, 3]) {
+    const b = swans[String(ph)];
+    await tx`insert into black_swans (phase, name, read_aloud, real_event, source) values (${ph}, ${b.name ?? ""}, ${b.readAloud ?? ""}, ${b.realEvent ?? ""}, ${b.source ?? ""})`;
+    for (let i = 0; i < 10; i++) await tx`insert into black_swan_impacts (phase, asset_id, impact) values (${ph}, ${i + 1}, ${Number(b.impacts[i]).toFixed(6)})`;
+  }
+  await applyNewsPreset(tx, "news_pack");
+
+  const pw = () => crypto.randomBytes(9).toString("base64url");
+  const organiser = { username: opts.organiserUsername ?? "organiser", password: opts.organiserPassword ?? pw() };
+  await tx`insert into users (username, display_name, role, password_hash) values (${organiser.username}, ${"Organiser"}, 'organiser', ${hashPassword(organiser.password)})`;
+  const brokers = (["A", "B", "C"] as const).map((d) => ({ username: `desk-${d.toLowerCase()}`, password: opts.brokerPassword ?? pw(), desk: d }));
+  const deskName = { A: "Equity Desk A broker", B: "Equity Desk B broker", C: "Commodity Desk broker" };
+  for (const b of brokers)
+    await tx`insert into users (username, display_name, role, desk, password_hash) values (${b.username}, ${deskName[b.desk]}, 'broker', ${b.desk}, ${hashPassword(b.password)})`;
+
+  // Team 01 holds Portfolio 01 and so on, as in the workbook. Rename the teams after the draw.
+  const taken = new Set<string>();
+  const teams: SeedResult["teams"] = [];
+  for (const p of PORTFOLIOS) {
+    const name = `Team ${String(p.portfolioNo).padStart(2, "0")}`;
+    const code = randomTeamCode(taken);
+    taken.add(code);
+    await tx`insert into teams (name, name_key, portfolio_no, login_code) values (${name}, ${name.toLowerCase()}, ${p.portfolioNo}, ${code})`;
+    teams.push({ name, code, portfolioNo: p.portfolioNo });
+  }
+  await tx`insert into audit_log (actor_kind, actor_name, action, note) values ('system', 'seed', 'database.seeded', 'Finals reference data loaded')`;
+  return { organiser, brokers, teams };
+}
+
+const TABLES = [
+  "audit_log", "price_corrections", "rejected_slips", "trades", "black_swan_impacts", "black_swans", "news_documents",
+  "news_intros", "news_items", "news_effects", "phase_positions", "phase_assets", "phases", "login_attempts", "sessions",
+  "users", "holdings", "teams", "portfolio_lots", "portfolios", "assets", "desks", "app_settings",
+];
+
+/** Drops only this application's tables, never the whole schema (Supabase keeps its own objects there). */
+export async function wipeDatabase(tx: Tx) {
+  for (const t of TABLES) await tx.unsafe(`drop table if exists ${t} cascade`);
+  await tx`drop sequence if exists ledger_seq`;
+}

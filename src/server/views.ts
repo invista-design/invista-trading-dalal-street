@@ -1,0 +1,666 @@
+import "server-only";
+import { D, Dec, ZERO } from "@/lib/engine/decimal";
+import { circuitBand, closePhase, fairnessCheck, lotPrice, portfolioValue, rankTeams } from "@/lib/engine/engine";
+import { DESK_NAMES, DeskCode, Positions } from "@/lib/engine/types";
+import { sql, Db } from "./db";
+import {
+  AssetRow,
+  loadAssets,
+  loadMarket,
+  loadNewsEffects,
+  loadPhasePositions,
+  loadPositionLimits,
+  loadPositions,
+  loadSettings,
+  loadSwan,
+  Settings,
+} from "./market";
+import { ticketLabel } from "./trading";
+
+const s2 = (d: Dec | null | undefined) => (d === null || d === undefined ? null : d.toFixed(2));
+
+/* ---------------- shared market snapshot ---------------- */
+
+export interface MarketAsset {
+  id: number;
+  name: string;
+  code: string;
+  desk: DeskCode;
+  deskName: string;
+  sector: string;
+  quoteUnit: string;
+  unitsPerLot: string;
+  lotLabel: string;
+  opening: string;
+  reference: string;
+  lastTraded: string;
+  lotPrice: string;
+  change: string; // vs phase opening, as a fraction
+  low: string | null;
+  high: string | null;
+  trades: number;
+  lots: number;
+  hitBySwan: boolean;
+  status: string;
+}
+
+async function phaseInfo(db: Db, settings: Settings) {
+  const [p] = await db`select * from phases where no = ${settings.currentPhase}`;
+  const [{ now }] = await db`select now() as now`;
+  const ends = p.ends_at ? new Date(p.ends_at).getTime() : null;
+  const nowMs = new Date(now).getTime();
+  const secondsLeft = p.status === "trading_active" && ends ? Math.max(0, Math.round((ends - nowMs) / 1000)) : p.remaining_seconds ?? null;
+  return {
+    no: settings.currentPhase,
+    status: p.status as string,
+    endsAt: p.ends_at,
+    secondsLeft,
+    serverTime: now,
+  };
+}
+
+/** Prices everyone may see. While the competition is finished, the final prices. */
+export async function marketSnapshot(db: Db = sql) {
+  const settings = await loadSettings(db);
+  const assets = await loadAssets(db);
+  const phase = await phaseInfo(db, settings);
+  const market = await loadMarket(db, settings.currentPhase);
+  const swan = await loadSwan(db, settings.currentPhase);
+  const finished = settings.competitionStatus === "finished";
+  let finalPrices: Record<number, Dec> | null = null;
+  if (finished) {
+    const rows = await db`select asset_id, coalesce(confirmed_next, suggested_next) as p from phase_assets where phase = 3`;
+    finalPrices = Object.fromEntries(rows.map((r) => [r.asset_id, D(r.p)]));
+  }
+  const live: Record<number, Dec> = {};
+  const out: MarketAsset[] = assets.map((a) => {
+    const st = market.assets.get(a.id);
+    const opening = st?.opening ?? a.phase1Opening;
+    const reference = st?.reference ?? opening;
+    const last = finalPrices ? finalPrices[a.id] : st?.running ?? opening;
+    live[a.id] = last;
+    const base = settings.rules.circuitBase === 1 ? reference : last;
+    const band = finished ? null : circuitBand(base, settings.rules.circuitPct);
+    const hit = swan?.status === "fired" && !(swan.impacts[a.id] ?? ZERO).isZero();
+    let status = "No trades yet";
+    if (finished) status = "Final";
+    else if (hit) status = `Black swan ${(swan!.impacts[a.id].toNumber() * 100 > 0 ? "+" : "") + (swan!.impacts[a.id].toNumber() * 100).toFixed(2)}%`;
+    else if ((st?.validTrades ?? 0) > 0) {
+      status = "Trading";
+      if (settings.rules.circuitBase === 1 && band) {
+        if (last.gte(band.high.sub("0.005"))) status = "At upper circuit";
+        else if (last.lte(band.low.add("0.005"))) status = "At lower circuit";
+      }
+    }
+    return {
+      id: a.id,
+      name: a.name,
+      code: a.code,
+      desk: a.desk,
+      deskName: DESK_NAMES[a.desk],
+      sector: a.sector,
+      quoteUnit: a.quoteUnit,
+      unitsPerLot: a.unitsPerLot.toString(),
+      lotLabel: a.lotLabel,
+      opening: opening.toFixed(2),
+      reference: reference.toFixed(2),
+      lastTraded: last.toFixed(2),
+      lotPrice: lotPrice(last, a.unitsPerLot).toFixed(2),
+      change: opening.isZero() ? "0" : last.div(opening).sub(1).toFixed(8),
+      low: band ? band.low.toFixed(2) : null,
+      high: band ? band.high.toFixed(2) : null,
+      trades: st?.validTrades ?? 0,
+      lots: st?.lotsTraded ?? 0,
+      hitBySwan: hit,
+      status,
+    };
+  });
+  return { settings, assets, phase, swan, finished, market: out, livePrices: live };
+}
+
+function swanPublic(swan: Awaited<ReturnType<typeof loadSwan>>, assets: AssetRow[]) {
+  if (!swan || swan.status !== "fired") return null;
+  const hit = assets.filter((a) => !(swan.impacts[a.id] ?? ZERO).isZero());
+  return {
+    phase: swan.phase,
+    name: swan.name,
+    readAloud: swan.readAloud,
+    firedAt: swan.firedAt,
+    hits: hit.map((a) => ({ assetId: a.id, name: a.name, impact: swan.impacts[a.id].toFixed(6) })),
+  };
+}
+
+async function tickerRows(db: Db, showTeams: boolean, limit = 30) {
+  const rows = await db`
+    select t.id, t.phase, t.desk, t.ticket, t.lots, t.price, t.created_at, a.name as asset, b.name as buyer, s.name as seller
+    from trades t join assets a on a.id = t.asset_id join teams b on b.id = t.buyer_id join teams s on s.id = t.seller_id
+    where t.status = 'executed' order by t.seq desc limit ${limit}`;
+  return rows.map((r) => ({
+    id: Number(r.id),
+    ticket: ticketLabel(r.desk, r.phase, r.ticket),
+    asset: r.asset,
+    lots: r.lots,
+    price: r.price,
+    buyer: showTeams ? r.buyer : null,
+    seller: showTeams ? r.seller : null,
+    at: r.created_at,
+  }));
+}
+
+/* ---------------- public market board ---------------- */
+
+export async function boardView() {
+  const snap = await marketSnapshot();
+  const { settings, phase } = snap;
+  return {
+    version: settings.version,
+    eventName: settings.eventName,
+    competitionStatus: settings.competitionStatus,
+    tradingLocked: settings.tradingLocked,
+    circuitPct: settings.rules.circuitPct.toString(),
+    circuitBase: settings.rules.circuitBase,
+    phase,
+    swan: swanPublic(snap.swan, snap.assets),
+    assets: snap.market,
+    ticker: await tickerRows(sql, settings.tickerShowsTeams),
+    leaderboard: settings.leaderboardVisible || snap.finished ? (await leaderboard(sql, snap.livePrices)).map(publicRow) : null,
+  };
+}
+
+/* ---------------- leaderboard ---------------- */
+
+export async function leaderboard(db: Db, livePrices: Record<number, Dec>) {
+  const settings = await loadSettings(db);
+  const assets = await loadAssets(db);
+  const teams = await db`select id, name, portfolio_no, active from teams order by portfolio_no nulls last, id`;
+  const pos = await loadPositions(db);
+  const start = await loadPhasePositions(db, 1, "start");
+  const phaseOpen = async (ph: number) => {
+    const r = await db`select asset_id, opening from phase_assets where phase = ${ph}`;
+    return r.length ? (Object.fromEntries(r.map((x) => [x.asset_id, D(x.opening)])) as Record<number, Dec>) : null;
+  };
+  const open1 = Object.fromEntries(assets.map((a) => [a.id, a.phase1Opening])) as Record<number, Dec>;
+  const [open2, open3] = [await phaseOpen(2), await phaseOpen(3)];
+  const end1 = await loadPhasePositions(db, 1, "end");
+  const end2 = await loadPhasePositions(db, 2, "end");
+  const end3 = await loadPhasePositions(db, 3, "end");
+  const finished = settings.competitionStatus === "finished";
+  const counts = await db`
+    select team, count(*)::int as n from (
+      select buyer_id as team from trades where status = 'executed' union all select seller_id from trades where status = 'executed') x
+    group by team`;
+  const n = new Map(counts.map((c) => [c.team, c.n]));
+  const rows = teams.map((t) => {
+    const p = pos.get(t.id) ?? { cash: ZERO, lots: {} };
+    const live = portfolioValue(p, assets, livePrices);
+    const st = start.get(t.id);
+    const startValue = st ? portfolioValue(st, assets, open1).value : settings.startingValue;
+    const after = (end: Positions, prices: Record<number, Dec> | null) => {
+      const e = end.get(t.id);
+      return e && prices ? portfolioValue(e, assets, prices).value : null;
+    };
+    return {
+      teamId: t.id as number,
+      name: t.name as string,
+      portfolioNo: (t.portfolio_no ?? 999) as number,
+      active: t.active as boolean,
+      value: live.value,
+      cash: live.cash,
+      holdings: live.holdings,
+      startValue,
+      after1: open2 ? after(end1, open2) : null,
+      after2: open3 ? after(end2, open3) : null,
+      final: finished ? after(end3, livePrices) : null,
+      trades: n.get(t.id) ?? 0,
+    };
+  });
+  return rankTeams(rows).map((r) => ({
+    rank: r.rank,
+    teamId: r.teamId,
+    name: r.name,
+    portfolioNo: r.portfolioNo === 999 ? null : r.portfolioNo,
+    active: r.active,
+    value: s2(r.value)!,
+    cash: s2(r.cash)!,
+    holdings: s2(r.holdings)!,
+    startValue: s2(r.startValue)!,
+    change: r.startValue.isZero() ? "0" : r.value.div(r.startValue).sub(1).toFixed(8),
+    profit: s2(r.value.sub(r.startValue))!,
+    after1: s2(r.after1),
+    after2: s2(r.after2),
+    final: s2(r.final),
+    trades: r.trades,
+  }));
+}
+
+type LbRow = Awaited<ReturnType<typeof leaderboard>>[number];
+function publicRow(r: LbRow) {
+  return { rank: r.rank, name: r.name, value: r.value, profit: r.profit, change: r.change };
+}
+
+/* ---------------- team dashboard ---------------- */
+
+const GENERIC_REASON: Record<string, string> = {
+  CIRCUIT: "Price was outside the circuit band",
+  SELLER_LOTS: "Seller did not hold enough lots",
+  BUYER_CASH: "Buyer did not have enough cash",
+  POSITION_LIMIT: "Buyer would go over the position limit",
+  SAME_TEAM: "Buyer and seller were the same team",
+  QUANTITY: "Quantity was not a whole number above 0",
+  PRICE_ZERO: "Price was not above 0",
+  PRICE_DECIMALS: "Price had more than 2 decimals",
+  WRONG_DESK: "Slip was taken to the wrong desk",
+  CLOSED: "Trading was closed",
+  LOCKED: "Transactions were locked",
+  BUYER_UNKNOWN: "Buyer team was not active",
+  SELLER_UNKNOWN: "Seller team was not active",
+};
+
+export async function teamView(teamId: number) {
+  const snap = await marketSnapshot();
+  const { settings, assets, phase } = snap;
+  const [team] = await sql`select id, name, portfolio_no, active from teams where id = ${teamId}`;
+  const pos = (await loadPositions(sql)).get(teamId) ?? { cash: ZERO, lots: {} };
+  const start = (await loadPhasePositions(sql, 1, "start")).get(teamId);
+  const phaseStart = (await loadPhasePositions(sql, settings.currentPhase, "start")).get(teamId);
+  const limits = await loadPositionLimits(sql, assets, settings.rules);
+  const open1 = Object.fromEntries(assets.map((a) => [a.id, a.phase1Opening]));
+  const live = portfolioValue(pos, assets, snap.livePrices);
+  const startValue = start ? portfolioValue(start, assets, open1).value : settings.startingValue;
+  const holdings = assets.map((a) => {
+    const lots = pos.lots[a.id] ?? 0;
+    const lp = lotPrice(snap.livePrices[a.id], a.unitsPerLot);
+    return {
+      assetId: a.id,
+      name: a.name,
+      desk: DESK_NAMES[a.desk],
+      quoteUnit: a.quoteUnit,
+      lotLabel: a.lotLabel,
+      lots,
+      lotsAtPhaseStart: phaseStart?.lots[a.id] ?? lots,
+      price: snap.livePrices[a.id].toFixed(2),
+      lotPrice: lp.toFixed(2),
+      value: lp.mul(lots).toFixed(2),
+      maxLots: limits[a.id],
+      room: Math.max(limits[a.id] - lots, 0),
+    };
+  });
+  const trades = await sql`
+    select t.*, a.name as asset, b.name as buyer, s.name as seller from trades t
+    join assets a on a.id = t.asset_id join teams b on b.id = t.buyer_id join teams s on s.id = t.seller_id
+    where t.buyer_id = ${teamId} or t.seller_id = ${teamId} order by t.seq desc`;
+  const rejected = await sql`
+    select r.id, r.phase, r.code, r.created_at, r.lots, r.price, a.name as asset, b.name as buyer, s.name as seller, r.buyer_id
+    from rejected_slips r left join assets a on a.id = r.asset_id left join teams b on b.id = r.buyer_id left join teams s on s.id = r.seller_id
+    where (r.buyer_id = ${teamId} or r.seller_id = ${teamId}) order by r.id desc limit 50`;
+  const history = [
+    ...trades.map((t) => {
+      const buy = t.buyer_id === teamId;
+      return {
+        key: `t${t.id}`,
+        id: ticketLabel(t.desk, t.phase, t.ticket),
+        phase: t.phase,
+        at: t.created_at,
+        asset: t.asset,
+        side: buy ? "Buy" : "Sell",
+        lots: t.lots,
+        price: t.price,
+        value: t.value,
+        counterparty: buy ? t.seller : t.buyer,
+        cashAfter: buy ? t.buyer_cash_after : t.seller_cash_after,
+        status: t.status === "reversed" ? "Reversed" : "Executed",
+        note: t.status === "reversed" ? "Reversed by the organiser" : t.after_black_swan ? "After the black swan" : "",
+      };
+    }),
+    ...rejected.map((r) => {
+      const buy = r.buyer_id === teamId;
+      return {
+        key: `r${r.id}`,
+        id: "",
+        phase: r.phase,
+        at: r.created_at,
+        asset: r.asset ?? "",
+        side: buy ? "Buy" : "Sell",
+        lots: Number(r.lots) || 0,
+        price: r.price,
+        value: null,
+        counterparty: (buy ? r.seller : r.buyer) ?? "Team not on the list",
+        cashAfter: null,
+        status: "Rejected",
+        note: GENERIC_REASON[r.code] ?? "Slip did not pass the checks",
+      };
+    }),
+  ].sort((x, y) => new Date(y.at).getTime() - new Date(x.at).getTime());
+
+  const news = await publishedNews();
+  const lb = settings.leaderboardVisible || snap.finished ? await leaderboard(sql, snap.livePrices) : null;
+  const myRank = lb?.find((r) => r.teamId === teamId)?.rank ?? null;
+  return {
+    version: settings.version,
+    eventName: settings.eventName,
+    competitionStatus: settings.competitionStatus,
+    tradingLocked: settings.tradingLocked,
+    circuitPct: settings.rules.circuitPct.toString(),
+    team: { id: team.id, name: team.name, portfolioNo: team.portfolio_no, active: team.active },
+    phase,
+    swan: swanPublic(snap.swan, assets),
+    overview: {
+      startValue: startValue.toFixed(2),
+      value: live.value.toFixed(2),
+      cash: live.cash.toFixed(2),
+      holdings: live.holdings.toFixed(2),
+      profit: live.value.sub(startValue).toFixed(2),
+      change: startValue.isZero() ? "0" : live.value.div(startValue).sub(1).toFixed(8),
+      rank: myRank,
+      teams: lb?.length ?? null,
+    },
+    holdings,
+    market: snap.market,
+    history,
+    news,
+    leaderboard: lb ? lb.map(publicRow) : null,
+  };
+}
+
+export async function publishedNews() {
+  const items = await sql`
+    select id, phase, number, headline, body, coalesce(published_at, publish_at) as published_at from news_items
+    where status = 'published' or (status = 'scheduled' and publish_at <= now())
+    order by phase desc, number asc`;
+  const intros = await sql`select phase, text from news_intros`;
+  const docs = await sql`select id, phase, filename, created_at from news_documents where published order by phase desc, id`;
+  const phases = [...new Set([...items.map((i) => i.phase), ...docs.map((d) => d.phase)])].sort((a, b) => b - a);
+  return phases.map((ph) => ({
+    phase: ph,
+    intro: intros.find((i) => i.phase === ph)?.text ?? "",
+    items: items.filter((i) => i.phase === ph).map((i) => ({ id: i.id, number: i.number, headline: i.headline, body: i.body, publishedAt: i.published_at })),
+    documents: docs.filter((d) => d.phase === ph).map((d) => ({ id: d.id, filename: d.filename })),
+  }));
+}
+
+/* ---------------- broker desk ---------------- */
+
+export async function brokerView(desk: DeskCode | null) {
+  const snap = await marketSnapshot();
+  const { settings, assets, phase } = snap;
+  const limits = await loadPositionLimits(sql, assets, settings.rules);
+  const teams = await sql`select id, name, portfolio_no from teams where active order by portfolio_no nulls last, name`;
+  const deskFilter = desk ?? null;
+  const trades = await sql`
+    select t.id, t.phase, t.desk, t.ticket, t.lots, t.price, t.value, t.status, t.after_black_swan, t.created_at, t.entered_by_name,
+           a.name as asset, b.name as buyer, s.name as seller
+    from trades t join assets a on a.id = t.asset_id join teams b on b.id = t.buyer_id join teams s on s.id = t.seller_id
+    where t.phase = ${settings.currentPhase} and (${deskFilter}::char is null or t.desk = ${deskFilter})
+    order by t.seq desc limit 60`;
+  const rejected = await sql`
+    select r.id, r.created_at, r.code, r.message, r.lots, r.price, a.name as asset, b.name as buyer, s.name as seller
+    from rejected_slips r left join assets a on a.id = r.asset_id left join teams b on b.id = r.buyer_id left join teams s on s.id = r.seller_id
+    where r.phase = ${settings.currentPhase} and (${deskFilter}::char is null or r.desk = ${deskFilter})
+    order by r.id desc limit 30`;
+  const swan = await loadSwan(sql, settings.currentPhase);
+  return {
+    version: settings.version,
+    eventName: settings.eventName,
+    competitionStatus: settings.competitionStatus,
+    tradingLocked: settings.tradingLocked,
+    circuitPct: settings.rules.circuitPct.toString(),
+    circuitBase: settings.rules.circuitBase,
+    desk,
+    deskName: desk ? DESK_NAMES[desk] : "All desks",
+    phase,
+    swanArmed: swan?.status === "armed",
+    swan: swanPublic(swan, assets),
+    assets: snap.market
+      .filter((a) => !desk || a.desk === desk)
+      .map((a) => ({ ...a, positionLimit: limits[a.id] })),
+    teams: teams.map((t) => ({ id: t.id, name: t.name, portfolioNo: t.portfolio_no })),
+    tickets: trades.map((t) => ({
+      id: Number(t.id),
+      ticket: ticketLabel(t.desk, t.phase, t.ticket),
+      asset: t.asset,
+      buyer: t.buyer,
+      seller: t.seller,
+      lots: t.lots,
+      price: t.price,
+      value: t.value,
+      status: t.status,
+      afterSwan: t.after_black_swan,
+      at: t.created_at,
+      by: t.entered_by_name,
+    })),
+    rejected: rejected.map((r) => ({ id: Number(r.id), at: r.created_at, message: r.message, asset: r.asset, buyer: r.buyer, seller: r.seller, lots: r.lots, price: r.price })),
+  };
+}
+
+/* ---------------- organiser ---------------- */
+
+export async function adminCore() {
+  const snap = await marketSnapshot();
+  const { settings, assets, phase } = snap;
+  const phases = await sql`select * from phases order by no`;
+  const swans = await sql`select * from black_swans order by phase`;
+  const impacts = await sql`select * from black_swan_impacts order by phase, asset_id`;
+  const lastTickets = await sql`select desk, max(ticket)::int as m, count(*)::int as n from trades where phase = ${settings.currentPhase} group by desk`;
+  const rejectedCount = await sql`select desk, count(*)::int as n from rejected_slips where phase = ${settings.currentPhase} group by desk`;
+  const phaseAssets = await sql`select * from phase_assets order by phase, asset_id`;
+  const news = await loadNewsEffects(sql, settings.currentPhase);
+  const market = await loadMarket(sql, settings.currentPhase);
+  const proposed = market.assets.size ? closePhase(market, { assets, newsEffect: news, settings: settings.rules }) : [];
+  const limits = await loadPositionLimits(sql, assets, settings.rules);
+  const lb = settings.competitionStatus === "setup" ? [] : await leaderboard(sql, snap.livePrices);
+  const teamsRaw = await sql`select id, name, portfolio_no, active, login_code, login_enabled, locked_until from teams order by portfolio_no nulls last, id`;
+  return {
+    version: settings.version,
+    settings: {
+      eventName: settings.eventName,
+      circuitPct: settings.rules.circuitPct.toString(),
+      circuitBase: settings.rules.circuitBase,
+      newsWeight: settings.rules.newsWeight.toString(),
+      tradingWeight: settings.rules.tradingWeight.toString(),
+      minPriceSettingValue: settings.rules.minPriceSettingValue.toFixed(2),
+      positionLimitPct: settings.rules.positionLimitPct.toString(),
+      startingValue: settings.startingValue.toFixed(2),
+      phaseMinutes: settings.phaseMinutes,
+      currentPhase: settings.currentPhase,
+      competitionStatus: settings.competitionStatus,
+      tradingLocked: settings.tradingLocked,
+      leaderboardVisible: settings.leaderboardVisible,
+      tickerShowsTeams: settings.tickerShowsTeams,
+    },
+    phase,
+    phases: phases.map((p) => ({ no: p.no, status: p.status, newsReleasedAt: p.news_released_at, tradingStartedAt: p.trading_started_at, closedAt: p.closed_at, completedAt: p.completed_at })),
+    swans: swans.map((b) => ({
+      phase: b.phase,
+      name: b.name,
+      readAloud: b.read_aloud,
+      realEvent: b.real_event,
+      source: b.source,
+      status: b.status,
+      firedAt: b.fired_at,
+      firedBy: b.fired_by,
+      cutoff: b.status === "fired" ? { A: b.cutoff_a, B: b.cutoff_b, C: b.cutoff_c } : null,
+      impacts: Object.fromEntries(impacts.filter((i) => i.phase === b.phase).map((i) => [i.asset_id, i.impact])),
+    })),
+    desks: (["A", "B", "C"] as DeskCode[]).map((d) => ({
+      code: d,
+      name: DESK_NAMES[d],
+      lastTicket: lastTickets.find((r) => r.desk === d)?.m ?? 0,
+      trades: lastTickets.find((r) => r.desk === d)?.n ?? 0,
+      rejected: rejectedCount.find((r) => r.desk === d)?.n ?? 0,
+    })),
+    market: snap.market.map((m) => ({ ...m, positionLimit: limits[m.id] })),
+    proposed: proposed.map((p) => ({
+      assetId: p.assetId,
+      opening: s2(p.opening),
+      impact: p.impact.toString(),
+      reference: s2(p.reference),
+      lastTraded: s2(p.lastTraded),
+      tradingMove: p.tradingMove.toFixed(8),
+      newsEffect: p.newsEffect.toString(),
+      newsPrice: s2(p.newsPrice),
+      suggestedNext: s2(p.suggestedNext),
+      priceSettingTrades: p.priceSettingTrades,
+    })),
+    phaseAssets: phaseAssets.map((r) => ({
+      phase: r.phase,
+      assetId: r.asset_id,
+      opening: r.opening,
+      reference: r.reference,
+      running: r.running,
+      impact: r.impact,
+      validTrades: r.valid_trades,
+      lotsTraded: r.lots_traded,
+      suggestedNext: r.suggested_next,
+      confirmedNext: r.confirmed_next,
+    })),
+    swan: swanPublic(snap.swan, assets),
+    leaderboard: lb,
+    teams: teamsRaw.map((t) => ({
+      id: t.id,
+      name: t.name,
+      portfolioNo: t.portfolio_no,
+      active: t.active,
+      loginCode: t.login_code,
+      loginEnabled: t.login_enabled,
+      lockedUntil: t.locked_until,
+    })),
+  };
+}
+
+export async function adminTrades(phase: number | null) {
+  const trades = await sql`
+    select t.*, a.name as asset, b.name as buyer, s.name as seller from trades t
+    join assets a on a.id = t.asset_id join teams b on b.id = t.buyer_id join teams s on s.id = t.seller_id
+    where (${phase}::int is null or t.phase = ${phase}) order by t.seq desc`;
+  const rejected = await sql`
+    select r.*, a.name as asset, b.name as buyer, s.name as seller from rejected_slips r
+    left join assets a on a.id = r.asset_id left join teams b on b.id = r.buyer_id left join teams s on s.id = r.seller_id
+    where (${phase}::int is null or r.phase = ${phase}) order by r.id desc limit 500`;
+  const corrections = await sql`select c.*, a.name as asset from price_corrections c join assets a on a.id = c.asset_id order by c.seq desc`;
+  return {
+    trades: trades.map((t) => ({
+      id: Number(t.id),
+      seq: Number(t.seq),
+      ticket: ticketLabel(t.desk, t.phase, t.ticket),
+      phase: t.phase,
+      desk: t.desk,
+      asset: t.asset,
+      buyer: t.buyer,
+      seller: t.seller,
+      lots: t.lots,
+      price: t.price,
+      value: t.value,
+      afterSwan: t.after_black_swan,
+      setsPrice: t.sets_price,
+      status: t.status,
+      buyerCashAfter: t.buyer_cash_after,
+      sellerCashAfter: t.seller_cash_after,
+      by: t.entered_by_name,
+      at: t.created_at,
+      reversedAt: t.reversed_at,
+      reversedBy: t.reversed_by,
+      reversalReason: t.reversal_reason,
+    })),
+    rejected: rejected.map((r) => ({
+      id: Number(r.id),
+      phase: r.phase,
+      desk: r.desk,
+      asset: r.asset,
+      buyer: r.buyer,
+      seller: r.seller,
+      lots: r.lots,
+      price: r.price,
+      code: r.code,
+      message: r.message,
+      by: r.entered_by_name,
+      at: r.created_at,
+    })),
+    corrections: corrections.map((c) => ({ id: Number(c.id), phase: c.phase, asset: c.asset, oldPrice: c.old_price, newPrice: c.new_price, reason: c.reason, by: c.by_name, at: c.created_at })),
+  };
+}
+
+export async function adminSetup() {
+  const settings = await loadSettings(sql);
+  const assets = await loadAssets(sql);
+  const portfolios = await sql`select * from portfolios order by portfolio_no`;
+  const plots = await sql`select * from portfolio_lots`;
+  const effects = await sql`select * from news_effects order by phase, asset_id`;
+  const items = await sql`select * from news_items order by phase, number`;
+  const intros = await sql`select * from news_intros order by phase`;
+  const docs = await sql`select id, phase, filename, published, created_at, length(data) as bytes from news_documents order by phase, id`;
+  const staff = await sql`select id, username, display_name, role, desk, active from users order by role desc, username`;
+  const open1 = Object.fromEntries(assets.map((a) => [a.id, a.phase1Opening]));
+  const limits = await loadPositionLimits(sql, assets, settings.rules);
+  // Fairness Check sheet, with the news effects and black swans as they stand now
+  const startPos: Positions = new Map();
+  for (const p of portfolios) {
+    const lots: Record<number, number> = {};
+    for (const l of plots.filter((x) => x.portfolio_no === p.portfolio_no)) lots[l.asset_id] = l.lots;
+    startPos.set(p.portfolio_no, { cash: D(p.cash), lots });
+  }
+  const imp = await sql`select * from black_swan_impacts`;
+  const impacts: Record<number, Record<number, Dec>> = { 1: {}, 2: {}, 3: {} };
+  for (const i of imp) impacts[i.phase][i.asset_id] = D(i.impact);
+  const news: Record<number, Record<number, Dec>> = { 1: {}, 2: {}, 3: {} };
+  for (const e of effects) news[e.phase][e.asset_id] = D(e.effect);
+  const fair = fairnessCheck({ assets, phase1Opening: open1, impacts, news, newsWeight: settings.rules.newsWeight, start: startPos, baseValue: settings.startingValue });
+  return {
+    assets: assets.map((a) => ({
+      id: a.id,
+      name: a.name,
+      fullName: a.fullName,
+      code: a.code,
+      desk: a.desk,
+      deskName: DESK_NAMES[a.desk],
+      sector: a.sector,
+      quoteUnit: a.quoteUnit,
+      unitsPerLot: a.unitsPerLot.toString(),
+      lotLabel: a.lotLabel,
+      phase1Opening: a.phase1Opening.toFixed(2),
+      lotPrice: lotPrice(a.phase1Opening, a.unitsPerLot).toFixed(2),
+      positionLimit: limits[a.id],
+      limitOverride: a.limitOverride,
+    })),
+    portfolios: portfolios.map((p) => {
+      const pos = startPos.get(p.portfolio_no)!;
+      const v = portfolioValue(pos, assets, open1);
+      return { portfolioNo: p.portfolio_no, cash: p.cash, lots: pos.lots, holdings: v.holdings.toFixed(2), value: v.value.toFixed(2) };
+    }),
+    newsEffects: effects.map((e) => ({
+      phase: e.phase,
+      assetId: e.asset_id,
+      effect: e.effect,
+      storyNo: e.story_no,
+      headline: e.headline,
+      realEvent: e.real_event,
+      explanation: e.explanation,
+      realMove: e.real_move,
+      source: e.source,
+    })),
+    newsItems: items.map((i) => ({ id: i.id, phase: i.phase, number: i.number, headline: i.headline, body: i.body, status: i.status, publishAt: i.publish_at, publishedAt: i.published_at })),
+    intros: intros.map((i) => ({ phase: i.phase, text: i.text })),
+    documents: docs.map((d) => ({ id: d.id, phase: d.phase, filename: d.filename, published: d.published, bytes: d.bytes, at: d.created_at })),
+    staff: staff.map((u) => ({ id: u.id, username: u.username, displayName: u.display_name, role: u.role, desk: u.desk, active: u.active })),
+    fairness: {
+      gaps: fair.gaps.map((g) => ({ gap: g.gap.toFixed(2), pct: g.pct.toFixed(8) })),
+      worstPct: fair.worstPct.toFixed(8),
+      prices: fair.prices.map((p) => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, v.toFixed(2)]))),
+      teams: fair.teams.map((t) => ({ portfolioNo: t.teamId, values: t.values.map((v) => v.toFixed(2)) })),
+    },
+  };
+}
+
+export async function adminAudit(limit = 300) {
+  const rows = await sql`select id, at, actor_kind, actor_name, action, entity, entity_id, before, after, note from audit_log order by id desc limit ${limit}`;
+  return rows.map((r) => ({
+    id: Number(r.id),
+    at: r.at,
+    actor: `${r.actor_name} (${r.actor_kind})`,
+    action: r.action,
+    entity: r.entity,
+    entityId: r.entity_id,
+    before: r.action === "competition.reset" ? "(archive of the run before the reset)" : r.before,
+    after: r.after,
+    note: r.note,
+  }));
+}

@@ -1,0 +1,41 @@
+{
+  "name": "market-mayhem-dalal-street-challenge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Market Mayhem - Dalal Street Challenge: live broker-entered trading competition run by InVista, The Investment Club of IMI Delhi",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx --conditions=react-server scripts/migrate.mts",
+    "db:seed": "tsx --conditions=react-server scripts/seed.mts",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "test": "vitest run",
+    "test:engine": "vitest run tests/engine",
+    "test:e2e": "vitest run tests/e2e"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2",
+    "decimal.js": "10.6.0",
+    "exceljs": "4.4.0",
+    "next": "16.4.6",
+    "postgres": "4.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

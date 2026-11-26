@@ -1,0 +1,5808 @@
+{
+ "slips": {
+  "1": {
+   "A": [
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1507.65",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1114.35",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,114.35 to \u20b91,507.65)",
+     "valid": 0,
+     "sets": 0,
+     "value": "1507.66",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "CANCELLED",
+     "valid": 0,
+     "sets": 0,
+     "value": "1114.34",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1343.51",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "REJECTED: seller holds only 71 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": 4463900,
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8676.5",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17353.04",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1299.07",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "151178.8",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "REJECTED: seller holds only 119 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": 275310,
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "REJECTED: seller holds only 91 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "189801.6",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "151178.8",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "REJECTED: seller holds only 119 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": 275310,
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "REJECTED: seller holds only 91 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "189801.6",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4817.68",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4112.08",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "18066.36",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,680.54 to \u20b92,273.67)",
+     "valid": 0,
+     "sets": 0,
+     "value": "21691.28",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7126.62",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "15036.6",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12850.3",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "REJECTED: price must be above 0",
+     "valid": 0,
+     "sets": 0,
+     "value": 0,
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12186.79",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3559.38",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 79971,
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8785.84",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4444.29",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7725.72",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,680.54 to \u20b92,273.67)",
+     "valid": 0,
+     "sets": 0,
+     "value": "21728.61",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7853.04",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "6080.1",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "105183.25",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "REJECTED: seller holds only 5 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "17831.5",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "149079.33",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4330.62",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "REJECTED: seller holds only 67 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": 4295840,
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "REJECTED: seller holds only 92 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "122709.6",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "REJECTED: seller holds only 1 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "13045.8",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "4434.45",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "6646.02",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9319.05",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12519.36",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 9124,
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3979.4",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8121.12",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5736.4",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5422.84",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14262.4",
+     "after": 0,
+     "base": 1311,
+     "low": "1114.35",
+     "high": "1507.65"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3269.19",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16742.08",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4793.04",
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": 2020160,
+     "after": 0,
+     "base": "1128.2",
+     "low": "958.97",
+     "high": "1297.43"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7680.64",
+     "after": 0,
+     "base": "1977.1",
+     "low": "1680.54",
+     "high": "2273.67"
+    }
+   ],
+   "B": [
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4536.06",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "CANCELLED",
+     "valid": 0,
+     "sets": 0,
+     "value": "3352.74",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b93,352.74 to \u20b94,536.06)",
+     "valid": 0,
+     "sets": 0,
+     "value": "4536.07",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b93,352.74 to \u20b94,536.06)",
+     "valid": 0,
+     "sets": 0,
+     "value": "3352.73",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "23742.56",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12211.86",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "30837.84",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "REJECTED: seller holds only 41 lots of Larsen and Toubro",
+     "valid": 0,
+     "sets": 0,
+     "value": 8418140,
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14677.38",
+     "after": 0,
+     "base": "1773.4",
+     "low": "1507.39",
+     "high": "2039.41"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "19824.55",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4378.68",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "40840.3",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3155.24",
+     "after": 0,
+     "base": "1773.4",
+     "low": "1507.39",
+     "high": "2039.41"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12381.09",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4784.46",
+     "after": 0,
+     "base": "1773.4",
+     "low": "1507.39",
+     "high": "2039.41"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "43614.01",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b92,517.62 to \u20b93,406.19)",
+     "valid": 0,
+     "sets": 0,
+     "value": "21025.8",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3497.5",
+     "after": 0,
+     "base": "1773.4",
+     "low": "1507.39",
+     "high": "2039.41"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "33445.8",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9981.78",
+     "after": 0,
+     "base": "1773.4",
+     "low": "1507.39",
+     "high": "2039.41"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7742.86",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8938.14",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b92,517.62 to \u20b93,406.19)",
+     "valid": 0,
+     "sets": 0,
+     "value": "44690.76",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "32867.56",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "21423.71",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "36008.4",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8667.99",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": "16521.5",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "32027.64",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "40034.52",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "24098.69",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "35570.61",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3171.6",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "15800.58",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "REJECTED: price can have at most 2 decimals",
+     "valid": 0,
+     "sets": 0,
+     "value": "9274.04",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "19999.35",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "15233.05",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b93,352.74 to \u20b94,536.06)",
+     "valid": 0,
+     "sets": 0,
+     "value": "19761.44",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "REJECTED: seller holds only 3 lots of Larsen and Toubro",
+     "valid": 0,
+     "sets": 0,
+     "value": "23630.88",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "REJECTED: seller holds only 60 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": 5281660,
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "32123.2",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "19289.1",
+     "after": 0,
+     "base": "2961.9",
+     "low": "2517.62",
+     "high": "3406.19"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "10838.04",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3989.76",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "11814.27",
+     "after": 0,
+     "base": "3944.4",
+     "low": "3352.74",
+     "high": "4536.06"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1784.4",
+     "after": 0,
+     "base": "1773.4",
+     "low": "1507.39",
+     "high": "2039.41"
+    }
+   ],
+   "C": [
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16471.91",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12174.89",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9121,748.90 to \u20b9164,719.10)",
+     "valid": 0,
+     "sets": 0,
+     "value": "16471.91",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9121,748.90 to \u20b9164,719.10)",
+     "valid": 0,
+     "sets": 0,
+     "value": "12174.89",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "15732.6",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "11628.4",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,162.84 to \u20b91,573.26)",
+     "valid": 0,
+     "sets": 0,
+     "value": "15732.7",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,162.84 to \u20b91,573.26)",
+     "valid": 0,
+     "sets": 0,
+     "value": "11628.3",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "151136.06",
+     "after": 0,
+     "base": 187735,
+     "low": "159574.75",
+     "high": "215895.25"
+    },
+    {
+     "check": "REJECTED: seller holds only 8 lots of Gold",
+     "valid": 0,
+     "sets": 0,
+     "value": "291820.66",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "25421.17",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 14671,
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "36773.53",
+     "after": 0,
+     "base": 187735,
+     "low": "159574.75",
+     "high": "215895.25"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "31776.46",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7472.4",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9159,574.75 to \u20b9215,895.25)",
+     "valid": 0,
+     "sets": 0,
+     "value": "45966.92",
+     "after": 0,
+     "base": 187735,
+     "low": "159574.75",
+     "high": "215895.25"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "25103.8",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "18390.52",
+     "after": 0,
+     "base": 187735,
+     "low": "159574.75",
+     "high": "215895.25"
+    },
+    {
+     "check": "REJECTED: buyer team is not on the team list",
+     "valid": 0,
+     "sets": 0,
+     "value": "13505.53",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16083.98",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14973.3",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14728.75",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13006.1",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9079.12",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12553.03",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "15667.44",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13475.46",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "REJECTED: buyer team is not on the team list",
+     "valid": 0,
+     "sets": 0,
+     "value": "13242.7",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7740.88",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "27469.42",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "CANCELLED",
+     "valid": 0,
+     "sets": 0,
+     "value": "14597.1",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7939.11",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14360.4",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8093.84",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "18427.56",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8324.69",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "25501.38",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b97,109.40 to \u20b99,618.60)",
+     "valid": 0,
+     "sets": 0,
+     "value": "10405.86",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "29165.31",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "REJECTED: seller holds only 9 lots of Silver",
+     "valid": 0,
+     "sets": 0,
+     "value": "605693.2",
+     "after": 0,
+     "base": 187735,
+     "low": "159574.75",
+     "high": "215895.25"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8435.93",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13900.86",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "28847.33",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16992.3",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "25315.18",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "33777.28",
+     "after": 0,
+     "base": 187735,
+     "low": "159574.75",
+     "high": "215895.25"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "18784.76",
+     "after": 0,
+     "base": 187735,
+     "low": "159574.75",
+     "high": "215895.25"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16379.88",
+     "after": 0,
+     "base": 187735,
+     "low": "159574.75",
+     "high": "215895.25"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8206.76",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12172.9",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17412.18",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "15935.1",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14832.72",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7871.36",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "29243.4",
+     "after": 0,
+     "base": "1368.05",
+     "low": "1162.84",
+     "high": "1573.26"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "31279.44",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13376.62",
+     "after": 0,
+     "base": 143234,
+     "low": "121748.9",
+     "high": "164719.1"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17731.68",
+     "after": 0,
+     "base": 8364,
+     "low": "7109.4",
+     "high": "9618.6"
+    }
+   ]
+  },
+  "2": {
+   "A": [
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "4542.92",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4957.72",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5914.48",
+     "after": 0,
+     "base": "1436.14",
+     "low": "1220.72",
+     "high": "1651.56"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "92406.76",
+     "after": 0,
+     "base": "1436.14",
+     "low": "1220.72",
+     "high": "1651.56"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "111839.45",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "22952.16",
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "REJECTED: seller holds only 7 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "9398.48",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7504.44",
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8634.01",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "REJECTED: position limit, a team may hold at most 270 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "85453.07",
+     "after": 0,
+     "base": "1436.14",
+     "low": "1220.72",
+     "high": "1651.56"
+    },
+    {
+     "check": "REJECTED: seller holds only 64 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "153162.06",
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "REJECTED: seller holds only 126 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "148766.8",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "REJECTED: buyer has only \u20b9220,972 cash",
+     "valid": 0,
+     "sets": 0,
+     "value": "294182.7",
+     "after": 0,
+     "base": "1436.14",
+     "low": "1220.72",
+     "high": "1651.56"
+    },
+    {
+     "check": "REJECTED: seller holds only 79 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": 173250,
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "REJECTED: seller holds only 126 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "148766.8",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "REJECTED: buyer has only \u20b9220,972 cash",
+     "valid": 0,
+     "sets": 0,
+     "value": "294182.7",
+     "after": 0,
+     "base": "1436.14",
+     "low": "1220.72",
+     "high": "1651.56"
+    },
+    {
+     "check": "REJECTED: seller holds only 79 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": 173250,
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9202.45",
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "REJECTED: seller holds only 3 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "7834.76",
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7656.12",
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "11227.5",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 13510,
+     "after": 0,
+     "base": "1436.14",
+     "low": "1220.72",
+     "high": "1651.56"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1365.71",
+     "after": 0,
+     "base": "1436.14",
+     "low": "1220.72",
+     "high": "1651.56"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "2035.88",
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8524.56",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "17418.6",
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "REJECTED: buyer team is not on the team list",
+     "valid": 0,
+     "sets": 0,
+     "value": "13830.75",
+     "after": 0,
+     "base": "1436.14",
+     "low": "1220.72",
+     "high": "1651.56"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9488.25",
+     "after": 0,
+     "base": "1110.2",
+     "low": "943.67",
+     "high": "1276.73"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3095.64",
+     "after": 0,
+     "base": "1436.14",
+     "low": "1220.72",
+     "high": "1651.56"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 21508,
+     "after": 0,
+     "base": 1925,
+     "low": "1636.25",
+     "high": "2213.75"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 6093,
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "6684.25",
+     "after": 1,
+     "base": "1350.98",
+     "low": "1148.33",
+     "high": "1553.63"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9887.71 to \u20b91,201.03)",
+     "valid": 0,
+     "sets": 0,
+     "value": "14697.24",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "1015.5",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "6920.41",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "CANCELLED",
+     "valid": 0,
+     "sets": 0,
+     "value": "5090.8",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "21308.43",
+     "after": 1,
+     "base": "1810.85",
+     "low": "1539.22",
+     "high": "2082.48"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "19665.25",
+     "after": 1,
+     "base": "1810.85",
+     "low": "1539.22",
+     "high": "2082.48"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,539.22 to \u20b92,082.48)",
+     "valid": 0,
+     "sets": 0,
+     "value": "17070.88",
+     "after": 1,
+     "base": "1810.85",
+     "low": "1539.22",
+     "high": "2082.48"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 18172,
+     "after": 1,
+     "base": "1810.85",
+     "low": "1539.22",
+     "high": "2082.48"
+    },
+    {
+     "check": "REJECTED: seller holds only 1 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "75915.3",
+     "after": 1,
+     "base": "1350.98",
+     "low": "1148.33",
+     "high": "1553.63"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "11732.7",
+     "after": 1,
+     "base": "1810.85",
+     "low": "1539.22",
+     "high": "2082.48"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "11345.92",
+     "after": 1,
+     "base": "1350.98",
+     "low": "1148.33",
+     "high": "1553.63"
+    },
+    {
+     "check": "REJECTED: price can have at most 2 decimals",
+     "valid": 0,
+     "sets": 0,
+     "value": "9588.62",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3814.29",
+     "after": 1,
+     "base": "1350.98",
+     "low": "1148.33",
+     "high": "1553.63"
+    },
+    {
+     "check": "REJECTED: seller holds only 9 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "17301.36",
+     "after": 1,
+     "base": "1350.98",
+     "low": "1148.33",
+     "high": "1553.63"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3909.24",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13605.12",
+     "after": 1,
+     "base": "1350.98",
+     "low": "1148.33",
+     "high": "1553.63"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3060.06",
+     "after": 1,
+     "base": "1350.98",
+     "low": "1148.33",
+     "high": "1553.63"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3232.35",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "1513.36",
+     "after": 1,
+     "base": "1350.98",
+     "low": "1148.33",
+     "high": "1553.63"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "81055.8",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "4908.2",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "5207.4",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5263.92",
+     "after": 1,
+     "base": "1810.85",
+     "low": "1539.22",
+     "high": "2082.48"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1847.23",
+     "after": 1,
+     "base": "1810.85",
+     "low": "1539.22",
+     "high": "2082.48"
+    },
+    {
+     "check": "REJECTED: seller holds only 10 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "22314.27",
+     "after": 1,
+     "base": "1810.85",
+     "low": "1539.22",
+     "high": "2082.48"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12738.55",
+     "after": 1,
+     "base": "1044.37",
+     "low": "887.71",
+     "high": "1201.03"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "2732.26",
+     "after": 1,
+     "base": "1350.98",
+     "low": "1148.33",
+     "high": "1553.63"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3659.04",
+     "after": 1,
+     "base": "1810.85",
+     "low": "1539.22",
+     "high": "2082.48"
+    }
+   ],
+   "B": [
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17180.55",
+     "after": 0,
+     "base": "1712.22",
+     "low": "1455.39",
+     "high": "1969.05"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3307.5",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": "15495.35",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "35217.72",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12300.96",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12606.3",
+     "after": 0,
+     "base": "4073.38",
+     "low": "3462.37",
+     "high": "4684.39"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "2893.82",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "CANCELLED",
+     "valid": 0,
+     "sets": 0,
+     "value": "43407.36",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "26326.65",
+     "after": 0,
+     "base": "4073.38",
+     "low": "3462.37",
+     "high": "4684.39"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "11438.04",
+     "after": 0,
+     "base": "4073.38",
+     "low": "3462.37",
+     "high": "4684.39"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17904.3",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13933.71",
+     "after": 0,
+     "base": "1712.22",
+     "low": "1455.39",
+     "high": "1969.05"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "21167.16",
+     "after": 0,
+     "base": "1712.22",
+     "low": "1455.39",
+     "high": "1969.05"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": "17466.8",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "REJECTED: seller holds only 1 lots of Sun Pharmaceutical",
+     "valid": 0,
+     "sets": 0,
+     "value": "15095.61",
+     "after": 0,
+     "base": "1712.22",
+     "low": "1455.39",
+     "high": "1969.05"
+    },
+    {
+     "check": "REJECTED: seller holds only 5 lots of Larsen and Toubro",
+     "valid": 0,
+     "sets": 0,
+     "value": "25662.3",
+     "after": 0,
+     "base": "4073.38",
+     "low": "3462.37",
+     "high": "4684.39"
+    },
+    {
+     "check": "REJECTED: seller holds only 1 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": "23472.75",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "22953.5",
+     "after": 0,
+     "base": "4073.38",
+     "low": "3462.37",
+     "high": "4684.39"
+    },
+    {
+     "check": "REJECTED: seller holds only 57 lots of Sun Pharmaceutical",
+     "valid": 0,
+     "sets": 0,
+     "value": "153460.17",
+     "after": 0,
+     "base": "1712.22",
+     "low": "1455.39",
+     "high": "1969.05"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "25710.16",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "31759.6",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "REJECTED: seller holds only 1 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": "12411.52",
+     "after": 0,
+     "base": "3177.23",
+     "low": "2700.65",
+     "high": "3653.81"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "29080.64",
+     "after": 1,
+     "base": "3831.83",
+     "low": "3257.06",
+     "high": "4406.6"
+    },
+    {
+     "check": "REJECTED: seller holds only 1 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": "19396.98",
+     "after": 1,
+     "base": "2988.82",
+     "low": "2540.5",
+     "high": "3437.14"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8500.3",
+     "after": 1,
+     "base": "1610.69",
+     "low": "1369.09",
+     "high": "1852.29"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12842.36",
+     "after": 1,
+     "base": "2988.82",
+     "low": "2540.5",
+     "high": "3437.14"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,369.09 to \u20b91,852.29)",
+     "valid": 0,
+     "sets": 0,
+     "value": "10625.4",
+     "after": 1,
+     "base": "1610.69",
+     "low": "1369.09",
+     "high": "1852.29"
+    },
+    {
+     "check": "REJECTED: price can have at most 2 decimals",
+     "valid": 0,
+     "sets": 0,
+     "value": "7246.83",
+     "after": 1,
+     "base": "1610.69",
+     "low": "1369.09",
+     "high": "1852.29"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3864.01",
+     "after": 1,
+     "base": "3831.83",
+     "low": "3257.06",
+     "high": "4406.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12273.9",
+     "after": 1,
+     "base": "3831.83",
+     "low": "3257.06",
+     "high": "4406.6"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "15856.9",
+     "after": 1,
+     "base": "1610.69",
+     "low": "1369.09",
+     "high": "1852.29"
+    },
+    {
+     "check": "CANCELLED",
+     "valid": 0,
+     "sets": 0,
+     "value": 17748,
+     "after": 1,
+     "base": "2988.82",
+     "low": "2540.5",
+     "high": "3437.14"
+    },
+    {
+     "check": "REJECTED: seller holds only 5 lots of Larsen and Toubro",
+     "valid": 0,
+     "sets": 0,
+     "value": "46084.56",
+     "after": 1,
+     "base": "3831.83",
+     "low": "3257.06",
+     "high": "4406.6"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b92,540.50 to \u20b93,437.14)",
+     "valid": 0,
+     "sets": 0,
+     "value": "3509.89",
+     "after": 1,
+     "base": "2988.82",
+     "low": "2540.5",
+     "high": "3437.14"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14119.6",
+     "after": 1,
+     "base": "2988.82",
+     "low": "2540.5",
+     "high": "3437.14"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3537.78",
+     "after": 1,
+     "base": "1610.69",
+     "low": "1369.09",
+     "high": "1852.29"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12803.04",
+     "after": 1,
+     "base": "3831.83",
+     "low": "3257.06",
+     "high": "4406.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12554.97",
+     "after": 1,
+     "base": "3831.83",
+     "low": "3257.06",
+     "high": "4406.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13409.73",
+     "after": 1,
+     "base": "1610.69",
+     "low": "1369.09",
+     "high": "1852.29"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "18740.26",
+     "after": 1,
+     "base": "1610.69",
+     "low": "1369.09",
+     "high": "1852.29"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16777.35",
+     "after": 1,
+     "base": "2988.82",
+     "low": "2540.5",
+     "high": "3437.14"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b93,257.06 to \u20b94,406.60)",
+     "valid": 0,
+     "sets": 0,
+     "value": "26703.42",
+     "after": 1,
+     "base": "3831.83",
+     "low": "3257.06",
+     "high": "4406.6"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17985.2",
+     "after": 1,
+     "base": "1610.69",
+     "low": "1369.09",
+     "high": "1852.29"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b92,540.50 to \u20b93,437.14)",
+     "valid": 0,
+     "sets": 0,
+     "value": "43056.6",
+     "after": 1,
+     "base": "2988.82",
+     "low": "2540.5",
+     "high": "3437.14"
+    }
+   ],
+   "C": [
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "15130.9",
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "28590.2",
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "40351.26",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16584.11",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "24935.26",
+     "after": 0,
+     "base": "142503.51",
+     "low": "121127.98",
+     "high": "163879.04"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7532.07",
+     "after": 0,
+     "base": "8314.65",
+     "low": "7067.45",
+     "high": "9561.85"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "38819.08",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "40789.03",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7968.29",
+     "after": 0,
+     "base": "8314.65",
+     "low": "7067.45",
+     "high": "9561.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "29253.12",
+     "after": 0,
+     "base": "142503.51",
+     "low": "121127.98",
+     "high": "163879.04"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "37575.09",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "REJECTED: price can have at most 2 decimals",
+     "valid": 0,
+     "sets": 0,
+     "value": "12927.92",
+     "after": 0,
+     "base": "142503.51",
+     "low": "121127.98",
+     "high": "163879.04"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 29765,
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "18951.71",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14057.7",
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13982.3",
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "15176.2",
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "32139.47",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "38290.11",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "REJECTED: seller holds only 10 lots of Copper",
+     "valid": 0,
+     "sets": 0,
+     "value": 476223,
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "REJECTED: seller holds only 6 lots of Silver",
+     "valid": 0,
+     "sets": 0,
+     "value": "1072969.32",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17676.71",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17142.27",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16020.48",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14201.1",
+     "after": 0,
+     "base": "8314.65",
+     "low": "7067.45",
+     "high": "9561.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7935.45",
+     "after": 0,
+     "base": "8314.65",
+     "low": "7067.45",
+     "high": "9561.85"
+    },
+    {
+     "check": "REJECTED: seller holds only 12 lots of Crude Oil",
+     "valid": 0,
+     "sets": 0,
+     "value": "468200.4",
+     "after": 0,
+     "base": "8314.65",
+     "low": "7067.45",
+     "high": "9561.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14170.55",
+     "after": 0,
+     "base": "142503.51",
+     "low": "121127.98",
+     "high": "163879.04"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "40792.68",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 14899,
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,166.45 to \u20b91,578.13)",
+     "valid": 0,
+     "sets": 0,
+     "value": "18623.8",
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16877.78",
+     "after": 0,
+     "base": "8314.65",
+     "low": "7067.45",
+     "high": "9561.85"
+    },
+    {
+     "check": "REJECTED: seller holds only 1 lots of Copper",
+     "valid": 0,
+     "sets": 0,
+     "value": 25917,
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "28916.8",
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "20069.84",
+     "after": 0,
+     "base": "182403.33",
+     "low": "155042.83",
+     "high": "209763.83"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16127.32",
+     "after": 0,
+     "base": "8314.65",
+     "low": "7067.45",
+     "high": "9561.85"
+    },
+    {
+     "check": "REJECTED: seller holds only 1 lots of Crude Oil",
+     "valid": 0,
+     "sets": 0,
+     "value": "16713.62",
+     "after": 0,
+     "base": "8314.65",
+     "low": "7067.45",
+     "high": "9561.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "29586.6",
+     "after": 0,
+     "base": "1372.29",
+     "low": "1166.45",
+     "high": "1578.13"
+    }
+   ]
+  },
+  "3": {
+   "A": [
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 9847,
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "REJECTED: seller holds only 6 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "9503.1",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "REJECTED: seller holds only 2 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "11797.9",
+     "after": 0,
+     "base": "1300.33",
+     "low": "1105.28",
+     "high": "1495.38"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "11795.1",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "10655.55",
+     "after": 0,
+     "base": "1300.33",
+     "low": "1105.28",
+     "high": "1495.38"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17901.09",
+     "after": 0,
+     "base": "1842.19",
+     "low": "1565.86",
+     "high": "2118.52"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "5989.3",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9970.83 to \u20b91,313.47)",
+     "valid": 0,
+     "sets": 0,
+     "value": "1497.33",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9970.83 to \u20b91,313.47)",
+     "valid": 0,
+     "sets": 0,
+     "value": "4819.85",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1695.75",
+     "after": 0,
+     "base": "1842.19",
+     "low": "1565.86",
+     "high": "2118.52"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16165.7",
+     "after": 0,
+     "base": "1842.19",
+     "low": "1565.86",
+     "high": "2118.52"
+    },
+    {
+     "check": "REJECTED: price can have at most 2 decimals",
+     "valid": 0,
+     "sets": 0,
+     "value": "5762.49",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "12838.54",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5591.9",
+     "after": 0,
+     "base": "1300.33",
+     "low": "1105.28",
+     "high": "1495.38"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "10866.24",
+     "after": 0,
+     "base": "1842.19",
+     "low": "1565.86",
+     "high": "2118.52"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "11076.64",
+     "after": 0,
+     "base": "1300.33",
+     "low": "1105.28",
+     "high": "1495.38"
+    },
+    {
+     "check": "REJECTED: seller holds only 4 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "10968.21",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "6655.08",
+     "after": 0,
+     "base": "1300.33",
+     "low": "1105.28",
+     "high": "1495.38"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4130.52",
+     "after": 0,
+     "base": "1842.19",
+     "low": "1565.86",
+     "high": "2118.52"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "17218.17",
+     "after": 0,
+     "base": "1842.19",
+     "low": "1565.86",
+     "high": "2118.52"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8249.65",
+     "after": 0,
+     "base": "1842.19",
+     "low": "1565.86",
+     "high": "2118.52"
+    },
+    {
+     "check": "REJECTED: seller holds only 95 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "148885.28",
+     "after": 0,
+     "base": "1300.33",
+     "low": "1105.28",
+     "high": "1495.38"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "6064.15",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "11825.38",
+     "after": 0,
+     "base": "1842.19",
+     "low": "1565.86",
+     "high": "2118.52"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9970.83 to \u20b91,313.47)",
+     "valid": 0,
+     "sets": 0,
+     "value": "5692.68",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1912.95",
+     "after": 0,
+     "base": "1842.19",
+     "low": "1565.86",
+     "high": "2118.52"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "147602.16",
+     "after": 0,
+     "base": "1142.15",
+     "low": "970.83",
+     "high": "1313.47"
+    },
+    {
+     "check": "REJECTED: buyer has only \u20b9172,479 cash",
+     "valid": 0,
+     "sets": 0,
+     "value": 253461,
+     "after": 0,
+     "base": "1300.33",
+     "low": "1105.28",
+     "high": "1495.38"
+    },
+    {
+     "check": "REJECTED: seller holds only 104 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "194282.1",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "REJECTED: seller holds only 120 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "147602.16",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "REJECTED: buyer has only \u20b9172,479 cash",
+     "valid": 0,
+     "sets": 0,
+     "value": 253461,
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "REJECTED: seller holds only 104 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "194282.1",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "REJECTED: seller holds only 120 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "151914.21",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4141.88",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,649.16 to \u20b92,231.22)",
+     "valid": 0,
+     "sets": 0,
+     "value": "3192.46",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,164.08 to \u20b91,574.94)",
+     "valid": 0,
+     "sets": 0,
+     "value": "1132.76",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13281.6",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "REJECTED: price can have at most 2 decimals",
+     "valid": 0,
+     "sets": 0,
+     "value": "5364.95",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9238.5",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "12753.84",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5478.1",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "REJECTED: seller holds only 6 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "11722.37",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13114.92",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5495.25",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "6023.15",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "22697.62",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "3662.7",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,164.08 to \u20b91,574.94)",
+     "valid": 0,
+     "sets": 0,
+     "value": "2295.78",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "REJECTED: seller holds only 5 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "17490.9",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "REJECTED: position limit, a team may hold at most 270 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": 88270,
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7777.98",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,649.16 to \u20b92,231.22)",
+     "valid": 0,
+     "sets": 0,
+     "value": "16160.2",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "REJECTED: seller holds only 0 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "8403.22",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "REJECTED: seller holds only 9 lots of Hindustan Unilever",
+     "valid": 0,
+     "sets": 0,
+     "value": "97832.9",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "6306.25",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3833.7",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "15564.72",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7938.24",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,022.47 to \u20b91,383.35)",
+     "valid": 0,
+     "sets": 0,
+     "value": "13505.22",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "11473.83",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3317.82",
+     "after": 1,
+     "base": "1940.19",
+     "low": "1649.16",
+     "high": "2231.22"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9349.28",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "1232.88",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "13483.9",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,022.47 to \u20b91,383.35)",
+     "valid": 0,
+     "sets": 0,
+     "value": "6639.15",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "REJECTED: seller holds only 7 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "14226.72",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,022.47 to \u20b91,383.35)",
+     "valid": 0,
+     "sets": 0,
+     "value": "5978.52",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,164.08 to \u20b91,574.94)",
+     "valid": 0,
+     "sets": 0,
+     "value": "13968.36",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "10595.43",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "REJECTED: seller holds only 5 lots of Reliance Industries",
+     "valid": 0,
+     "sets": 0,
+     "value": "13353.56",
+     "after": 1,
+     "base": "1369.51",
+     "low": "1164.08",
+     "high": "1574.94"
+    },
+    {
+     "check": "REJECTED: seller holds only 6 lots of Infosys",
+     "valid": 0,
+     "sets": 0,
+     "value": "12814.67",
+     "after": 1,
+     "base": "1202.91",
+     "low": "1022.47",
+     "high": "1383.35"
+    }
+   ],
+   "B": [
+    {
+     "check": "REJECTED: seller holds only 0 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": "86533.26",
+     "after": 0,
+     "base": "3076.65",
+     "low": "2615.15",
+     "high": "3538.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14877.99",
+     "after": 0,
+     "base": "1761.87",
+     "low": "1497.59",
+     "high": "2026.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "32969.2",
+     "after": 0,
+     "base": "3076.65",
+     "low": "2615.15",
+     "high": "3538.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "33247.5",
+     "after": 0,
+     "base": "3893.46",
+     "low": "3309.44",
+     "high": "4477.48"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "18093.96",
+     "after": 0,
+     "base": "1761.87",
+     "low": "1497.59",
+     "high": "2026.15"
+    },
+    {
+     "check": "REJECTED: seller holds only 24 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": "220485.72",
+     "after": 0,
+     "base": "3076.65",
+     "low": "2615.15",
+     "high": "3538.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3179.48",
+     "after": 0,
+     "base": "3076.65",
+     "low": "2615.15",
+     "high": "3538.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9825.54",
+     "after": 0,
+     "base": "1761.87",
+     "low": "1497.59",
+     "high": "2026.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "37710.36",
+     "after": 0,
+     "base": "3893.46",
+     "low": "3309.44",
+     "high": "4477.48"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b92,615.15 to \u20b93,538.15)",
+     "valid": 0,
+     "sets": 0,
+     "value": "25493.1",
+     "after": 0,
+     "base": "3076.65",
+     "low": "2615.15",
+     "high": "3538.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "1827.24",
+     "after": 0,
+     "base": "1761.87",
+     "low": "1497.59",
+     "high": "2026.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5152.47",
+     "after": 0,
+     "base": "1761.87",
+     "low": "1497.59",
+     "high": "2026.15"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b93,309.44 to \u20b94,477.48)",
+     "valid": 0,
+     "sets": 0,
+     "value": "31425.3",
+     "after": 0,
+     "base": "3893.46",
+     "low": "3309.44",
+     "high": "4477.48"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9281.52",
+     "after": 0,
+     "base": "3076.65",
+     "low": "2615.15",
+     "high": "3538.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "3265.7",
+     "after": 0,
+     "base": "3076.65",
+     "low": "2615.15",
+     "high": "3538.15"
+    },
+    {
+     "check": "REJECTED: Gold is traded at Commodity Desk",
+     "valid": 0,
+     "sets": 0,
+     "value": "2238.16",
+     "after": 0,
+     "base": null,
+     "low": null,
+     "high": null
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16995.42",
+     "after": 1,
+     "base": "3240.33",
+     "low": "2754.28",
+     "high": "3726.38"
+    },
+    {
+     "check": "REJECTED: seller holds only 10 lots of Mahindra and Mahindra",
+     "valid": 0,
+     "sets": 0,
+     "value": "33440.22",
+     "after": 1,
+     "base": "3240.33",
+     "low": "2754.28",
+     "high": "3726.38"
+    },
+    {
+     "check": "CANCELLED",
+     "valid": 0,
+     "sets": 0,
+     "value": "7522.22",
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b92,754.28 to \u20b93,726.38)",
+     "valid": 0,
+     "sets": 0,
+     "value": "5488.06",
+     "after": 1,
+     "base": "3240.33",
+     "low": "2754.28",
+     "high": "3726.38"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "25791.78",
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,577.26 to \u20b92,133.94)",
+     "valid": 0,
+     "sets": 0,
+     "value": "6440.58",
+     "after": 1,
+     "base": "1855.6",
+     "low": "1577.26",
+     "high": "2133.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "10892.4",
+     "after": 1,
+     "base": "1855.6",
+     "low": "1577.26",
+     "high": "2133.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14738.6",
+     "after": 1,
+     "base": "3240.33",
+     "low": "2754.28",
+     "high": "3726.38"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b91,577.26 to \u20b92,133.94)",
+     "valid": 0,
+     "sets": 0,
+     "value": "17308.94",
+     "after": 1,
+     "base": "1855.6",
+     "low": "1577.26",
+     "high": "2133.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5559.78",
+     "after": 1,
+     "base": "1855.6",
+     "low": "1577.26",
+     "high": "2133.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "19153.26",
+     "after": 1,
+     "base": "3240.33",
+     "low": "2754.28",
+     "high": "3726.38"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8249.98",
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    },
+    {
+     "check": "REJECTED: seller holds only 2 lots of Larsen and Toubro",
+     "valid": 0,
+     "sets": 0,
+     "value": 15541,
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "35873.82",
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    },
+    {
+     "check": "REJECTED: price can have at most 2 decimals",
+     "valid": 0,
+     "sets": 0,
+     "value": "16640.49",
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8574.1",
+     "after": 1,
+     "base": "1855.6",
+     "low": "1577.26",
+     "high": "2133.94"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b92,754.28 to \u20b93,726.38)",
+     "valid": 0,
+     "sets": 0,
+     "value": "8144.43",
+     "after": 1,
+     "base": "3240.33",
+     "low": "2754.28",
+     "high": "3726.38"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "5145.96",
+     "after": 1,
+     "base": "1855.6",
+     "low": "1577.26",
+     "high": "2133.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "29369.28",
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "18904.05",
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    },
+    {
+     "check": "REJECTED: seller holds only 5 lots of Sun Pharmaceutical",
+     "valid": 0,
+     "sets": 0,
+     "value": "50191.11",
+     "after": 1,
+     "base": "1855.6",
+     "low": "1577.26",
+     "high": "2133.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "42635.56",
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "33404.04",
+     "after": 1,
+     "base": "3240.33",
+     "low": "2754.28",
+     "high": "3726.38"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "4985.34",
+     "after": 1,
+     "base": "1855.6",
+     "low": "1577.26",
+     "high": "2133.94"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12531.09",
+     "after": 1,
+     "base": "4100.59",
+     "low": "3485.5",
+     "high": "4715.68"
+    }
+   ],
+   "C": [
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "26851.2",
+     "after": 0,
+     "base": "1455.66",
+     "low": "1237.31",
+     "high": "1674.01"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9053.67",
+     "after": 0,
+     "base": 8481,
+     "low": "7208.85",
+     "high": "9753.15"
+    },
+    {
+     "check": "CANCELLED",
+     "valid": 0,
+     "sets": 0,
+     "value": "129864.89",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9117,312.45 to \u20b9158,716.85)",
+     "valid": 0,
+     "sets": 0,
+     "value": "34503.66",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "16451.22",
+     "after": 0,
+     "base": 8481,
+     "low": "7208.85",
+     "high": "9753.15"
+    },
+    {
+     "check": "REJECTED: buyer team is not on the team list",
+     "valid": 0,
+     "sets": 0,
+     "value": "27023.27",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "30918.04",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "39590.35",
+     "after": 0,
+     "base": "184984.34",
+     "low": "157236.69",
+     "high": "212731.99"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9157,236.69 to \u20b9212,731.99)",
+     "valid": 0,
+     "sets": 0,
+     "value": "49487.94",
+     "after": 0,
+     "base": "184984.34",
+     "low": "157236.69",
+     "high": "212731.99"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "27125.4",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14546.4",
+     "after": 0,
+     "base": "1455.66",
+     "low": "1237.31",
+     "high": "1674.01"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8071.99",
+     "after": 0,
+     "base": 8481,
+     "low": "7208.85",
+     "high": "9753.15"
+    },
+    {
+     "check": "REJECTED: seller holds only 11 lots of Gold",
+     "valid": 0,
+     "sets": 0,
+     "value": "318227.29",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14868.32",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14814.3",
+     "after": 0,
+     "base": "1455.66",
+     "low": "1237.31",
+     "high": "1674.01"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "25593.44",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "8670.04",
+     "after": 0,
+     "base": 8481,
+     "low": "7208.85",
+     "high": "9753.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14474.98",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "CANCELLED",
+     "valid": 0,
+     "sets": 0,
+     "value": "235377.52",
+     "after": 0,
+     "base": 8481,
+     "low": "7208.85",
+     "high": "9753.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14088.54",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "14530.18",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": 28039,
+     "after": 0,
+     "base": "1455.66",
+     "low": "1237.31",
+     "high": "1674.01"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "19447.4",
+     "after": 0,
+     "base": "184984.34",
+     "low": "157236.69",
+     "high": "212731.99"
+    },
+    {
+     "check": "REJECTED: buyer and seller are the same team",
+     "valid": 0,
+     "sets": 0,
+     "value": "8294.61",
+     "after": 0,
+     "base": 8481,
+     "low": "7208.85",
+     "high": "9753.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "35135.93",
+     "after": 0,
+     "base": "184984.34",
+     "low": "157236.69",
+     "high": "212731.99"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "12708.39",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "9196.61",
+     "after": 0,
+     "base": 8481,
+     "low": "7208.85",
+     "high": "9753.15"
+    },
+    {
+     "check": "REJECTED: price outside the circuit (\u20b9117,312.45 to \u20b9158,716.85)",
+     "valid": 0,
+     "sets": 0,
+     "value": "15885.49",
+     "after": 0,
+     "base": "138014.65",
+     "low": "117312.45",
+     "high": "158716.85"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7575.81",
+     "after": 0,
+     "base": 8481,
+     "low": "7208.85",
+     "high": "9753.15"
+    },
+    {
+     "check": "OK",
+     "valid": 1,
+     "sets": 1,
+     "value": "7541.31",
+     "after": 0,
+     "base": 8481,
+     "low": "7208.85",
+     "high": "9753.15"
+    }
+   ]
+  }
+ },
+ "phasePrices": {
+  "1": [
+   {
+    "opening": 1311,
+    "impact": 0,
+    "reference": 1311,
+    "validTrades": 16,
+    "lotsTraded": 211,
+    "priceSetting": 16,
+    "lastTraded": "1426.24",
+    "move": "0.0879023646071702",
+    "news": "0.103",
+    "newsPrice": "1446.03",
+    "suggested": "1436.14",
+    "used": "1436.14"
+   },
+   {
+    "opening": "1128.2",
+    "impact": 0,
+    "reference": "1128.2",
+    "validTrades": 11,
+    "lotsTraded": 197,
+    "priceSetting": 11,
+    "lastTraded": "1198.26",
+    "move": "0.0620989186314482",
+    "news": "-0.094",
+    "newsPrice": "1022.15",
+    "suggested": "1110.2",
+    "used": "1110.2"
+   },
+   {
+    "opening": "1977.1",
+    "impact": 0,
+    "reference": "1977.1",
+    "validTrades": 9,
+    "lotsTraded": 49,
+    "priceSetting": 9,
+    "lastTraded": "1920.16",
+    "move": "-0.0287997572201709",
+    "news": "-0.0239",
+    "newsPrice": "1929.85",
+    "suggested": 1925,
+    "used": 1925
+   },
+   {
+    "opening": "1773.4",
+    "impact": 0,
+    "reference": "1773.4",
+    "validTrades": 6,
+    "lotsTraded": 23,
+    "priceSetting": 6,
+    "lastTraded": "1784.4",
+    "move": "0.00620277433179206",
+    "news": "-0.0752",
+    "newsPrice": "1640.04",
+    "suggested": "1712.22",
+    "used": "1712.22"
+   },
+   {
+    "opening": "3944.4",
+    "impact": 0,
+    "reference": "3944.4",
+    "validTrades": 15,
+    "lotsTraded": 77,
+    "priceSetting": 15,
+    "lastTraded": "3938.09",
+    "move": "-0.00159973633505728",
+    "news": "0.067",
+    "newsPrice": "4208.67",
+    "suggested": "4073.38",
+    "used": "4073.38"
+   },
+   {
+    "opening": "2961.9",
+    "impact": 0,
+    "reference": "2961.9",
+    "validTrades": 14,
+    "lotsTraded": 102,
+    "priceSetting": 14,
+    "lastTraded": "3214.85",
+    "move": "0.0854012627029945",
+    "news": "0.06",
+    "newsPrice": "3139.61",
+    "suggested": "3177.23",
+    "used": "3177.23"
+   },
+   {
+    "opening": 143234,
+    "impact": 0,
+    "reference": 143234,
+    "validTrades": 15,
+    "lotsTraded": 23,
+    "priceSetting": 15,
+    "lastTraded": "133766.23",
+    "move": "-0.0661000181521146",
+    "news": "0.0559",
+    "newsPrice": "151240.78",
+    "suggested": "142503.51",
+    "used": "142503.51"
+   },
+   {
+    "opening": 187735,
+    "impact": 0,
+    "reference": 187735,
+    "validTrades": 6,
+    "lotsTraded": 16,
+    "priceSetting": 6,
+    "lastTraded": "163798.79",
+    "move": "-0.127499986683357",
+    "news": "0.0707",
+    "newsPrice": "201007.86",
+    "suggested": "182403.33",
+    "used": "182403.33"
+   },
+   {
+    "opening": 8364,
+    "impact": 0,
+    "reference": 8364,
+    "validTrades": 17,
+    "lotsTraded": 25,
+    "priceSetting": 17,
+    "lastTraded": "8865.84",
+    "move": "0.0600000000000001",
+    "news": "-0.0718",
+    "newsPrice": "7763.46",
+    "suggested": "8314.65",
+    "used": "8314.65"
+   },
+   {
+    "opening": "1368.05",
+    "impact": 0,
+    "reference": "1368.05",
+    "validTrades": 9,
+    "lotsTraded": 11,
+    "priceSetting": 9,
+    "lastTraded": "1462.17",
+    "move": "0.0687986550199189",
+    "news": "-0.0626",
+    "newsPrice": "1282.41",
+    "suggested": "1372.29",
+    "used": "1372.29"
+   }
+  ],
+  "2": [
+   {
+    "opening": "1436.14",
+    "impact": "-0.0593",
+    "reference": "1350.98",
+    "validTrades": 10,
+    "lotsTraded": 115,
+    "priceSetting": 5,
+    "lastTraded": "1366.13",
+    "move": "0.011214081629632",
+    "news": "-0.0862",
+    "newsPrice": "1234.53",
+    "suggested": "1300.33",
+    "used": "1300.33"
+   },
+   {
+    "opening": "1110.2",
+    "impact": "-0.0593",
+    "reference": "1044.37",
+    "validTrades": 9,
+    "lotsTraded": 62,
+    "priceSetting": 4,
+    "lastTraded": "1158.05",
+    "move": "0.108850311671151",
+    "news": "0.0784",
+    "newsPrice": "1126.25",
+    "suggested": "1142.15",
+    "used": "1142.15"
+   },
+   {
+    "opening": 1925,
+    "impact": "-0.0593",
+    "reference": "1810.85",
+    "validTrades": 11,
+    "lotsTraded": 59,
+    "priceSetting": 5,
+    "lastTraded": "1829.52",
+    "move": "0.0103100753789658",
+    "news": "0.0243",
+    "newsPrice": "1854.85",
+    "suggested": "1842.19",
+    "used": "1842.19"
+   },
+   {
+    "opening": "1712.22",
+    "impact": "-0.0593",
+    "reference": "1610.69",
+    "validTrades": 8,
+    "lotsTraded": 67,
+    "priceSetting": 5,
+    "lastTraded": "1798.52",
+    "move": "0.116614618579615",
+    "news": "0.0711",
+    "newsPrice": "1725.21",
+    "suggested": "1761.87",
+    "used": "1761.87"
+   },
+   {
+    "opening": "4073.38",
+    "impact": "-0.0593",
+    "reference": "3831.83",
+    "validTrades": 8,
+    "lotsTraded": 28,
+    "priceSetting": 4,
+    "lastTraded": "4184.99",
+    "move": "0.0921648402982387",
+    "news": "-0.06",
+    "newsPrice": "3601.92",
+    "suggested": "3893.46",
+    "used": "3893.46"
+   },
+   {
+    "opening": "3177.23",
+    "impact": "-0.0593",
+    "reference": "2988.82",
+    "validTrades": 9,
+    "lotsTraded": 44,
+    "priceSetting": 3,
+    "lastTraded": "3355.47",
+    "move": "0.122673831144063",
+    "news": "-0.0639",
+    "newsPrice": "2797.83",
+    "suggested": "3076.65",
+    "used": "3076.65"
+   },
+   {
+    "opening": "142503.51",
+    "impact": 0,
+    "reference": "142503.51",
+    "validTrades": 3,
+    "lotsTraded": 5,
+    "priceSetting": 3,
+    "lastTraded": "141705.49",
+    "move": "-0.00560000241397574",
+    "news": "-0.0574",
+    "newsPrice": "134323.81",
+    "suggested": "138014.65",
+    "used": "138014.65"
+   },
+   {
+    "opening": "182403.33",
+    "impact": 0,
+    "reference": "182403.33",
+    "validTrades": 12,
+    "lotsTraded": 18,
+    "priceSetting": 12,
+    "lastTraded": "200698.38",
+    "move": "0.100299978076058",
+    "news": "-0.072",
+    "newsPrice": "169270.29",
+    "suggested": "184984.34",
+    "used": "184984.34"
+   },
+   {
+    "opening": "8314.65",
+    "impact": 0,
+    "reference": "8314.65",
+    "validTrades": 6,
+    "lotsTraded": 9,
+    "priceSetting": 6,
+    "lastTraded": "8063.66",
+    "move": "-0.030186478083864",
+    "news": "0.0702",
+    "newsPrice": "8898.34",
+    "suggested": 8481,
+    "used": 8481
+   },
+   {
+    "opening": "1372.29",
+    "impact": 0,
+    "reference": "1372.29",
+    "validTrades": 9,
+    "lotsTraded": 13,
+    "priceSetting": 9,
+    "lastTraded": "1479.33",
+    "move": "0.078001005618346",
+    "news": "0.0435",
+    "newsPrice": "1431.98",
+    "suggested": "1455.66",
+    "used": "1455.66"
+   }
+  ],
+  "3": [
+   {
+    "opening": "1300.33",
+    "impact": "0.0532",
+    "reference": "1369.51",
+    "validTrades": 11,
+    "lotsTraded": 79,
+    "priceSetting": 8,
+    "lastTraded": "1177.27",
+    "move": "-0.140371373703003",
+    "news": "0.0527",
+    "newsPrice": "1441.68",
+    "suggested": "1309.48",
+    "used": "1309.48"
+   },
+   {
+    "opening": "1142.15",
+    "impact": "0.0532",
+    "reference": "1202.91",
+    "validTrades": 7,
+    "lotsTraded": 183,
+    "priceSetting": 4,
+    "lastTraded": "1168.66",
+    "move": "-0.0284726205618043",
+    "news": "-0.1621",
+    "newsPrice": "1007.92",
+    "suggested": "1088.29",
+    "used": "1088.29"
+   },
+   {
+    "opening": "1842.19",
+    "impact": "0.0532",
+    "reference": "1940.19",
+    "validTrades": 15,
+    "lotsTraded": 81,
+    "priceSetting": 6,
+    "lastTraded": "1658.91",
+    "move": "-0.144975492090981",
+    "news": "-0.0583",
+    "newsPrice": "1827.08",
+    "suggested": "1742.99",
+    "used": "1742.99"
+   },
+   {
+    "opening": "1761.87",
+    "impact": "0.0532",
+    "reference": "1855.6",
+    "validTrades": 10,
+    "lotsTraded": 51,
+    "priceSetting": 5,
+    "lastTraded": "1661.78",
+    "move": "-0.104451390385859",
+    "news": "-0.0852",
+    "newsPrice": "1697.5",
+    "suggested": "1679.64",
+    "used": "1679.64"
+   },
+   {
+    "opening": "3893.46",
+    "impact": "0.0532",
+    "reference": "4100.59",
+    "validTrades": 9,
+    "lotsTraded": 64,
+    "priceSetting": 7,
+    "lastTraded": "4177.03",
+    "move": "0.0186412199220112",
+    "news": "0.046",
+    "newsPrice": "4289.22",
+    "suggested": "4233.12",
+    "used": "4233.12"
+   },
+   {
+    "opening": "3076.65",
+    "impact": "0.0532",
+    "reference": "3240.33",
+    "validTrades": 8,
+    "lotsTraded": 45,
+    "priceSetting": 4,
+    "lastTraded": "2783.67",
+    "move": "-0.14093009045375",
+    "news": "0.0596",
+    "newsPrice": "3433.45",
+    "suggested": "3108.56",
+    "used": "3108.56"
+   },
+   {
+    "opening": "138014.65",
+    "impact": 0,
+    "reference": "138014.65",
+    "validTrades": 8,
+    "lotsTraded": 11,
+    "priceSetting": 8,
+    "lastTraded": "127083.89",
+    "move": "-0.0791999979712298",
+    "news": "0.0074",
+    "newsPrice": "139035.96",
+    "suggested": "133059.92",
+    "used": "133059.92"
+   },
+   {
+    "opening": "184984.34",
+    "impact": 0,
+    "reference": "184984.34",
+    "validTrades": 3,
+    "lotsTraded": 5,
+    "priceSetting": 3,
+    "lastTraded": "175679.63",
+    "move": "-0.0502999875557033",
+    "news": "0.0929",
+    "newsPrice": "202169.39",
+    "suggested": "188924.51",
+    "used": "188924.51"
+   },
+   {
+    "opening": 8481,
+    "impact": 0,
+    "reference": 8481,
+    "validTrades": 7,
+    "lotsTraded": 8,
+    "priceSetting": 7,
+    "lastTraded": "7541.31",
+    "move": "-0.110799434029006",
+    "news": "-0.0642",
+    "newsPrice": "7936.52",
+    "suggested": "7738.91",
+    "used": "7738.91"
+   },
+   {
+    "opening": "1455.66",
+    "impact": 0,
+    "reference": "1455.66",
+    "validTrades": 4,
+    "lotsTraded": 6,
+    "priceSetting": 4,
+    "lastTraded": "1401.95",
+    "move": "-0.0368973524037207",
+    "news": "0.036",
+    "newsPrice": "1508.06",
+    "suggested": "1455.01",
+    "used": "1455.01"
+   }
+  ]
+ },
+ "positions": {
+  "1": [
+   {
+    "lots": [
+     269,
+     106,
+     79,
+     0,
+     8,
+     1,
+     0,
+     7,
+     0,
+     8
+    ],
+    "cash": "101003.52"
+   },
+   {
+    "lots": [
+     73,
+     133,
+     0,
+     0,
+     17,
+     18,
+     3,
+     2,
+     0,
+     11
+    ],
+    "cash": "405992.21"
+   },
+   {
+    "lots": [
+     79,
+     130,
+     0,
+     0,
+     37,
+     0,
+     0,
+     5,
+     17,
+     0
+    ],
+    "cash": "363895.75"
+   },
+   {
+    "lots": [
+     87,
+     4,
+     64,
+     47,
+     2,
+     35,
+     3,
+     1,
+     18,
+     0
+    ],
+    "cash": "347503.94"
+   },
+   {
+    "lots": [
+     90,
+     0,
+     66,
+     73,
+     5,
+     5,
+     13,
+     1,
+     4,
+     10
+    ],
+    "cash": "213710.91"
+   },
+   {
+    "lots": [
+     92,
+     0,
+     79,
+     64,
+     0,
+     0,
+     0,
+     8,
+     12,
+     0
+    ],
+    "cash": "356691.52"
+   },
+   {
+    "lots": [
+     66,
+     7,
+     4,
+     86,
+     31,
+     0,
+     10,
+     0,
+     19,
+     0
+    ],
+    "cash": "321980.82"
+   },
+   {
+    "lots": [
+     0,
+     65,
+     70,
+     0,
+     5,
+     60,
+     4,
+     10,
+     12,
+     2
+    ],
+    "cash": "220971.97"
+   },
+   {
+    "lots": [
+     3,
+     113,
+     67,
+     9,
+     1,
+     66,
+     2,
+     9,
+     4,
+     11
+    ],
+    "cash": "130662.9"
+   },
+   {
+    "lots": [
+     4,
+     95,
+     5,
+     68,
+     35,
+     0,
+     0,
+     8,
+     1,
+     7
+    ],
+    "cash": "363998.5"
+   },
+   {
+    "lots": [
+     0,
+     254,
+     0,
+     1,
+     18,
+     71,
+     7,
+     7,
+     1,
+     11
+    ],
+    "cash": "51962.96"
+   },
+   {
+    "lots": [
+     1,
+     0,
+     0,
+     2,
+     47,
+     24,
+     0,
+     9,
+     12,
+     0
+    ],
+    "cash": "472593.77"
+   },
+   {
+    "lots": [
+     0,
+     4,
+     61,
+     72,
+     8,
+     55,
+     8,
+     0,
+     0,
+     10
+    ],
+    "cash": "299166.67"
+   },
+   {
+    "lots": [
+     10,
+     4,
+     96,
+     57,
+     0,
+     24,
+     4,
+     0,
+     15,
+     1
+    ],
+    "cash": "412626.98"
+   },
+   {
+    "lots": [
+     0,
+     8,
+     3,
+     102,
+     37,
+     0,
+     7,
+     0,
+     16,
+     0
+    ],
+    "cash": "424534.28"
+   }
+  ],
+  "2": [
+   {
+    "lots": [
+     269,
+     116,
+     73,
+     0,
+     14,
+     1,
+     0,
+     5,
+     2,
+     7
+    ],
+    "cash": "106038.11"
+   },
+   {
+    "lots": [
+     72,
+     134,
+     0,
+     0,
+     2,
+     11,
+     5,
+     1,
+     0,
+     9
+    ],
+    "cash": "515316.42"
+   },
+   {
+    "lots": [
+     14,
+     120,
+     0,
+     0,
+     40,
+     0,
+     2,
+     10,
+     12,
+     1
+    ],
+    "cash": "343319.65"
+   },
+   {
+    "lots": [
+     80,
+     13,
+     53,
+     34,
+     7,
+     31,
+     3,
+     0,
+     18,
+     0
+    ],
+    "cash": "407381.61"
+   },
+   {
+    "lots": [
+     90,
+     15,
+     65,
+     73,
+     5,
+     11,
+     13,
+     0,
+     6,
+     7
+    ],
+    "cash": "226126.57"
+   },
+   {
+    "lots": [
+     78,
+     0,
+     79,
+     67,
+     0,
+     13,
+     0,
+     8,
+     12,
+     1
+    ],
+    "cash": "322365.58"
+   },
+   {
+    "lots": [
+     62,
+     6,
+     6,
+     84,
+     31,
+     5,
+     10,
+     1,
+     18,
+     3
+    ],
+    "cash": "258887.44"
+   },
+   {
+    "lots": [
+     0,
+     62,
+     71,
+     5,
+     2,
+     64,
+     2,
+     8,
+     12,
+     4
+    ],
+    "cash": "254094.62"
+   },
+   {
+    "lots": [
+     12,
+     109,
+     55,
+     10,
+     1,
+     66,
+     2,
+     6,
+     2,
+     10
+    ],
+    "cash": "230825.41"
+   },
+   {
+    "lots": [
+     7,
+     90,
+     17,
+     68,
+     39,
+     0,
+     0,
+     10,
+     1,
+     9
+    ],
+    "cash": "257577.66"
+   },
+   {
+    "lots": [
+     2,
+     246,
+     10,
+     1,
+     14,
+     71,
+     6,
+     7,
+     2,
+     12
+    ],
+    "cash": "40511.45"
+   },
+   {
+    "lots": [
+     7,
+     0,
+     1,
+     11,
+     45,
+     24,
+     0,
+     7,
+     13,
+     0
+    ],
+    "cash": "483243.77"
+   },
+   {
+    "lots": [
+     0,
+     4,
+     73,
+     83,
+     14,
+     45,
+     8,
+     0,
+     1,
+     7
+    ],
+    "cash": "300949.89"
+   },
+   {
+    "lots": [
+     10,
+     4,
+     89,
+     48,
+     0,
+     15,
+     3,
+     0,
+     15,
+     1
+    ],
+    "cash": "478778.97"
+   },
+   {
+    "lots": [
+     71,
+     4,
+     2,
+     97,
+     37,
+     2,
+     7,
+     4,
+     17,
+     0
+    ],
+    "cash": "261879.55"
+   }
+  ],
+  "3": [
+   {
+    "lots": [
+     260,
+     108,
+     67,
+     12,
+     25,
+     1,
+     0,
+     5,
+     2,
+     7
+    ],
+    "cash": "74916.44"
+   },
+   {
+    "lots": [
+     64,
+     134,
+     8,
+     0,
+     2,
+     4,
+     2,
+     1,
+     0,
+     11
+    ],
+    "cash": "546148.9"
+   },
+   {
+    "lots": [
+     5,
+     120,
+     5,
+     0,
+     29,
+     0,
+     3,
+     10,
+     11,
+     1
+    ],
+    "cash": "383252.66"
+   },
+   {
+    "lots": [
+     75,
+     1,
+     67,
+     28,
+     8,
+     36,
+     3,
+     0,
+     16,
+     1
+    ],
+    "cash": "393724.33"
+   },
+   {
+    "lots": [
+     95,
+     5,
+     68,
+     73,
+     8,
+     10,
+     14,
+     0,
+     7,
+     4
+    ],
+    "cash": "241674.58"
+   },
+   {
+    "lots": [
+     75,
+     7,
+     60,
+     55,
+     19,
+     24,
+     0,
+     9,
+     12,
+     1
+    ],
+    "cash": "251826.56"
+   },
+   {
+    "lots": [
+     62,
+     6,
+     9,
+     85,
+     40,
+     0,
+     8,
+     1,
+     18,
+     3
+    ],
+    "cash": "256023.17"
+   },
+   {
+    "lots": [
+     0,
+     62,
+     65,
+     11,
+     2,
+     64,
+     1,
+     6,
+     14,
+     4
+    ],
+    "cash": "293363.79"
+   },
+   {
+    "lots": [
+     9,
+     109,
+     48,
+     1,
+     8,
+     72,
+     4,
+     5,
+     2,
+     9
+    ],
+    "cash": "218039.51"
+   },
+   {
+    "lots": [
+     1,
+     102,
+     5,
+     71,
+     31,
+     12,
+     0,
+     10,
+     1,
+     8
+    ],
+    "cash": "277129.06"
+   },
+   {
+    "lots": [
+     5,
+     121,
+     10,
+     3,
+     16,
+     65,
+     6,
+     7,
+     1,
+     12
+    ],
+    "cash": "187658.27"
+   },
+   {
+    "lots": [
+     30,
+     0,
+     13,
+     5,
+     42,
+     21,
+     1,
+     9,
+     16,
+     0
+    ],
+    "cash": "388392.53"
+   },
+   {
+    "lots": [
+     0,
+     140,
+     63,
+     94,
+     2,
+     33,
+     9,
+     0,
+     0,
+     7
+    ],
+    "cash": "224641.96"
+   },
+   {
+    "lots": [
+     19,
+     4,
+     104,
+     43,
+     0,
+     15,
+     4,
+     0,
+     16,
+     1
+    ],
+    "cash": "426083.16"
+   },
+   {
+    "lots": [
+     74,
+     4,
+     2,
+     100,
+     19,
+     2,
+     6,
+     4,
+     15,
+     2
+    ],
+    "cash": "324421.78"
+   }
+  ]
+ },
+ "leaderboard": [
+  {
+   "team": "Team 01",
+   "start": 1000000,
+   "after1": "1030311.16",
+   "after2": "991731.59",
+   "final": "990579.9",
+   "live": "990579.9",
+   "cash": "74916.44",
+   "trades": 32,
+   "rank": 6
+  },
+  {
+   "team": "Team 02",
+   "start": 1000000,
+   "after1": "1015108.24",
+   "after2": "1022133.53",
+   "final": "1016186.41",
+   "live": "1016186.41",
+   "cash": "546148.9",
+   "trades": 57,
+   "rank": 1
+  },
+  {
+   "team": "Team 03",
+   "start": 1000000,
+   "after1": "1004942.57",
+   "after2": "983236.51",
+   "final": "980390.87",
+   "live": "980390.87",
+   "cash": "383252.66",
+   "trades": 29,
+   "rank": 11
+  },
+  {
+   "team": "Team 04",
+   "start": 1000000,
+   "after1": "1010568.15",
+   "after2": "1000488.39",
+   "final": "980897.62",
+   "live": "980897.62",
+   "cash": "393724.33",
+   "trades": 51,
+   "rank": 10
+  },
+  {
+   "team": "Team 05",
+   "start": 1000000,
+   "after1": "1005241.1",
+   "after2": "994159.14",
+   "final": "976260.86",
+   "live": "976260.86",
+   "cash": "241674.58",
+   "trades": 50,
+   "rank": 14
+  },
+  {
+   "team": "Team 06",
+   "start": 1000000,
+   "after1": "996171.92",
+   "after2": "991682.11",
+   "final": "987098.98",
+   "live": "987098.98",
+   "cash": "251826.56",
+   "trades": 27,
+   "rank": 7
+  },
+  {
+   "team": "Team 07",
+   "start": 1000000,
+   "after1": "1006245.01",
+   "after2": "994332.46",
+   "final": "979812.83",
+   "live": "979812.83",
+   "cash": "256023.17",
+   "trades": 36,
+   "rank": 12
+  },
+  {
+   "team": "Team 08",
+   "start": 1000000,
+   "after1": "1005511.97",
+   "after2": "1004794.06",
+   "final": "993228.07",
+   "live": "993228.07",
+   "cash": "293363.79",
+   "trades": 38,
+   "rank": 5
+  },
+  {
+   "team": "Team 09",
+   "start": 1000000,
+   "after1": "995453.63",
+   "after2": "997936.75",
+   "final": "985587.81",
+   "live": "985587.81",
+   "cash": "218039.51",
+   "trades": 42,
+   "rank": 8
+  },
+  {
+   "team": "Team 10",
+   "start": 1000000,
+   "after1": "994133.91",
+   "after2": "996917.5",
+   "final": "999007.16",
+   "live": "999007.16",
+   "cash": "277129.06",
+   "trades": 33,
+   "rank": 4
+  },
+  {
+   "team": "Team 11",
+   "start": 1000000,
+   "after1": "1021271.46",
+   "after2": "1021154.4",
+   "final": "1012567.1",
+   "live": "1012567.1",
+   "cash": "187658.27",
+   "trades": 36,
+   "rank": 2
+  },
+  {
+   "team": "Team 12",
+   "start": 1000000,
+   "after1": "1009095.5",
+   "after2": "1002356.15",
+   "final": "1008965.4",
+   "live": "1008965.4",
+   "cash": "388392.53",
+   "trades": 39,
+   "rank": 3
+  },
+  {
+   "team": "Team 13",
+   "start": 1000000,
+   "after1": "1002878.8",
+   "after2": "999980.22",
+   "final": "977350.42",
+   "live": "977350.42",
+   "cash": "224641.96",
+   "trades": 28,
+   "rank": 13
+  },
+  {
+   "team": "Team 14",
+   "start": 1000000,
+   "after1": "985523.29",
+   "after2": "974201.3",
+   "final": "947036.94",
+   "live": "947036.94",
+   "cash": "426083.16",
+   "trades": 31,
+   "rank": 15
+  },
+  {
+   "team": "Team 15",
+   "start": 1000000,
+   "after1": "997339.23",
+   "after2": "998349.68",
+   "final": "984362.43",
+   "live": "984362.43",
+   "cash": "324421.78",
+   "trades": 41,
+   "rank": 9
+  }
+ ],
+ "fairness": {
+  "prices": [
+   [
+    1311,
+    "1378.52",
+    "1240.88",
+    "1341.33"
+   ],
+   [
+    "1128.2",
+    "1075.17",
+    "1051.06",
+    "1017.26"
+   ],
+   [
+    "1977.1",
+    "1953.47",
+    "1859.96",
+    "1901.81"
+   ],
+   [
+    "1773.4",
+    "1706.72",
+    "1662.59",
+    "1676.45"
+   ],
+   [
+    "3944.4",
+    "4076.54",
+    "3719.76",
+    "4007.76"
+   ],
+   [
+    "2961.9",
+    "3050.76",
+    "2778.16",
+    "3013.15"
+   ],
+   [
+    143234,
+    "147237.39",
+    "143011.68",
+    "143540.82"
+   ],
+   [
+    187735,
+    "194371.43",
+    "187374.06",
+    "196077.59"
+   ],
+   [
+    8364,
+    "8063.73",
+    "8346.77",
+    "8078.84"
+   ],
+   [
+    "1368.05",
+    "1325.23",
+    "1354.05",
+    "1378.42"
+   ]
+  ],
+  "gaps": [
+   0,
+   "4752.2699999999",
+   "3837.18000000005",
+   "4649.87"
+  ],
+  "verdict": "Level: if nobody trades, all 15 portfolios stay within 0.48% of each other."
+ },
+ "checks": {
+  "Teams sheet": "OK",
+  "Weights": "OK",
+  "Phase 2 opening prices": "Not confirmed: the board uses the suggested prices",
+  "Phase 3 opening prices": "Not confirmed: the board uses the suggested prices",
+  "Final prices": "Not confirmed: the board uses the suggested prices",
+  "Black swan inputs": "OK",
+  "Cash across desks": "OK",
+  "Slips typed in a later phase": "OK",
+  "Space left": "OK"
+ }
+}

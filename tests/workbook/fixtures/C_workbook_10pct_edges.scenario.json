@@ -1,0 +1,3284 @@
+{
+ "name": "C_workbook_10pct_edges",
+ "settings": {
+  "circuit": "0.1",
+  "base": 1,
+  "wn": "0.5",
+  "wt": "0.5",
+  "minv": "0",
+  "limit": "0.35"
+ },
+ "names": [
+  "Team 01",
+  "Team 02",
+  "Team 03",
+  "Team 04",
+  "Team 05",
+  "Team 06",
+  "Team 07",
+  "Team 08",
+  "Team 09",
+  "Team 10",
+  "Team 11",
+  "Team 12",
+  "Team 13",
+  "Team 14",
+  "Team 15"
+ ],
+ "phases": {
+  "1": {
+   "desks": {
+    "A": [
+     {
+      "buyer": "Team 08",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "1442.10",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "1179.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "1442.11",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 09",
+      "asset": "Infosys",
+      "qty": 211,
+      "price": "1128.20",
+      "cancel": true
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 04",
+      "asset": "Reliance Industries",
+      "qty": 148,
+      "price": "1311.00",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 06",
+      "asset": "Hindustan Unilever",
+      "qty": 98,
+      "price": "1977.10",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 09",
+      "asset": "Infosys",
+      "qty": 211,
+      "price": "1128.20",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 04",
+      "asset": "Reliance Industries",
+      "qty": 148,
+      "price": "1311.00",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 06",
+      "asset": "Hindustan Unilever",
+      "qty": 98,
+      "price": "1977.10",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "1179.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 09",
+      "asset": "Infosys",
+      "qty": 2,
+      "price": "1173.33",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 06",
+      "asset": "Hindustan Unilever",
+      "qty": 5,
+      "price": "1920.16",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 06",
+      "asset": "Reliance Industries",
+      "qty": 11,
+      "price": "1323.45",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 02",
+      "asset": "Reliance Industries",
+      "qty": 2.5,
+      "price": "1206.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 01",
+      "asset": "Hindustan Unilever",
+      "qty": 11,
+      "price": "1959.31",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 02",
+      "asset": "Infosys",
+      "qty": 2,
+      "price": "1073.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 02",
+      "asset": "Reliance Industries",
+      "qty": 11,
+      "price": "1368.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 4,
+      "price": "1372.09",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 02",
+      "asset": "Hindustan Unilever",
+      "qty": 12,
+      "price": "1976.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 13",
+      "asset": "Reliance Industries",
+      "qty": 8,
+      "price": "1274.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 10",
+      "asset": "Hindustan Unilever",
+      "qty": 2,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 123,
+      "price": "1311.00",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 08",
+      "asset": "Reliance Industries",
+      "qty": 6,
+      "price": "1306.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 04",
+      "asset": "Gold",
+      "qty": 3,
+      "price": "1208.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Infosys",
+      "qty": 113,
+      "price": "1128.20",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 10",
+      "asset": "Hindustan Unilever",
+      "qty": 10,
+      "price": "1986.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 14",
+      "asset": "Hindustan Unilever",
+      "qty": 11,
+      "price": "2055.59",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 04",
+      "asset": "Reliance Industries",
+      "qty": 12,
+      "price": "1266.56",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 09",
+      "asset": "Infosys",
+      "qty": 3,
+      "price": "1107.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 15",
+      "asset": "Hindustan Unilever",
+      "qty": 8,
+      "price": "2075.16",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 02",
+      "asset": "Infosys",
+      "qty": 9,
+      "price": "1170.067",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 11",
+      "asset": "Hindustan Unilever",
+      "qty": 7,
+      "price": "1987.38",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 15",
+      "asset": "Hindustan Unilever",
+      "qty": 1,
+      "price": "2012.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 10",
+      "asset": "Hindustan Unilever",
+      "qty": 2,
+      "price": "2023.96",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 08",
+      "asset": "Reliance Industries",
+      "qty": 2,
+      "price": "1350.33",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 03",
+      "asset": "Hindustan Unilever",
+      "qty": 9,
+      "price": "2045.11",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 05",
+      "asset": "Reliance Industries",
+      "qty": 5,
+      "price": "1211.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 08",
+      "asset": "Hindustan Unilever",
+      "qty": 10,
+      "price": "1914.62",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 03",
+      "asset": "Infosys",
+      "qty": 119,
+      "price": "1095.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 09",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1198.26",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 11",
+      "asset": "Infosys",
+      "qty": 1,
+      "price": "1074.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 13",
+      "asset": "Hindustan Unilever",
+      "qty": 1,
+      "price": "1962.67",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 08",
+      "asset": "Hindustan Unilever",
+      "qty": 10,
+      "price": "1872.31",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 11",
+      "asset": "Infosys",
+      "qty": 8,
+      "price": "1117.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 02",
+      "asset": "Reliance Industries",
+      "qty": 3,
+      "price": "1381.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 02",
+      "asset": "Infosys",
+      "qty": 2,
+      "price": "1072.02",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 03",
+      "asset": "Infosys",
+      "qty": 12,
+      "price": "1115.23",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 08",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1207.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 08",
+      "asset": "Hindustan Unilever",
+      "qty": 2,
+      "price": "2064.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 09",
+      "asset": "Reliance Industries",
+      "qty": 10,
+      "price": "1363.96",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 08",
+      "asset": "Reliance Industries",
+      "qty": 8,
+      "price": "1232.21",
+      "cancel": false
+     }
+    ],
+    "B": [
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "4338.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "3549.96",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "4338.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "3549.95",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 13",
+      "asset": "Mahindra and Mahindra",
+      "qty": 7,
+      "price": "2812.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 15",
+      "asset": "Larsen and Toubro",
+      "qty": 11,
+      "price": "4041.43",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 13",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "2940.28",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 15",
+      "asset": "Larsen and Toubro",
+      "qty": 38,
+      "price": "4107.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 14",
+      "asset": "Mahindra and Mahindra",
+      "qty": 10,
+      "price": "2953.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 04",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 12",
+      "asset": "Mahindra and Mahindra",
+      "qty": 82,
+      "price": "2930.50",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 04",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1772.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 15",
+      "asset": "Mahindra and Mahindra",
+      "qty": 12,
+      "price": "2882.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 13",
+      "asset": "Larsen and Toubro",
+      "qty": 4,
+      "price": "4176.33",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 10",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "2959.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 05",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1814.54",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 11",
+      "asset": "Larsen and Toubro",
+      "qty": 4,
+      "price": "4053.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 14",
+      "asset": "Sun Pharmaceutical",
+      "qty": 12,
+      "price": "1712.04",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 07",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "2799.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 15",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1775.35",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 15",
+      "asset": "Sun Pharmaceutical",
+      "qty": 5,
+      "price": "1800.71",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 08",
+      "asset": "Sun Pharmaceutical",
+      "qty": 12,
+      "price": "1686.86",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 07",
+      "asset": "Sun Pharmaceutical",
+      "qty": 10,
+      "price": "1754.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 07",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "3040.09",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 01",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "3964.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 07",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "3193.22",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 05",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "4049.32",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 14",
+      "asset": "Sun Pharmaceutical",
+      "qty": 3,
+      "price": "1748.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 07",
+      "asset": "Larsen and Toubro",
+      "qty": 5,
+      "price": "3738.50",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 08",
+      "asset": "Mahindra and Mahindra",
+      "qty": 54,
+      "price": "2790.70",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 08",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "2746.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 12",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "3669.08",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 07",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1662.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 02",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "3868.67",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 11",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2000,
+      "price": "3093.41",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 04",
+      "asset": "Larsen and Toubro",
+      "qty": 11,
+      "price": "4200.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 07",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "3113.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 13",
+      "asset": "Sun Pharmaceutical",
+      "qty": 3,
+      "price": "1868.81",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 07",
+      "asset": "Mahindra and Mahindra",
+      "qty": 7,
+      "price": "3138.43",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 03",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "3017.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 12",
+      "asset": "Mahindra and Mahindra",
+      "qty": 7,
+      "price": "3182.56",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 15",
+      "asset": "Larsen and Toubro",
+      "qty": 4,
+      "price": "3983.45",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 01",
+      "asset": "Mahindra and Mahindra",
+      "qty": 6,
+      "price": "3009.59",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 08",
+      "asset": "Mahindra and Mahindra",
+      "qty": 6,
+      "price": "2817.95",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 09",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "3832.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 04",
+      "asset": "Mahindra and Mahindra",
+      "qty": 6,
+      "price": "3006.62",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 15",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1748.57",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 06",
+      "asset": "Sun Pharmaceutical",
+      "qty": 10,
+      "price": "1698.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 06",
+      "asset": "Sun Pharmaceutical",
+      "qty": 3,
+      "price": "1888.14",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 13",
+      "asset": "Larsen and Toubro",
+      "qty": 11,
+      "price": "3692.35",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 09",
+      "asset": "Larsen and Toubro",
+      "qty": 2000,
+      "price": "3897.07",
+      "cancel": false
+     }
+    ],
+    "C": [
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "157557.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "128910.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "157557.41",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "128910.59",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 01",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1504.86",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 01",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1231.25",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 01",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1504.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 01",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1231.24",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 09",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "202134.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 15",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "8957.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 05",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "152372.33",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 05",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1284.33",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 10",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "141443.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 13",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1424.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 03",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "8000.17",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 10",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1349.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 09",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "185163.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 01",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "231453.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 09",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1321.26",
+      "cancel": true
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 10",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1433.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 01",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "198510.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 04",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "8272.00",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 07",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "8082.13",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 14",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "201702.487",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 13",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "152701.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 14",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "184130.49",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 14",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "10102.66",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 08",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "199524.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 13",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "176804.48",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 10",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "184656.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 09",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1460.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 15",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "143849.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 15",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "146886.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 09",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1394.32",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 12",
+      "asset": "Silver",
+      "qty": 43,
+      "price": "180450.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 03",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "148920.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 05",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "152443.95",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 04",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1419.49",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 07",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "8589.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 08",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "180488.43",
+      "cancel": false
+     },
+     {
+      "buyer": "Nobody Ltd",
+      "seller": "Team 12",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1410.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 05",
+      "asset": "Crude Oil",
+      "qty": 11,
+      "price": "8110.57",
+      "cancel": false
+     }
+    ]
+   },
+   "cutoff": null,
+   "impacts": null,
+   "overrides": {}
+  },
+  "2": {
+   "desks": {
+    "A": [
+     {
+      "buyer": "Team 04",
+      "seller": "Team 12",
+      "asset": "Hindustan Unilever",
+      "qty": 45,
+      "price": "2110.32",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 10",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1159.42",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 03",
+      "asset": "Hindustan Unilever",
+      "qty": 7,
+      "price": "2144.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 08",
+      "asset": "Hindustan Unilever",
+      "qty": 12,
+      "price": "1952.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 05",
+      "asset": "Hindustan Unilever",
+      "qty": 7,
+      "price": "1995.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 09",
+      "asset": "Infosys",
+      "qty": 229,
+      "price": "1114.72",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 130,
+      "price": "1413.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 06",
+      "asset": "Hindustan Unilever",
+      "qty": 89,
+      "price": "1997.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 09",
+      "asset": "Infosys",
+      "qty": 229,
+      "price": "1114.72",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 130,
+      "price": "1413.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 06",
+      "asset": "Hindustan Unilever",
+      "qty": 89,
+      "price": "1997.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 13",
+      "asset": "Infosys",
+      "qty": 3,
+      "price": "1056.09",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 01",
+      "asset": "Infosys",
+      "qty": 95,
+      "price": "1114.72",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 06",
+      "asset": "Hindustan Unilever",
+      "qty": 9,
+      "price": "2021.04",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 15",
+      "asset": "Hindustan Unilever",
+      "qty": 8,
+      "price": "2022.04",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 13",
+      "asset": "Hindustan Unilever",
+      "qty": 2.5,
+      "price": "2112.11",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 11",
+      "asset": "Hindustan Unilever",
+      "qty": 1,
+      "price": "1999.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 10",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "1920.38",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 13",
+      "asset": "Hindustan Unilever",
+      "qty": 4,
+      "price": "1935.35",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 11",
+      "asset": "Infosys",
+      "qty": 47,
+      "price": "1137.57",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 09",
+      "asset": "Hindustan Unilever",
+      "qty": 12,
+      "price": "1876.44",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 04",
+      "asset": "Reliance Industries",
+      "qty": 69,
+      "price": "1492.24",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 03",
+      "asset": "Reliance Industries",
+      "qty": 8,
+      "price": "1304.33",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 07",
+      "asset": "Reliance Industries",
+      "qty": 2,
+      "price": "1319.18",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 05",
+      "asset": "Reliance Industries",
+      "qty": 108,
+      "price": "1475.98",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 05",
+      "asset": "Hindustan Unilever",
+      "qty": 94,
+      "price": "1976.50",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 02",
+      "asset": "Hindustan Unilever",
+      "qty": 11,
+      "price": "1946.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 15",
+      "asset": "Hindustan Unilever",
+      "qty": 10,
+      "price": "1848.07",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 12",
+      "asset": "Infosys",
+      "qty": 8,
+      "price": "1071.25",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 02",
+      "asset": "Infosys",
+      "qty": 10,
+      "price": "1180.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 03",
+      "asset": "Reliance Industries",
+      "qty": 9,
+      "price": "1306.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 02",
+      "asset": "Infosys",
+      "qty": 8,
+      "price": "1032.57",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 08",
+      "asset": "Hindustan Unilever",
+      "qty": 2.5,
+      "price": "2008.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 09",
+      "asset": "Hindustan Unilever",
+      "qty": 1,
+      "price": "1902.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 10",
+      "asset": "Hindustan Unilever",
+      "qty": 4,
+      "price": "2127.09",
+      "cancel": true
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 02",
+      "asset": "Reliance Industries",
+      "qty": 3,
+      "price": "1362.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 11",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "1436.96",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 03",
+      "asset": "Hindustan Unilever",
+      "qty": 1,
+      "price": "2070.37",
+      "cancel": false
+     }
+    ],
+    "B": [
+     {
+      "buyer": "Team 13",
+      "seller": "Team 15",
+      "asset": "Mahindra and Mahindra",
+      "qty": 10,
+      "price": "3841.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 15",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1626.67",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 10",
+      "asset": "Larsen and Toubro",
+      "qty": 12,
+      "price": "3866.68",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 01",
+      "asset": "Mahindra and Mahindra",
+      "qty": 82,
+      "price": "3315.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 07",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "3258.12",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 10",
+      "asset": "Larsen and Toubro",
+      "qty": 9,
+      "price": "4170.20",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 04",
+      "asset": "Larsen and Toubro",
+      "qty": 9,
+      "price": "3994.07",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 11",
+      "asset": "Mahindra and Mahindra",
+      "qty": 11,
+      "price": "3129.97",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 10",
+      "asset": "Mahindra and Mahindra",
+      "qty": 6,
+      "price": "3174.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 11",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "3923.62",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 15",
+      "asset": "Sun Pharmaceutical",
+      "qty": 8,
+      "price": "1887.057",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 07",
+      "asset": "Sun Pharmaceutical",
+      "qty": 87,
+      "price": "1764.09",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 12",
+      "asset": "Mahindra and Mahindra",
+      "qty": 5,
+      "price": "3000.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 09",
+      "asset": "Mahindra and Mahindra",
+      "qty": 7,
+      "price": "3041.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 04",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1788.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 10",
+      "asset": "Sun Pharmaceutical",
+      "qty": 11,
+      "price": "1702.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 07",
+      "asset": "Mahindra and Mahindra",
+      "qty": 12,
+      "price": "3801.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 14",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1897.28",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 07",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 14",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2,
+      "price": "2970.48",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 09",
+      "asset": "Larsen and Toubro",
+      "qty": 4,
+      "price": "3986.70",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 11",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "3862.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 01",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "3232.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 07",
+      "asset": "Mahindra and Mahindra",
+      "qty": 12,
+      "price": "3273.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 07",
+      "asset": "Larsen and Toubro",
+      "qty": 8,
+      "price": "4064.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 02",
+      "asset": "Larsen and Toubro",
+      "qty": 5,
+      "price": "3874.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 01",
+      "asset": "Larsen and Toubro",
+      "qty": 5,
+      "price": "4017.42",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 11",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 11",
+      "asset": "Mahindra and Mahindra",
+      "qty": 7,
+      "price": "2897.95",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 13",
+      "asset": "Larsen and Toubro",
+      "qty": 7,
+      "price": "4022.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 10",
+      "asset": "Sun Pharmaceutical",
+      "qty": 7,
+      "price": "1864.64",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 12",
+      "asset": "Larsen and Toubro",
+      "qty": 2000,
+      "price": "3915.01",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 06",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1858.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 01",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1858.12",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 09",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2,
+      "price": "3011.04",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 15",
+      "asset": "Sun Pharmaceutical",
+      "qty": 8,
+      "price": "1837.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 01",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2.5,
+      "price": "3139.81",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 12",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "2973.24",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 03",
+      "asset": "Mahindra and Mahindra",
+      "qty": 7,
+      "price": "3716.55",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 04",
+      "asset": "Sun Pharmaceutical",
+      "qty": 7,
+      "price": "1642.37",
+      "cancel": false
+     }
+    ],
+    "C": [
+     {
+      "buyer": "Team 14",
+      "seller": "Team 06",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "178311.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 01",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1280.16",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 14",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "8276.41",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 11",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1266.38",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 13",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "159981.12",
+      "cancel": false
+     },
+     {
+      "buyer": "Nobody Ltd",
+      "seller": "Team 11",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "159388.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 02",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "8566.68",
+      "cancel": false
+     },
+     {
+      "buyer": "Nobody Ltd",
+      "seller": "Team 06",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "7556.04",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 05",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "200266.48",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 05",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "7870.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 07",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "10345.51",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 12",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "193361.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 05",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1256.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 15",
+      "asset": "Crude Oil",
+      "qty": 33,
+      "price": "8253.51",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 03",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "8176.65",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 15",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "7809.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 09",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "192178.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 01",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "190462.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 02",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "7749.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 02",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Nobody Ltd",
+      "seller": "Team 02",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1322.17",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 06",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "8395.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 04",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "142686.28",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 05",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "186093.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 12",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "186074.82",
+      "cancel": true
+     },
+     {
+      "buyer": "Nobody Ltd",
+      "seller": "Team 15",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "156762.06",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 12",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "8201.18",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 02",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "193018.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 05",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "149883.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 08",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "146193.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 12",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "177109.66",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 13",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "182742.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 11",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "153618.93",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 14",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "8797.26",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 07",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1322.44",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 01",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "185540.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 05",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "140135.32",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 03",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "160876.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 07",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "141927.067",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 07",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "152707.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 09",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1383.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 02",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1412.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 12",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "8247.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 08",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "183213.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 12",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "10309.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 08",
+      "asset": "Silver",
+      "qty": 15,
+      "price": "182755.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 10",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "176632.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 15",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "7599.38",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 06",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "199064.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 04",
+      "asset": "Gold",
+      "qty": 2.5,
+      "price": "143961.75",
+      "cancel": false
+     }
+    ]
+   },
+   "cutoff": {
+    "A": 26,
+    "B": 28,
+    "C": 35
+   },
+   "impacts": [
+    "-0.0593",
+    "-0.0593",
+    "-0.0593",
+    "-0.0593",
+    "-0.0593",
+    "-0.0593",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "overrides": {}
+  },
+  "3": {
+   "desks": {
+    "A": [
+     {
+      "buyer": "Team 10",
+      "seller": "Team 13",
+      "asset": "Hindustan Unilever",
+      "qty": 9,
+      "price": "1911.17",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 11",
+      "asset": "Infosys",
+      "qty": 4,
+      "price": "1004.19",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 13",
+      "asset": "Reliance Industries",
+      "qty": 63,
+      "price": "1197.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 08",
+      "asset": "Infosys",
+      "qty": 110,
+      "price": "1131.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 14",
+      "asset": "Hindustan Unilever",
+      "qty": 4,
+      "price": "1996.93",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 08",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1049.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 07",
+      "asset": "Hindustan Unilever",
+      "qty": 7,
+      "price": "1813.23",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 13",
+      "asset": "Infosys",
+      "qty": 10,
+      "price": "1026.31",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 10",
+      "asset": "Infosys",
+      "qty": 4,
+      "price": "1117.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 12",
+      "asset": "Infosys",
+      "qty": 126,
+      "price": "1089.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 125,
+      "price": "1272.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 06",
+      "asset": "Hindustan Unilever",
+      "qty": 89,
+      "price": "1901.66",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 12",
+      "asset": "Infosys",
+      "qty": 126,
+      "price": "1089.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 125,
+      "price": "1272.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 06",
+      "asset": "Hindustan Unilever",
+      "qty": 89,
+      "price": "1901.66",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 12",
+      "asset": "Infosys",
+      "qty": 6,
+      "price": "1091.80",
+      "cancel": true
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 15",
+      "asset": "Hindustan Unilever",
+      "qty": 5,
+      "price": "1821.98",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 11",
+      "asset": "Reliance Industries",
+      "qty": 5,
+      "price": "1236.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 10",
+      "asset": "Infosys",
+      "qty": 1,
+      "price": "1106.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 12",
+      "asset": "Hindustan Unilever",
+      "qty": 3,
+      "price": "2496.16",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 05",
+      "asset": "Reliance Industries",
+      "qty": 10,
+      "price": "1353.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 08",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "1851.65",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 11",
+      "asset": "Hindustan Unilever",
+      "qty": 8,
+      "price": "1880.93",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 06",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "1231.25",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 15",
+      "asset": "Infosys",
+      "qty": 2,
+      "price": "1088.31",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 15",
+      "asset": "Reliance Industries",
+      "qty": 6,
+      "price": "1332.18",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 08",
+      "asset": "Infosys",
+      "qty": 1,
+      "price": "1105.53",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 01",
+      "asset": "Reliance Industries",
+      "qty": 5,
+      "price": "1189.38",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 08",
+      "asset": "Hindustan Unilever",
+      "qty": 4,
+      "price": "2037.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 14",
+      "asset": "Hindustan Unilever",
+      "qty": 9,
+      "price": "1838.72",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 08",
+      "asset": "Infosys",
+      "qty": 8,
+      "price": "1027.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 10",
+      "asset": "Infosys",
+      "qty": 4,
+      "price": "1083.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 01",
+      "asset": "Infosys",
+      "qty": 92,
+      "price": "1089.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 07",
+      "asset": "Reliance Industries",
+      "qty": 74,
+      "price": "1286.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 02",
+      "asset": "Reliance Industries",
+      "qty": 8,
+      "price": "1261.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 12",
+      "asset": "Infosys",
+      "qty": 11,
+      "price": "1122.09",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 09",
+      "asset": "Hindustan Unilever",
+      "qty": 12,
+      "price": "1827.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 02",
+      "asset": "Infosys",
+      "qty": 4,
+      "price": "1041.02",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 09",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1129.61",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 10",
+      "asset": "Infosys",
+      "qty": 7,
+      "price": "1067.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 04",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "1958.14",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 09",
+      "asset": "Reliance Industries",
+      "qty": 3,
+      "price": "1340.32",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 02",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "1237.36",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 13",
+      "asset": "Hindustan Unilever",
+      "qty": 3,
+      "price": "1898.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 12",
+      "asset": "Infosys",
+      "qty": 2000,
+      "price": "1171.68",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 11",
+      "asset": "Hindustan Unilever",
+      "qty": 10,
+      "price": "1995.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 05",
+      "asset": "Reliance Industries",
+      "qty": 2,
+      "price": "1173.72",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 11",
+      "asset": "Hindustan Unilever",
+      "qty": 5,
+      "price": "1849.17",
+      "cancel": false
+     }
+    ],
+    "B": [
+     {
+      "buyer": "Team 04",
+      "seller": "Team 10",
+      "asset": "Larsen and Toubro",
+      "qty": 7,
+      "price": "3452.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 15",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "2955.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 10",
+      "asset": "Mahindra and Mahindra",
+      "qty": 25,
+      "price": "2835.46",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 11",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "2769.42",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 07",
+      "asset": "Sun Pharmaceutical",
+      "qty": 6,
+      "price": "1760.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 14",
+      "seller": "Team 03",
+      "asset": "Mahindra and Mahindra",
+      "qty": 12,
+      "price": "2856.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 07",
+      "asset": "Sun Pharmaceutical",
+      "qty": 89,
+      "price": "1718.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 04",
+      "asset": "Sun Pharmaceutical",
+      "qty": 8,
+      "price": "1701.97",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 15",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "1640.97",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 04",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "3977.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 03",
+      "asset": "Mahindra and Mahindra",
+      "qty": 11,
+      "price": "2717.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 05",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "2847.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 13",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "3894.55",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 10",
+      "asset": "Sun Pharmaceutical",
+      "qty": 11,
+      "price": "1600.41",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 01",
+      "asset": "Sun Pharmaceutical",
+      "qty": 100,
+      "price": "1766.07",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 10",
+      "asset": "Larsen and Toubro",
+      "qty": 2000,
+      "price": "3629.55",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 03",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "2705.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 07",
+      "asset": "Mahindra and Mahindra",
+      "qty": 10,
+      "price": "2724.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 06",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1792.71",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 05",
+      "asset": "Sun Pharmaceutical",
+      "qty": 6,
+      "price": "1602.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 05",
+      "asset": "Sun Pharmaceutical",
+      "qty": 5,
+      "price": "1650.427",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 03",
+      "asset": "Sun Pharmaceutical",
+      "qty": 80,
+      "price": "1821.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 14",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "3461.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 05",
+      "asset": "Sun Pharmaceutical",
+      "qty": 10,
+      "price": "1681.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 15",
+      "asset": "Infosys",
+      "qty": 8,
+      "price": "2673.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 13",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "3446.41",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 10",
+      "asset": "Mahindra and Mahindra",
+      "qty": 36,
+      "price": "2621.65",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 15",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "2884.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 07",
+      "asset": "Larsen and Toubro",
+      "qty": 10,
+      "price": "3644.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 01",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "3624.70",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 03",
+      "asset": "Larsen and Toubro",
+      "qty": 3,
+      "price": "4036.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 14",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "2879.12",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 14",
+      "asset": "Sun Pharmaceutical",
+      "qty": 10,
+      "price": "1804.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 01",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1700.43",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 02",
+      "asset": "Larsen and Toubro",
+      "qty": 10,
+      "price": "3568.63",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 15",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "2934.53",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 15",
+      "asset": "Larsen and Toubro",
+      "qty": 7,
+      "price": "3814.19",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 03",
+      "asset": "Mahindra and Mahindra",
+      "qty": 52,
+      "price": "2835.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 01",
+      "asset": "Sun Pharmaceutical",
+      "qty": 5,
+      "price": "2125.54",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 10",
+      "seller": "Team 01",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "3610.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 13",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "2913.54",
+      "cancel": false
+     }
+    ],
+    "C": [
+     {
+      "buyer": "Team 07",
+      "seller": "Team 02",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "144914.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 06",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "7545.54",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 01",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "180329.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 01",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "186817.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 05",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "144071.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 15",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1473.29",
+      "cancel": true
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 06",
+      "asset": "Crude Oil",
+      "qty": 20,
+      "price": "7850.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 07",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "8106.35",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 08",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "184034.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 03",
+      "seller": "Team 10",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "7885.62",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 10",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "186271.96",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 13",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "142252.01",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 10",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1362.23",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 12",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1369.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 05",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1306.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 08",
+      "asset": "Silver",
+      "qty": 5,
+      "price": "198513.33",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 13",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "146585.98",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 05",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "149603.50",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 02",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "146068.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 15",
+      "asset": "Gold",
+      "qty": 60,
+      "price": "148568.08",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 07",
+      "seller": "Team 08",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1315.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 08",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "9857.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 14",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "141482.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 12",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "12321.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 13",
+      "seller": "Team 05",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1486.13",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 09",
+      "seller": "Team 06",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "193473.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 15",
+      "seller": "Team 09",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1350.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 15",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "143213.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 15",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "7871.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 05",
+      "seller": "Team 14",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1509.98",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 12",
+      "seller": "Team 10",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1462.43",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 06",
+      "seller": "Team 12",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "186704.45",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 05",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "173203.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 02",
+      "seller": "Team 15",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1493.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 11",
+      "seller": "Team 11",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "7600.32",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 02",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "177753.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 04",
+      "seller": "Team 08",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "184147.11",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 08",
+      "seller": "Team 03",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "196614.13",
+      "cancel": false
+     },
+     {
+      "buyer": "Team 01",
+      "seller": "Team 12",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "201672.40",
+      "cancel": false
+     }
+    ]
+   },
+   "cutoff": null,
+   "impacts": null,
+   "overrides": {}
+  }
+ }
+}

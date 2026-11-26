@@ -1,0 +1,487 @@
+{
+ "intros": {
+  "1": "The news below does not say which company or commodity it is about. Work out for yourselves whether it matters to any of the 10 assets, in which direction and by how much. The Phase 2 opening prices will depend on this news and on the prices at which the market trades during this phase.",
+  "2": "The news below does not say which company or commodity it is about. Work out for yourselves whether it matters to any of the 10 assets, in which direction and by how much. The Phase 3 opening prices will depend on this news and on the prices at which the market trades during this phase.",
+  "3": "The news below does not say which company or commodity it is about. Work out for yourselves whether it matters to any of the 10 assets, in which direction and by how much. The final prices will depend on this news and on the prices at which the market trades during this phase."
+ },
+ "stories": {
+  "1": [
+   {
+    "number": 1,
+    "headline": "Unlimited support from the central bank",
+    "body": "The central bank of the United States promises to buy government bonds in unlimited amounts to calm markets during a pandemic."
+   },
+   {
+    "number": 2,
+    "headline": "New work visa fee",
+    "body": "The United States announces a one-time fee of $100,000 on every new application for its H-1B work visa, which is widely used to send engineers to client sites."
+   },
+   {
+    "number": 3,
+    "headline": "Saudi oil giant to buy a stake",
+    "body": "At its annual meeting, an Indian conglomerate says a Saudi oil giant will buy 20% of its oil-to-chemicals business at a value of $75 billion. It also says it plans to have zero net debt by 31 March 2021."
+   },
+   {
+    "number": 4,
+    "headline": "China hits back",
+    "body": "China replies to new import taxes from the United States with a 34% tax on all American goods."
+   },
+   {
+    "number": 5,
+    "headline": "Lower Goods and Services Tax",
+    "body": "The government cuts Goods and Services Tax rates from 22 September. Many daily-use products move to lower rates, small cars go from 28% to 18% and tractors also get cheaper."
+   },
+   {
+    "number": 6,
+    "headline": "Engineering company results",
+    "body": "A large engineering and construction company reports profit up 25% and orders in hand of ₹5.79 lakh crore, 46% of them from outside India."
+   },
+   {
+    "number": 7,
+    "headline": "Tax on imported medicines",
+    "body": "The United States announces a 100% import tax on branded and patented medicines from 1 October, unless the maker is building a factory in the United States. Generic medicines are not covered."
+   },
+   {
+    "number": 8,
+    "headline": "Oil producers change course",
+    "body": "Major oil producers meet and agree to change their supply plan for May."
+   }
+  ],
+  "2": [
+   {
+    "number": 1,
+    "headline": "Strikes in the Middle East",
+    "body": "Israel carries out air strikes on targets in Iran and Iran responds. Traders watch whether exports from the region will be affected."
+   },
+   {
+    "number": 2,
+    "headline": "Software exporter results",
+    "body": "A large Indian information technology company reports quarterly profit down 7.3% to ₹6,106 crore. It wins large deals worth $3.2 billion in the quarter."
+   },
+   {
+    "number": 3,
+    "headline": "New tax on fuel exporters",
+    "body": "The government puts an export duty on petrol, diesel and jet fuel and a special tax of ₹23,250 a tonne on crude oil produced in India, saying fuel exporters are earning unusually high profits."
+   },
+   {
+    "number": 4,
+    "headline": "Consumer goods results",
+    "body": "A large consumer goods company reports quarterly profit up 6.9% to ₹2,556 crore. Its expenses also rise, to ₹12,167 crore from ₹11,531 crore a year ago."
+   },
+   {
+    "number": 5,
+    "headline": "Trade talks make progress",
+    "body": "Trade talks between the United States and China show signs of progress and the dollar strengthens. Some markets had been setting record highs for months."
+   },
+   {
+    "number": 6,
+    "headline": "Carmaker buys into a bank",
+    "body": "A large maker of cars and tractors buys a 3.53% stake in a private bank for ₹417 crore. It says it may buy more but will stay below 9.9%."
+   },
+   {
+    "number": 7,
+    "headline": "Engineering company outlook",
+    "body": "A large engineering and construction company plans for 10% growth in new orders and a margin of 8.25% for the new year. It says the general election may delay some orders."
+   },
+   {
+    "number": 8,
+    "headline": "Mine accident in Indonesia",
+    "body": "A flow of wet mud stops work at one of the largest copper mines in the world, in Indonesia. The owner says it cannot meet some deliveries for now."
+   },
+   {
+    "number": 9,
+    "headline": "Drug maker results",
+    "body": "A large Indian drug maker reports quarterly profit of ₹982.51 crore against a loss a year ago. Revenue rises to ₹7,224.17 crore from ₹6,208.79 crore."
+   }
+  ],
+  "3": [
+   {
+    "number": 1,
+    "headline": "Tariff pause",
+    "body": "The United States pauses most of its new import taxes for 90 days but raises them further on China. Inflation in the United States comes in lower than expected."
+   },
+   {
+    "number": 2,
+    "headline": "Second complaint to the regulator",
+    "body": "News reports say a second complaint against a large Indian drug maker has reached the market regulator. The company says it has not received any such complaint."
+   },
+   {
+    "number": 3,
+    "headline": "India's most valuable company reports results",
+    "body": "India's largest listed company reports quarterly profit up 2.4% to ₹19,407 crore. Its telecom arm grows profit by 26% while group debt stands at ₹3.47 lakh crore."
+   },
+   {
+    "number": 4,
+    "headline": "Retaliation in the Gulf",
+    "body": "After a weekend of strikes in the Gulf region, a retaliation strike hits a military base. Oil fields and shipping lanes are not targeted and tankers keep moving."
+   },
+   {
+    "number": 5,
+    "headline": "Consumer goods company results",
+    "body": "A large consumer goods company says growth in city markets is slowing. Its quarterly sales rise 2.36% to ₹15,703 crore while profit slips 2.33% to ₹2,595 crore."
+   },
+   {
+    "number": 6,
+    "headline": "Letter to the board",
+    "body": "Some employees of a large Indian information technology company, without revealing their names, write to its board about how top management approves deals and reports some numbers. The board says it will look into the complaint."
+   },
+   {
+    "number": 7,
+    "headline": "Online investors pile in",
+    "body": "Online forums urge small investors to buy one precious metal, claiming that large banks hold big bets against it. Coin dealers report heavy demand."
+   },
+   {
+    "number": 8,
+    "headline": "Utility vehicle maker reports results",
+    "body": "A large maker of sport utility vehicles and tractors reports quarterly profit up 4% to ₹2,754 crore and lays out a large spending plan for new vehicles."
+   },
+   {
+    "number": 9,
+    "headline": "Engineering giant results",
+    "body": "India's largest engineering and construction company reports quarterly profit up 69%, including a one-time gain of ₹484 crore. It expects new orders to grow 20% this year."
+   }
+  ]
+ },
+ "effects": [
+  {
+   "phase": 1,
+   "story": 1,
+   "headline": "Unlimited support from the central bank",
+   "asset": "Gold",
+   "effect": "+5.59",
+   "realEvent": "The United States Federal Reserve announced open-ended bond buying.",
+   "explanation": "Printing money to buy bonds lowers interest rates and weakens the dollar, which makes gold more attractive.",
+   "realMove": "+5.59%: New York Commodity Exchange gold futures settled at $1,567.60 an ounce, up $83 (reported as 5.6%) on 23 March 2020.",
+   "source": "https://coinnews.net/2020/03/23/gold-jumps-5-6-silver-soars-7-1"
+  },
+  {
+   "phase": 1,
+   "story": 1,
+   "headline": "Unlimited support from the central bank",
+   "asset": "Silver",
+   "effect": "+7.07",
+   "realEvent": "The United States Federal Reserve announced open-ended bond buying.",
+   "explanation": "Silver moves with gold on cheap money and bounced after a steep fall earlier that month.",
+   "realMove": "+7.07%: New York Commodity Exchange silver futures settled at $13.261 an ounce, up 87.6 cents (reported as 7.1%) on 23 March 2020.",
+   "source": "https://coinnews.net/2020/03/23/gold-jumps-5-6-silver-soars-7-1"
+  },
+  {
+   "phase": 1,
+   "story": 2,
+   "headline": "New work visa fee",
+   "asset": "Infosys",
+   "effect": "-2.61",
+   "realEvent": "United States fee of $100,000 on new H-1B applications filed after 21 September 2025.",
+   "explanation": "Indian technology companies send many engineers to the United States on this visa, so their costs could rise.",
+   "realMove": "-2.61% (the Nifty information technology index fell 2.95%) on 22 September 2025.",
+   "source": "https://www.businesstoday.in/markets/stocks/story/h-1b-visa-fee-hike-triggers-sharp-selloff-in-indian-it-stocks-rs-84000-crore-erased-in-a-day-495178-2025-09-22"
+  },
+  {
+   "phase": 1,
+   "story": 3,
+   "headline": "Saudi oil giant to buy a stake",
+   "asset": "Reliance Industries",
+   "effect": "+9.72",
+   "realEvent": "Reliance Industries annual general meeting: Saudi Aramco to buy 20% of the oil-to-chemicals business and a plan to be free of net debt by 31 March 2021.",
+   "explanation": "The stake sales put a high value on the business and gave a clear plan to cut debt.",
+   "realMove": "+9.72%: closed at ₹1,275 on the Bombay Stock Exchange (National Stock Exchange of India: +9.74% at ₹1,275.30) on 13 August 2019.",
+   "source": "https://www.business-standard.com/amp/article/pti-stories/ril-soars-10-m-cap-surges-by-rs-71-638-cr-after-a-slew-of-pro-investor-announcements-119081301396_1.html"
+  },
+  {
+   "phase": 1,
+   "story": 4,
+   "headline": "China hits back",
+   "asset": "Copper",
+   "effect": "-6.26",
+   "realEvent": "China's retaliation to the United States tariffs.",
+   "explanation": "A trade war between the 2 biggest economies raises fears of a recession, which cuts demand for industrial metals.",
+   "realMove": "-6.26%: London Metal Exchange 3-month copper closed at $8,780 a tonne, down $586.50 on 4 April 2025.",
+   "source": "https://news.metal.com/newscontent/103263285/base-metals-experienced-a-comprehensive-decline-with-copper-futures-dropping-by-over-6-at-the-lme-closing-on-april-4"
+  },
+  {
+   "phase": 1,
+   "story": 5,
+   "headline": "Lower Goods and Services Tax",
+   "asset": "Hindustan Unilever",
+   "effect": "+2.43",
+   "realEvent": "Goods and Services Tax reform, first signalled after 15 August 2025 and approved by the Goods and Services Tax Council on 3 September 2025.",
+   "explanation": "Lower tax on soaps, shampoos and other daily products can raise demand for a consumer goods maker.",
+   "realMove": "+2.43%: closed at ₹2,668 on 20 August 2025 (when the cut was signalled).",
+   "source": "https://hdfcsky.com/news/hul-share-ended-the-day-up-by-more-than-2-today-on-likely-gst-rate-cut-boost"
+  },
+  {
+   "phase": 1,
+   "story": 5,
+   "headline": "Lower Goods and Services Tax",
+   "asset": "Mahindra and Mahindra",
+   "effect": "+5.96",
+   "realEvent": "Goods and Services Tax reform, first signalled after 15 August 2025 and approved by the Goods and Services Tax Council on 3 September 2025.",
+   "explanation": "Cheaper vehicles and tractors can raise sales for a car and tractor maker. It led auto stocks that day.",
+   "realMove": "+5.96%: close on the Bombay Stock Exchange on 4 September 2025 (the day after the council's decision).",
+   "source": "https://www.outlookbusiness.com/markets/mm-jumps-6-other-auto-stocks-end-marginally-higher-after-sharp-intra-day-rally-on-gst-reforms"
+  },
+  {
+   "phase": 1,
+   "story": 6,
+   "headline": "Engineering company results",
+   "asset": "Larsen and Toubro",
+   "effect": "+4.60",
+   "realEvent": "Larsen and Toubro results for January to March 2025.",
+   "explanation": "Higher profit and a record order book.",
+   "realMove": "+4.60%: closed at ₹3,477 on the National Stock Exchange of India on 9 May 2025.",
+   "source": "https://www.freepressjournal.in/business/lt-shares-soar-after-strong-q4-profit-jumps-25-higher-revenue-one-time-gain-drive-growth"
+  },
+  {
+   "phase": 1,
+   "story": 7,
+   "headline": "Tax on imported medicines",
+   "asset": "Sun Pharmaceutical",
+   "effect": "-2.14",
+   "realEvent": "United States tariff of 100% on branded and patented drug imports from 1 October 2025.",
+   "explanation": "Sun Pharmaceutical sells branded medicines in the United States, a market that gave 31% of its revenue in 2024-25. It led the fall among drug makers; the model uses the fall of the Nifty Pharma index that day.",
+   "realMove": "Nifty Pharma index -2.14% at the close; Sun Pharmaceutical led the losers on the Sensex on 26 September 2025.",
+   "source": "https://insights.dsij.in/dsijarticledetail/nifty-extends-6-day-losing-streak-small-caps-see-biggest-fall-in-6-months-id003-52845"
+  },
+  {
+   "phase": 1,
+   "story": 8,
+   "headline": "Oil producers change course",
+   "asset": "Crude Oil",
+   "effect": "-6.42",
+   "realEvent": "The oil producers' group agreed to add 411,000 barrels a day in May instead of 135,000. New United States tariffs on the same day raised fears of slower growth.",
+   "explanation": "More supply and the risk of a slower world economy both push oil prices down.",
+   "realMove": "-6.42%: Brent crude settled at $70.14 a barrel, down $4.81 on 3 April 2025.",
+   "source": "https://hartenergy.com/exclusives/oil-dives-more-6-steepest-fall-3-years-tariffs-opec-supply-boost-212504"
+  },
+  {
+   "phase": 2,
+   "story": 1,
+   "headline": "Strikes in the Middle East",
+   "asset": "Crude Oil",
+   "effect": "+7.02",
+   "realEvent": "Israel and Iran exchanged air strikes.",
+   "explanation": "The Middle East supplies a large share of the world's oil, so a war there raises the risk of a supply shock.",
+   "realMove": "+7.02%: Brent crude settled at $74.23 a barrel, up $4.87 on 13 June 2025.",
+   "source": "https://www.thestar.com.my/business/2025/06/14/oil-settles-up7-as-israel-iran-trade-air-strikes"
+  },
+  {
+   "phase": 2,
+   "story": 2,
+   "headline": "Software exporter results",
+   "asset": "Infosys",
+   "effect": "+7.84",
+   "realEvent": "Infosys results for October to December 2023.",
+   "explanation": "The large deal wins mattered more to the market than the fall in profit.",
+   "realMove": "+7.84%: closed at ₹1,612.20 on the Bombay Stock Exchange on 12 January 2024.",
+   "source": "https://theprint.in/economy/infosys-shares-jump-8-pc-after-december-quarter-earnings-mcap-climbs-rs-48652-73-cr/1921311"
+  },
+  {
+   "phase": 2,
+   "story": 3,
+   "headline": "New tax on fuel exporters",
+   "asset": "Reliance Industries",
+   "effect": "-7.14",
+   "realEvent": "The government announced export duties on fuels and a windfall tax on domestic crude oil.",
+   "explanation": "Reliance Industries runs one of the world's largest export refineries, so a tax on fuel exports cuts its profit.",
+   "realMove": "-7.14%: closed at ₹2,408.95 on the Bombay Stock Exchange on 1 July 2022.",
+   "source": "https://udayavani.com/english-news/reliance-industries-stock-tumbles-over-7-pc-ongc-tanks-more-than-13-pc"
+  },
+  {
+   "phase": 2,
+   "story": 4,
+   "headline": "Consumer goods results",
+   "asset": "Hindustan Unilever",
+   "effect": "-2.39",
+   "realEvent": "Hindustan Unilever results for April to June 2023.",
+   "explanation": "Profit grew but costs rose and the numbers were below what the market expected.",
+   "realMove": "-2.39%: ₹2,637.70 on the Bombay Stock Exchange (National Stock Exchange of India: -2.45% at ₹2,636.85) on 21 July 2023.",
+   "source": "https://www.latestly.com/agency-news/latest-news-hindustan-unilever-shares-fall-over-2-pc-after-june-quarter-earnings-5281913.html"
+  },
+  {
+   "phase": 2,
+   "story": 5,
+   "headline": "Trade talks make progress",
+   "asset": "Gold",
+   "effect": "-5.74",
+   "realEvent": "Profit-taking after a record run in precious metals, easing trade tension and a stronger dollar.",
+   "explanation": "Less fear and a stronger dollar reduce the demand for gold as a safe place. Traders also took profits after record prices. Spot gold fell 5.5%, its steepest fall since August 2020.",
+   "realMove": "-5.74%: gold futures settled at $4,087.70 an ounce, down $248.70 on 21 October 2025.",
+   "source": "https://www.investmentnews.com/alternatives/gold-silver-post-steepest-declines-in-years-as-rally-stalls/262658"
+  },
+  {
+   "phase": 2,
+   "story": 5,
+   "headline": "Trade talks make progress",
+   "asset": "Silver",
+   "effect": "-7.20",
+   "realEvent": "Profit-taking after a record run in precious metals, easing trade tension and a stronger dollar.",
+   "explanation": "Silver had risen even faster than gold and fell harder in the same sell-off.",
+   "realMove": "-7.2%: silver futures fell to $47.45 an ounce on 21 October 2025.",
+   "source": "https://www.investmentnews.com/alternatives/gold-silver-post-steepest-declines-in-years-as-rally-stalls/262658"
+  },
+  {
+   "phase": 2,
+   "story": 6,
+   "headline": "Carmaker buys into a bank",
+   "asset": "Mahindra and Mahindra",
+   "effect": "-6.39",
+   "realEvent": "Mahindra and Mahindra bought 3.53% of RBL Bank (formerly Ratnakar Bank) for ₹417 crore.",
+   "explanation": "Investors worried about the company putting money outside its core business.",
+   "realMove": "-6.39%: closed at ₹1,446.85 on 27 July 2023.",
+   "source": "https://www.zeebiz.com/markets/stocks/news-mahindra-and-mahindra-acquisition-rbl-bank-share-price-nse-bse-price-target-anil-singhvi-view-246331"
+  },
+  {
+   "phase": 2,
+   "story": 7,
+   "headline": "Engineering company outlook",
+   "asset": "Larsen and Toubro",
+   "effect": "-6.00",
+   "realEvent": "Larsen and Toubro results for January to March 2024 and outlook for 2024-25.",
+   "explanation": "The outlook for orders and margins disappointed the market.",
+   "realMove": "-6%: closed at ₹3,276.15 on the Bombay Stock Exchange (National Stock Exchange of India: -6% at ₹3,275.45) on 9 May 2024.",
+   "source": "https://www.latestly.com/agency-news/latest-news-l-mcap-erodes-by-rs-28737-cr-5952589.html"
+  },
+  {
+   "phase": 2,
+   "story": 8,
+   "headline": "Mine accident in Indonesia",
+   "asset": "Copper",
+   "effect": "+3.60",
+   "realEvent": "Freeport-McMoRan declared force majeure at the Grasberg mine.",
+   "explanation": "Less supply from a very large mine. London copper had its biggest one-day rise in 5 months.",
+   "realMove": "+3.6%: London Metal Exchange copper settled above $10,336 a tonne, the highest since May 2024 on 24 September 2025.",
+   "source": "https://think.ing.com/articles/the-commodities-feed-copper-jumps-after-grasberg-force-majeure"
+  },
+  {
+   "phase": 2,
+   "story": 9,
+   "headline": "Drug maker results",
+   "asset": "Sun Pharmaceutical",
+   "effect": "+6.91",
+   "realEvent": "Sun Pharmaceutical results for April to June 2018.",
+   "explanation": "The return to profit and higher revenue beat what the market expected.",
+   "realMove": "+6.91%: closed at ₹601.65 on the Bombay Stock Exchange (National Stock Exchange of India: +7.39% at ₹605.60) on 14 August 2018.",
+   "source": "https://www.business-standard.com/article/pti-stories/sun-pharma-shares-soar-over-7-after-q1-earnings-118081401088_1.html"
+  },
+  {
+   "phase": 3,
+   "story": 1,
+   "headline": "Tariff pause",
+   "asset": "Gold",
+   "effect": "+2.98",
+   "realEvent": "90-day pause on reciprocal tariffs (9 April 2025) and a surprise fall in United States consumer prices (10 April 2025).",
+   "explanation": "The fight with China kept investors nervous and a weaker dollar helped gold.",
+   "realMove": "+2.98%: gold futures settled at $3,079.40 an ounce, up $89.20 (reported as 3%) on 9 April 2025 (the day of the pause).",
+   "source": "https://www.argaam.com/en/article/articledetail/id/1803591"
+  },
+  {
+   "phase": 3,
+   "story": 1,
+   "headline": "Tariff pause",
+   "asset": "Copper",
+   "effect": "+4.35",
+   "realEvent": "90-day pause on reciprocal tariffs (9 April 2025) and a surprise fall in United States consumer prices (10 April 2025).",
+   "explanation": "Less fear of a trade war and a weaker dollar lifted industrial metals.",
+   "realMove": "+4.35%: London Metal Exchange 3-month copper closed at $8,988 a tonne, up $375 on 10 April 2025.",
+   "source": "https://news.metal.com/newscontent/103272433/Base-metals-rebounded-across-the-board-and-trade-concerns-eased-[LME-closing-on-April-10]"
+  },
+  {
+   "phase": 3,
+   "story": 2,
+   "headline": "Second complaint to the regulator",
+   "asset": "Sun Pharmaceutical",
+   "effect": "-8.52",
+   "realEvent": "Reports of fresh whistleblower allegations against Sun Pharmaceutical sent to the Securities and Exchange Board of India.",
+   "explanation": "A second complaint after the one in December 2018 deepened worries about governance.",
+   "realMove": "-8.52%: closed at ₹390.75 on the Bombay Stock Exchange (National Stock Exchange of India: -8.51% at ₹390.25) on 18 January 2019.",
+   "source": "https://business-standard.com/article/pti-stories/sun-pharma-shares-crash-8-5-amid-reports-of-fresh-whistleblower-complaint-119011800802_1.html"
+  },
+  {
+   "phase": 3,
+   "story": 3,
+   "headline": "India's most valuable company reports results",
+   "asset": "Reliance Industries",
+   "effect": "+5.27",
+   "realEvent": "Reliance Industries results for January to March 2025.",
+   "explanation": "Profit and the telecom business did better than the market expected.",
+   "realMove": "+5.27%: closed at ₹1,368.50 on the Bombay Stock Exchange (National Stock Exchange of India: +5.06% at ₹1,366.30) on 28 April 2025 (first trading day after the results).",
+   "source": "https://www.freepressjournal.in/business/reliance-industries-shares-jump-over-5-post-q4-earnings-market-valuation-soars-92629-crore"
+  },
+  {
+   "phase": 3,
+   "story": 4,
+   "headline": "Retaliation in the Gulf",
+   "asset": "Crude Oil",
+   "effect": "-7.18",
+   "realEvent": "Iran's retaliation against a United States military base in Qatar spared oil facilities and shipping.",
+   "explanation": "The feared supply shock did not happen, so the war premium in oil prices fell away.",
+   "realMove": "-7.18%: Brent crude settled at $71.48 a barrel, down $5.53 (reported as 7.2%) on 23 June 2025.",
+   "source": "https://www.marketscreener.com/news/latest/Oil-settles-down-7-after-Iran-attacks-US-military-base-in-Qatar-not-tankers--50303535/"
+  },
+  {
+   "phase": 3,
+   "story": 5,
+   "headline": "Consumer goods company results",
+   "asset": "Hindustan Unilever",
+   "effect": "-5.81",
+   "realEvent": "Hindustan Unilever results for July to September 2024.",
+   "explanation": "Weak demand in cities and a small fall in profit.",
+   "realMove": "-5.81%: closed at ₹2,504.75 on the National Stock Exchange of India (Bombay Stock Exchange: -5.83% at ₹2,502.95) on 24 October 2024.",
+   "source": "https://deccanherald.com/amp/story/business%2Fcompanies%2Fhindustan-unilever-shares-tumble-nearly-6-post-earnings-market-valuation-falls-by-rs-36430-crore-3247202"
+  },
+  {
+   "phase": 3,
+   "story": 6,
+   "headline": "Letter to the board",
+   "asset": "Infosys",
+   "effect": "-16.65",
+   "realEvent": "Whistleblower complaint alleging unethical practices by the chief executive officer and chief financial officer of Infosys.",
+   "explanation": "Questions about the accounts and the top management hurt trust in the company.",
+   "realMove": "-16.65%: closed at ₹640 on the National Stock Exchange of India (Bombay Stock Exchange: -16.21% at ₹643.30) on 22 October 2019.",
+   "source": "https://www.business-standard.com/amp/article/pti-stories/infosys-shares-nosedive-nearly-17-pc-m-cap-drops-by-rs-53-451-cr-on-whistleblower-complaint-119102200810_1.html"
+  },
+  {
+   "phase": 3,
+   "story": 7,
+   "headline": "Online investors pile in",
+   "asset": "Silver",
+   "effect": "+9.29",
+   "realEvent": "The online silver squeeze after the GameStop rally. Gold rose only 0.74% that day.",
+   "explanation": "The buying was aimed at silver. It posted its best close since 2013.",
+   "realMove": "+9.29%: New York Commodity Exchange silver futures settled at $29.418 an ounce, up $2.50 (reported as 9.3%) on 1 February 2021.",
+   "source": "https://www.coinnews.net/2021/02/01/gold-rises-in-feb-start-silver-marks-best-close-since-2013"
+  },
+  {
+   "phase": 3,
+   "story": 8,
+   "headline": "Utility vehicle maker reports results",
+   "asset": "Mahindra and Mahindra",
+   "effect": "+6.00",
+   "realEvent": "Mahindra and Mahindra results for January to March 2024 (out on 16 May 2024).",
+   "explanation": "Strong demand for its vehicles and a clear growth plan.",
+   "realMove": "+6%: closed at ₹2,514.45 on the Bombay Stock Exchange on 17 May 2024.",
+   "source": "https://www.business-standard.com/amp/markets/news/m-m-s-stock-races-ahead-on-strong-q4-performance-outlook-healthy-124051701354_1.html"
+  },
+  {
+   "phase": 3,
+   "story": 9,
+   "headline": "Engineering giant results",
+   "asset": "Larsen and Toubro",
+   "effect": "+6.40",
+   "realEvent": "Larsen and Toubro results for January to March 2014.",
+   "explanation": "Strong profit and a confident order outlook.",
+   "realMove": "+6.40%: closed at ₹1,648 on the Bombay Stock Exchange (National Stock Exchange of India: +6.70% at ₹1,649) on 2 June 2014.",
+   "source": "https://www.business-standard.com/article/pti-stories/l-t-shares-end-nearly-7-higher-on-smart-earnings-114060201022_1.html"
+  }
+ ],
+ "swans": {
+  "2": {
+   "title": "Counting day shock (-5.93% on all 6 stocks, applied at once)",
+   "notes": "• Real event: 4 June 2024, general election counting day. Early trends showed the ruling party might fall short of a clear majority after exit polls had predicted a big win. The Nifty 50 index fell 1,379.40 points (5.93%) to 21,884.50 and the Sensex fell 5.74%, the biggest one-day fall in 4 years. The model applies the Nifty 50 move to every stock. • Source: https://www.siasat.com/bloodbath-on-d-street-sensex-nifty-tank-nearly-6-biggest-1-day-fall-in-4-years-30 38605/amp/"
+  },
+  "3": {
+   "title": "Surprise tax cut (+5.32% on all 6 stocks, applied at once)",
+   "notes": "• Real event: 20 September 2019. The government cut the corporate tax rate to 25.17%. The Nifty 50 rose 569.40 points (5.32%) to 11,274.20 and the Sensex rose 1,921.15 points (5.32%), the biggest one-day gain in 10 years. The model applies the Nifty 50 move to every stock. • Source: https://www.business-standard.com/article/pti-stories/sensex-zooms-1-921-pts-on-fm-s-tax-booster-auto-b ank-stocks-soar-119092000708_1.html"
+  }
+ }
+}

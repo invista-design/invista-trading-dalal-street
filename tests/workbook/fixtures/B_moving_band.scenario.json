@@ -1,0 +1,4287 @@
+{
+ "name": "B_moving_band",
+ "settings": {
+  "circuit": "0.12",
+  "base": 2,
+  "wn": "0.4",
+  "wt": "0.6",
+  "minv": "50000",
+  "limit": "0.3"
+ },
+ "names": [
+  "Alpha Capital",
+  "Bull Run",
+  "Chartists",
+  "Delta Desk",
+  "Equinox",
+  "Fibonacci",
+  "Gamma Gains",
+  "Hedgehogs",
+  "Ichimoku",
+  "Jade Traders",
+  "Kite Fund",
+  "Long Haul",
+  "Momentum",
+  "Nifty Ninjas",
+  "Options Club"
+ ],
+ "phases": {
+  "1": {
+   "desks": {
+    "A": [
+     {
+      "buyer": "Chartists",
+      "seller": "Delta Desk",
+      "asset": "Reliance Industries",
+      "qty": 12,
+      "price": "1638.75",
+      "cancel": true
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Alpha Capital",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "2021.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Ichimoku",
+      "asset": "Infosys",
+      "qty": 7,
+      "price": "1105.07",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Kite Fund",
+      "asset": "Infosys",
+      "qty": 1,
+      "price": "1060.31",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Fibonacci",
+      "asset": "Larsen and Toubro",
+      "qty": 12,
+      "price": "1860.26",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Gamma Gains",
+      "asset": "Reliance Industries",
+      "qty": 10,
+      "price": "2048.44",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Chartists",
+      "asset": "Infosys",
+      "qty": 4,
+      "price": "1034.44",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Alpha Capital",
+      "asset": "Reliance Industries",
+      "qty": 93,
+      "price": "2136.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Equinox",
+      "asset": "Hindustan Unilever",
+      "qty": 9,
+      "price": "1965.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Bull Run",
+      "asset": "Reliance Industries",
+      "qty": 9,
+      "price": "1967.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Alpha Capital",
+      "asset": "Reliance Industries",
+      "qty": 5,
+      "price": "2120.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Kite Fund",
+      "asset": "Infosys",
+      "qty": 3,
+      "price": "1099.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Kite Fund",
+      "asset": "Gold",
+      "qty": 11,
+      "price": "1107.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Ichimoku",
+      "asset": "Reliance Industries",
+      "qty": 2,
+      "price": "2000.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Ichimoku",
+      "asset": "Infosys",
+      "qty": 10,
+      "price": "1153.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Ichimoku",
+      "asset": "Sun Pharmaceutical",
+      "qty": 11,
+      "price": "1209.68",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Gamma Gains",
+      "asset": "Reliance Industries",
+      "qty": 3,
+      "price": "2113.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Delta Desk",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "1816.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Fibonacci",
+      "asset": "Reliance Industries",
+      "qty": 11,
+      "price": "2009.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Jade Traders",
+      "asset": "Reliance Industries",
+      "qty": 5,
+      "price": "1932.24",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Gamma Gains",
+      "asset": "Reliance Industries",
+      "qty": 75,
+      "price": "2052.23",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Delta Desk",
+      "asset": "Infosys",
+      "qty": 2,
+      "price": "1185.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Equinox",
+      "asset": "Reliance Industries",
+      "qty": 2,
+      "price": "2099.197",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Equinox",
+      "asset": "Reliance Industries",
+      "qty": 2,
+      "price": "2064.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Nifty Ninjas",
+      "asset": "Hindustan Unilever",
+      "qty": 8,
+      "price": "1784.98",
+      "cancel": true
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Bull Run",
+      "asset": "Infosys",
+      "qty": 146,
+      "price": "1250.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Delta Desk",
+      "asset": "Reliance Industries",
+      "qty": 140,
+      "price": "2136.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Momentum",
+      "asset": "Hindustan Unilever",
+      "qty": 83,
+      "price": "2056.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Bull Run",
+      "asset": "Infosys",
+      "qty": 146,
+      "price": "1250.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Delta Desk",
+      "asset": "Reliance Industries",
+      "qty": 140,
+      "price": "2136.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Momentum",
+      "asset": "Hindustan Unilever",
+      "qty": 83,
+      "price": "2056.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Alpha Capital",
+      "asset": "Reliance Industries",
+      "qty": 12,
+      "price": "2209.10",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Delta Desk",
+      "asset": "Reliance Industries",
+      "qty": 7,
+      "price": "2277.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Fibonacci",
+      "asset": "Infosys",
+      "qty": 7,
+      "price": "1080.43",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Long Haul",
+      "asset": "Infosys",
+      "qty": 43,
+      "price": "1121.98",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Equinox",
+      "asset": "Hindustan Unilever",
+      "qty": 3,
+      "price": "1788.55",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Delta Desk",
+      "asset": "Hindustan Unilever",
+      "qty": 4,
+      "price": "2235.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Fibonacci",
+      "asset": "Hindustan Unilever",
+      "qty": 10,
+      "price": "2085.45",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Alpha Capital",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1160.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Alpha Capital",
+      "asset": "Hindustan Unilever",
+      "qty": 10,
+      "price": "2095.04",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Kite Fund",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "2150.14",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Kite Fund",
+      "asset": "Hindustan Unilever",
+      "qty": 1,
+      "price": "1893.71",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Chartists",
+      "asset": "Infosys",
+      "qty": 131,
+      "price": "1250.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Alpha Capital",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1250.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Delta Desk",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "2136.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Fibonacci",
+      "asset": "Hindustan Unilever",
+      "qty": 11,
+      "price": "2056.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Momentum",
+      "asset": "Reliance Industries",
+      "qty": 12,
+      "price": "2221.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Bull Run",
+      "asset": "Hindustan Unilever",
+      "qty": 15,
+      "price": "2085.97",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Bull Run",
+      "asset": "Reliance Industries",
+      "qty": 148,
+      "price": "1929.57",
+      "cancel": false
+     }
+    ],
+    "B": [
+     {
+      "buyer": "Kite Fund",
+      "seller": "Momentum",
+      "asset": "Mahindra and Mahindra",
+      "qty": 46,
+      "price": "3213.07",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Jade Traders",
+      "asset": "Sun Pharmaceutical",
+      "qty": 11,
+      "price": "1778.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Chartists",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "3820.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Long Haul",
+      "asset": "Larsen and Toubro",
+      "qty": 2000,
+      "price": "3829.32",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Gamma Gains",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2000,
+      "price": "1795.44",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Momentum",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1758.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Nifty Ninjas",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "1758.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Options Club",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "1588.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Jade Traders",
+      "asset": "Mahindra and Mahindra",
+      "qty": 5,
+      "price": "3204.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Hedgehogs",
+      "asset": "Larsen and Toubro",
+      "qty": 5,
+      "price": "4142.95",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Alpha Capital",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1498.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Momentum",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "3119.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Nifty Ninjas",
+      "asset": "Mahindra and Mahindra",
+      "qty": 11,
+      "price": "3899.86",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Kite Fund",
+      "asset": "Larsen and Toubro",
+      "qty": 11,
+      "price": "4157.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Options Club",
+      "asset": "Sun Pharmaceutical",
+      "qty": 6,
+      "price": "1623.93",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Options Club",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1487.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Hedgehogs",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "4096.02",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Options Club",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "4303.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Hedgehogs",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "4166.06",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Hedgehogs",
+      "asset": "Mahindra and Mahindra",
+      "qty": 6,
+      "price": "4364.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Kite Fund",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "4414.10",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Gamma Gains",
+      "asset": "Larsen and Toubro",
+      "qty": 4,
+      "price": "4067.11",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Fibonacci",
+      "asset": "Larsen and Toubro",
+      "qty": 9,
+      "price": "4152.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Gamma Gains",
+      "asset": "Mahindra and Mahindra",
+      "qty": 11,
+      "price": "4422.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Nifty Ninjas",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "4720.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Hedgehogs",
+      "asset": "Larsen and Toubro",
+      "qty": 9,
+      "price": "5190.65",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Kite Fund",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "5901.10",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Kite Fund",
+      "asset": "Larsen and Toubro",
+      "qty": 3,
+      "price": "3790.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Kite Fund",
+      "asset": "Mahindra and Mahindra",
+      "qty": 10,
+      "price": "6354.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Equinox",
+      "asset": "Sun Pharmaceutical",
+      "qty": 5,
+      "price": "1859.66",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Fibonacci",
+      "asset": "Larsen and Toubro",
+      "qty": 118,
+      "price": "4004.26",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Ichimoku",
+      "asset": "Mahindra and Mahindra",
+      "qty": 5,
+      "price": "5890.35",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Jade Traders",
+      "asset": "Sun Pharmaceutical",
+      "qty": 12,
+      "price": "2043.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Nifty Ninjas",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2000,
+      "price": "2166.62",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Jade Traders",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "6009.34",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Gamma Gains",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "4139.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Bull Run",
+      "asset": "Larsen and Toubro",
+      "qty": 12,
+      "price": "4012.10",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Nifty Ninjas",
+      "asset": "Larsen and Toubro",
+      "qty": 12,
+      "price": "3689.53",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Jade Traders",
+      "asset": "Larsen and Toubro",
+      "qty": 9,
+      "price": "4390.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Momentum",
+      "asset": "Sun Pharmaceutical",
+      "qty": 8,
+      "price": "1960.66",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Momentum",
+      "asset": "Sun Pharmaceutical",
+      "qty": 11,
+      "price": "1937.33",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Long Haul",
+      "asset": "Larsen and Toubro",
+      "qty": 7,
+      "price": "4320.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Bull Run",
+      "asset": "Larsen and Toubro",
+      "qty": 8,
+      "price": "4713.28",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Gamma Gains",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1958.25",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Gamma Gains",
+      "asset": "Larsen and Toubro",
+      "qty": 7,
+      "price": "4875.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Gamma Gains",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "5520.18",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Momentum",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1876.98",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Options Club",
+      "asset": "Larsen and Toubro",
+      "qty": 10,
+      "price": "4655.01",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Chartists",
+      "asset": "Mahindra and Mahindra",
+      "qty": 12,
+      "price": "5595.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Gamma Gains",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "7511.68",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Delta Desk",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "6944.55",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Kite Fund",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "7709.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Kite Fund",
+      "asset": "Larsen and Toubro",
+      "qty": 4,
+      "price": "4475.09",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Fibonacci",
+      "asset": "Sun Pharmaceutical",
+      "qty": 76,
+      "price": "1564.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Fibonacci",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "8337.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Options Club",
+      "asset": "Sun Pharmaceutical",
+      "qty": 3,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Long Haul",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "9062.12",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Hedgehogs",
+      "asset": "Larsen and Toubro",
+      "qty": 12,
+      "price": "5593.86",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Alpha Capital",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "9474.45",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Options Club",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "1747.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Alpha Capital",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "1898.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Hedgehogs",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "9794.34",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Jade Traders",
+      "asset": "Sun Pharmaceutical",
+      "qty": 11,
+      "price": "1808.28",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Momentum",
+      "asset": "Mahindra and Mahindra",
+      "qty": 4,
+      "price": "9130.28",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Alpha Capital",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "9102.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Nifty Ninjas",
+      "asset": "Sun Pharmaceutical",
+      "qty": 5,
+      "price": "1630.71",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Options Club",
+      "asset": "Larsen and Toubro",
+      "qty": 4,
+      "price": "4675.57",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Nifty Ninjas",
+      "asset": "Sun Pharmaceutical",
+      "qty": 12,
+      "price": "1695.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Options Club",
+      "asset": "Sun Pharmaceutical",
+      "qty": 12,
+      "price": "1564.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Alpha Capital",
+      "asset": "Sun Pharmaceutical",
+      "qty": 8,
+      "price": "1408.36",
+      "cancel": false
+     }
+    ],
+    "C": [
+     {
+      "buyer": "Equinox",
+      "seller": "Delta Desk",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "9132.65",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Equinox",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "134081.35",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Jade Traders",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1256.01",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Nifty Ninjas",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "193122.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Hedgehogs",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "9368.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Equinox",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1373.32",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Options Club",
+      "asset": "Gold",
+      "qty": 11,
+      "price": "121987.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Jade Traders",
+      "asset": "Silver",
+      "qty": 14,
+      "price": "193084.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Nifty Ninjas",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "8916.72",
+      "cancel": true
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Nifty Ninjas",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "205386.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Jade Traders",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "200724.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Chartists",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "194240.64",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Bull Run",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "142300.54",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Options Club",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "147394.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Ichimoku",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "179225.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Momentum",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1314.54",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Options Club",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "9114.67",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Hedgehogs",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "157019.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Ichimoku",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1243.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Long Haul",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "9461.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Bull Run",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "154648.797",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Chartists",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "190588.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Fibonacci",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "9570.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Kite Fund",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "145354.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Fibonacci",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "181592.97",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Chartists",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "9908.63",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Bull Run",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "158290.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Ichimoku",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1210.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Alpha Capital",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "166252.97",
+      "cancel": true
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Gamma Gains",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "149960.18",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Gamma Gains",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "144921.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Options Club",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "199734.11",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Alpha Capital",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "217690.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Bull Run",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1273.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Chartists",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "10194.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Alpha Capital",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "200557.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Delta Desk",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "211729.07",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Kite Fund",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1383.61",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Jade Traders",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "186458.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Fibonacci",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1368.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Ichimoku",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1478.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Kite Fund",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "184463.65",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Jade Traders",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1599.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Alpha Capital",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1493.23",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Hedgehogs",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "179427.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Ichimoku",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "149674.95",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Delta Desk",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "194876.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Momentum",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "143433.50",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Momentum",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1403.49",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Options Club",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "130997.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Gamma Gains",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "126504.59",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Nifty Ninjas",
+      "asset": "Crude Oil",
+      "qty": 2.5,
+      "price": "9250.93",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Delta Desk",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "10859.70",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Ichimoku",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "196670.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Long Haul",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "213820.49",
+      "cancel": false
+     }
+    ]
+   },
+   "cutoff": {
+    "A": 14,
+    "B": 21,
+    "C": 16
+   },
+   "impacts": [
+    "0",
+    "-0.08",
+    "0",
+    "0",
+    "0.05",
+    "0",
+    "0.03",
+    "0",
+    "0",
+    "-0.04"
+   ],
+   "overrides": {
+    "2": "1300.55",
+    "8": "180000"
+   }
+  },
+  "2": {
+   "desks": {
+    "A": [
+     {
+      "buyer": "Momentum",
+      "seller": "Jade Traders",
+      "asset": "Infosys",
+      "qty": 2,
+      "price": "1053.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Kite Fund",
+      "asset": "Reliance Industries",
+      "qty": 9,
+      "price": "1895.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Fibonacci",
+      "asset": "Infosys",
+      "qty": 11,
+      "price": "1066.00",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Delta Desk",
+      "asset": "Infosys",
+      "qty": 1,
+      "price": "1148.35",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Equinox",
+      "asset": "Hindustan Unilever",
+      "qty": 2000,
+      "price": "1958.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Hedgehogs",
+      "asset": "Reliance Industries",
+      "qty": 4,
+      "price": "1874.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Fibonacci",
+      "asset": "Hindustan Unilever",
+      "qty": 3,
+      "price": "1922.54",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Kite Fund",
+      "asset": "Hindustan Unilever",
+      "qty": 12,
+      "price": "1841.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Equinox",
+      "asset": "Hindustan Unilever",
+      "qty": 1,
+      "price": "1885.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Hedgehogs",
+      "asset": "Hindustan Unilever",
+      "qty": 7,
+      "price": "1798.13",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Kite Fund",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1094.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Equinox",
+      "asset": "Infosys",
+      "qty": 11,
+      "price": "1008.70",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Ichimoku",
+      "asset": "Hindustan Unilever",
+      "qty": 11,
+      "price": "1827.26",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Equinox",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "1734.98",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Long Haul",
+      "asset": "Infosys",
+      "qty": 4,
+      "price": "965.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Jade Traders",
+      "asset": "Hindustan Unilever",
+      "qty": 11,
+      "price": "1785.81",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Kite Fund",
+      "asset": "Reliance Industries",
+      "qty": 9,
+      "price": "1753.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Momentum",
+      "asset": "Reliance Industries",
+      "qty": 2000,
+      "price": "1727.93",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Hedgehogs",
+      "asset": "Infosys",
+      "qty": 3,
+      "price": "964.57",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Chartists",
+      "asset": "Reliance Industries",
+      "qty": 76,
+      "price": "1797.11",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Alpha Capital",
+      "asset": "Reliance Industries",
+      "qty": 60,
+      "price": "1677.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Momentum",
+      "asset": "Reliance Industries",
+      "qty": 11,
+      "price": "1637.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Alpha Capital",
+      "asset": "Hindustan Unilever",
+      "qty": 3,
+      "price": "1797.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Kite Fund",
+      "asset": "Hindustan Unilever",
+      "qty": 2,
+      "price": "1936.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Alpha Capital",
+      "asset": "Hindustan Unilever",
+      "qty": 11,
+      "price": "2072.72",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Bull Run",
+      "asset": "Infosys",
+      "qty": 6,
+      "price": "955.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Options Club",
+      "asset": "Reliance Industries",
+      "qty": 7,
+      "price": "1884.63",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Alpha Capital",
+      "asset": "Hindustan Unilever",
+      "qty": 2000,
+      "price": "2192.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Delta Desk",
+      "asset": "Reliance Industries",
+      "qty": 12,
+      "price": "1714.44",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Hedgehogs",
+      "asset": "Hindustan Unilever",
+      "qty": 5,
+      "price": "1975.51",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Fibonacci",
+      "asset": "Hindustan Unilever",
+      "qty": 5,
+      "price": "1910.71",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Momentum",
+      "asset": "Reliance Industries",
+      "qty": 3,
+      "price": "1747.01",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Delta Desk",
+      "asset": "Reliance Industries",
+      "qty": 8,
+      "price": "1673.64",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Delta Desk",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "2041.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Jade Traders",
+      "asset": "Hindustan Unilever",
+      "qty": 2000,
+      "price": "1899.14",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Gamma Gains",
+      "asset": "Reliance Industries",
+      "qty": 9,
+      "price": "1720.17",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Kite Fund",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "2551.51",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Long Haul",
+      "asset": "Infosys",
+      "qty": 7,
+      "price": "913.65",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Ichimoku",
+      "asset": "Hindustan Unilever",
+      "qty": 8,
+      "price": "1838.93",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Long Haul",
+      "asset": "Reliance Industries",
+      "qty": 9,
+      "price": "1776.23",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Jade Traders",
+      "asset": "Hindustan Unilever",
+      "qty": 2000,
+      "price": "1752.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Delta Desk",
+      "asset": "Hindustan Unilever",
+      "qty": 3,
+      "price": "1817.41",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Bull Run",
+      "asset": "Reliance Industries",
+      "qty": 4,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Kite Fund",
+      "asset": "Reliance Industries",
+      "qty": 5,
+      "price": "1808.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Options Club",
+      "asset": "Reliance Industries",
+      "qty": 4,
+      "price": "1756.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Delta Desk",
+      "asset": "Reliance Industries",
+      "qty": 7,
+      "price": "1677.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Chartists",
+      "asset": "Hindustan Unilever",
+      "qty": 8,
+      "price": "1989.70",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Bull Run",
+      "asset": "Infosys",
+      "qty": 140,
+      "price": "893.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Fibonacci",
+      "asset": "Reliance Industries",
+      "qty": 173,
+      "price": "1677.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Momentum",
+      "asset": "Hindustan Unilever",
+      "qty": 94,
+      "price": "2133.75",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Bull Run",
+      "asset": "Infosys",
+      "qty": 140,
+      "price": "893.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Fibonacci",
+      "asset": "Reliance Industries",
+      "qty": 173,
+      "price": "1677.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Momentum",
+      "asset": "Hindustan Unilever",
+      "qty": 94,
+      "price": "2133.75",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Jade Traders",
+      "asset": "Infosys",
+      "qty": 9,
+      "price": "857.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Long Haul",
+      "asset": "Infosys",
+      "qty": 6,
+      "price": "893.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Kite Fund",
+      "asset": "Hindustan Unilever",
+      "qty": 9,
+      "price": "1947.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Gamma Gains",
+      "asset": "Hindustan Unilever",
+      "qty": 5,
+      "price": "2133.75",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Nifty Ninjas",
+      "asset": "Reliance Industries",
+      "qty": 2.5,
+      "price": "1523.24",
+      "cancel": false
+     }
+    ],
+    "B": [
+     {
+      "buyer": "Chartists",
+      "seller": "Momentum",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2,
+      "price": "6478.43",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Bull Run",
+      "asset": "Mahindra and Mahindra",
+      "qty": 10,
+      "price": "6422.07",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Ichimoku",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "6363.11",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Chartists",
+      "asset": "Larsen and Toubro",
+      "qty": 9,
+      "price": "4575.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Options Club",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "6268.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Chartists",
+      "asset": "Mahindra and Mahindra",
+      "qty": 5,
+      "price": "7836.18",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Ichimoku",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "7261.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Ichimoku",
+      "asset": "Mahindra and Mahindra",
+      "qty": 11,
+      "price": "7328.60",
+      "cancel": true
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Long Haul",
+      "asset": "Larsen and Toubro",
+      "qty": 4,
+      "price": "4491.20",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Long Haul",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "6626.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Kite Fund",
+      "asset": "Sun Pharmaceutical",
+      "qty": 12,
+      "price": "1497.31",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Bull Run",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "6731.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Hedgehogs",
+      "asset": "Sun Pharmaceutical",
+      "qty": 101,
+      "price": "1445.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Nifty Ninjas",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "4542.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Alpha Capital",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "1494.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Bull Run",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2,
+      "price": "7313.51",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Bull Run",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "7282.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Long Haul",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "4090.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Gamma Gains",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "4153.12",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Hedgehogs",
+      "asset": "Mahindra and Mahindra",
+      "qty": 12,
+      "price": "6808.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Equinox",
+      "asset": "Sun Pharmaceutical",
+      "qty": 9,
+      "price": "1567.65",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Long Haul",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "4105.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Nifty Ninjas",
+      "asset": "Larsen and Toubro",
+      "qty": 5,
+      "price": "3870.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Fibonacci",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "7192.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Gamma Gains",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "7536.00",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Chartists",
+      "asset": "Larsen and Toubro",
+      "qty": 10,
+      "price": "4075.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Options Club",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1472.02",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Chartists",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2,
+      "price": "7073.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Kite Fund",
+      "asset": "Larsen and Toubro",
+      "qty": 3,
+      "price": "4187.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Long Haul",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "6590.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Alpha Capital",
+      "asset": "Mahindra and Mahindra",
+      "qty": 11,
+      "price": "5939.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Nifty Ninjas",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "7124.75",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Momentum",
+      "asset": "Larsen and Toubro",
+      "qty": 10,
+      "price": "3792.96",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Bull Run",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2000,
+      "price": "6579.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Chartists",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "3757.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Fibonacci",
+      "asset": "Sun Pharmaceutical",
+      "qty": 76,
+      "price": "1876.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Long Haul",
+      "asset": "Sun Pharmaceutical",
+      "qty": 3,
+      "price": "1840.03",
+      "cancel": true
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Options Club",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "6801.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Alpha Capital",
+      "asset": "Larsen and Toubro",
+      "qty": 7,
+      "price": "3918.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Chartists",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2,
+      "price": "6298.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Ichimoku",
+      "asset": "Mahindra and Mahindra",
+      "qty": 64,
+      "price": "5905.45",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Nifty Ninjas",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "6525.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Delta Desk",
+      "asset": "Larsen and Toubro",
+      "qty": 9,
+      "price": "4060.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Alpha Capital",
+      "asset": "Mahindra and Mahindra",
+      "qty": 2000,
+      "price": "6521.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Hedgehogs",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "6202.81",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Kite Fund",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1723.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Hedgehogs",
+      "asset": "Larsen and Toubro",
+      "qty": 10,
+      "price": "4116.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Gamma Gains",
+      "asset": "Mahindra and Mahindra",
+      "qty": 47,
+      "price": "6725.71",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Ichimoku",
+      "asset": "Mahindra and Mahindra",
+      "qty": 1,
+      "price": "6313.84",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Hedgehogs",
+      "asset": "Sun Pharmaceutical",
+      "qty": 9,
+      "price": "1881.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Long Haul",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "1876.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Nifty Ninjas",
+      "asset": "Larsen and Toubro",
+      "qty": 5,
+      "price": "3905.61",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Options Club",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "4279.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Nifty Ninjas",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "5881.97",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Chartists",
+      "asset": "Mahindra and Mahindra",
+      "qty": 10,
+      "price": "5369.06",
+      "cancel": false
+     }
+    ],
+    "C": [
+     {
+      "buyer": "Long Haul",
+      "seller": "Bull Run",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1185.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Momentum",
+      "asset": "Copper",
+      "qty": 13,
+      "price": "1219.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Options Club",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "9655.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Chartists",
+      "asset": "Silver",
+      "qty": 2.5,
+      "price": "221634.56",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Momentum",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "165716.71",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Delta Desk",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "260869.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Bull Run",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "10458.25",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Nifty Ninjas",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1217.42",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Kite Fund",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1277.93",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Alpha Capital",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "10098.49",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Jade Traders",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "211116.31",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Bull Run",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "10415.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Gamma Gains",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "13019.48",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Kite Fund",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "207145.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Options Club",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "188523.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Options Club",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "14163.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Chartists",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "178135.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Delta Desk",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "15200.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Momentum",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "193678.10",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Delta Desk",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "14676.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Delta Desk",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "15352.85",
+      "cancel": true
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Nifty Ninjas",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "15351.31",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Equinox",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "173361.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Fibonacci",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "16438.18",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Gamma Gains",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "18049.12",
+      "cancel": true
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Ichimoku",
+      "asset": "Silver",
+      "qty": 17,
+      "price": "229588.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Momentum",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "16404.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Options Club",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1247.13",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Chartists",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "179342.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Long Haul",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1360.48",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Alpha Capital",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1267.42",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Kite Fund",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "166914.32",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Long Haul",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "179149.14",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Hedgehogs",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "16923.24",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Nifty Ninjas",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "227836.72",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Long Haul",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "16776.01",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Long Haul",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "163437.76",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Ichimoku",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Equinox",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1275.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Alpha Capital",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1300.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Equinox",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1247.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Kite Fund",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "163601.20",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Chartists",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1127.09",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Options Club",
+      "asset": "Crude Oil",
+      "qty": 8,
+      "price": "15235.97",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Gamma Gains",
+      "asset": "Gold",
+      "qty": 5,
+      "price": "152868.96",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Delta Desk",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "231801.08",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Delta Desk",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1028.13",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Bull Run",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "14533.59",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Jade Traders",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "153376.13",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Long Haul",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "14495.50",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Alpha Capital",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "13617.07",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Gamma Gains",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "996.16",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Gamma Gains",
+      "asset": "Copper",
+      "qty": 15,
+      "price": "1075.35",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Ichimoku",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "284795.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Equinox",
+      "asset": "Silver",
+      "qty": 12,
+      "price": "283286.48",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Bull Run",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "13568.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Momentum",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "13428.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Alpha Capital",
+      "asset": "Copper",
+      "qty": 9,
+      "price": "1015.68",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Momentum",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "277505.12",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Alpha Capital",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "936.79",
+      "cancel": false
+     }
+    ]
+   },
+   "cutoff": {
+    "A": 34,
+    "B": 33,
+    "C": 36
+   },
+   "impacts": [
+    "-0.0593",
+    "-0.0593",
+    "-0.0593",
+    "-0.0593",
+    "-0.0593",
+    "-0.0593",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "overrides": {
+    "5": "3500"
+   }
+  },
+  "3": {
+   "desks": {
+    "A": [
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Ichimoku",
+      "asset": "Hindustan Unilever",
+      "qty": 8,
+      "price": "1794.67",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Nifty Ninjas",
+      "asset": "Hindustan Unilever",
+      "qty": 2000,
+      "price": "1722.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Chartists",
+      "asset": "Infosys",
+      "qty": 117,
+      "price": "1053.94",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Ichimoku",
+      "asset": "Hindustan Unilever",
+      "qty": 3,
+      "price": "1808.49",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Fibonacci",
+      "asset": "Reliance Industries",
+      "qty": 12,
+      "price": "1618.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Kite Fund",
+      "asset": "Reliance Industries",
+      "qty": 6,
+      "price": "1459.54",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Equinox",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "1573.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Fibonacci",
+      "asset": "Reliance Industries",
+      "qty": 6,
+      "price": "1967.24",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Bull Run",
+      "asset": "Gold",
+      "qty": 9,
+      "price": "1051.09",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Gamma Gains",
+      "asset": "Infosys",
+      "qty": 4,
+      "price": "1078.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Alpha Capital",
+      "asset": "Infosys",
+      "qty": 11,
+      "price": "1167.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Delta Desk",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "1995.57",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Momentum",
+      "asset": "Hindustan Unilever",
+      "qty": 12,
+      "price": "1786.97",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Ichimoku",
+      "asset": "Hindustan Unilever",
+      "qty": 5,
+      "price": "1662.06",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Fibonacci",
+      "asset": "Reliance Industries",
+      "qty": 6,
+      "price": "1922.93",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Delta Desk",
+      "asset": "Infosys",
+      "qty": 2000,
+      "price": "1271.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Long Haul",
+      "asset": "Infosys",
+      "qty": 6,
+      "price": "1116.38",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Ichimoku",
+      "asset": "Reliance Industries",
+      "qty": 10,
+      "price": "2087.34",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Alpha Capital",
+      "asset": "Hindustan Unilever",
+      "qty": 10,
+      "price": "1734.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Alpha Capital",
+      "asset": "Reliance Industries",
+      "qty": 9,
+      "price": "2009.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Ichimoku",
+      "asset": "Reliance Industries",
+      "qty": 1,
+      "price": "2511.59",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Bull Run",
+      "asset": "Reliance Industries",
+      "qty": 67,
+      "price": "2592.63",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Bull Run",
+      "asset": "Infosys",
+      "qty": 1,
+      "price": "1173.43",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Alpha Capital",
+      "asset": "Reliance Industries",
+      "qty": 11,
+      "price": "2296.10",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Jade Traders",
+      "asset": "Infosys",
+      "qty": 1,
+      "price": "1260.38",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Options Club",
+      "asset": "Hindustan Unilever",
+      "qty": 4,
+      "price": "1870.67",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Bull Run",
+      "asset": "Reliance Industries",
+      "qty": 7,
+      "price": "2542.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Ichimoku",
+      "asset": "Reliance Industries",
+      "qty": 117,
+      "price": "2735.98",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Bull Run",
+      "asset": "Infosys",
+      "qty": 11,
+      "price": "1208.45",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Fibonacci",
+      "asset": "Infosys",
+      "qty": 6,
+      "price": "1324.46",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Momentum",
+      "asset": "Hindustan Unilever",
+      "qty": 8,
+      "price": "1823.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Options Club",
+      "asset": "Infosys",
+      "qty": 6,
+      "price": "1328.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Delta Desk",
+      "asset": "Infosys",
+      "qty": 2000,
+      "price": "1284.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Fibonacci",
+      "asset": "Infosys",
+      "qty": 4,
+      "price": "1228.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Ichimoku",
+      "asset": "Hindustan Unilever",
+      "qty": 9,
+      "price": "1784.50",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Options Club",
+      "asset": "Infosys",
+      "qty": 11,
+      "price": "1661.04",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Options Club",
+      "asset": "Reliance Industries",
+      "qty": 7,
+      "price": "2569.17",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Ichimoku",
+      "asset": "Hindustan Unilever",
+      "qty": 2,
+      "price": "1774.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Nifty Ninjas",
+      "asset": "Hindustan Unilever",
+      "qty": 6,
+      "price": "1663.95",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Chartists",
+      "asset": "Infosys",
+      "qty": 12,
+      "price": "1221.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Ichimoku",
+      "asset": "Reliance Industries",
+      "qty": 6,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Long Haul",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1305.54",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Jade Traders",
+      "asset": "Infosys",
+      "qty": 10,
+      "price": "1199.14",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Delta Desk",
+      "asset": "Infosys",
+      "qty": 9,
+      "price": "1102.25",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Equinox",
+      "asset": "Infosys",
+      "qty": 3,
+      "price": "1133.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Momentum",
+      "asset": "Infosys",
+      "qty": 5,
+      "price": "1101.00",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Jade Traders",
+      "asset": "Infosys",
+      "qty": 7,
+      "price": "1195.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Ichimoku",
+      "asset": "Hindustan Unilever",
+      "qty": 8,
+      "price": "1643.65",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Kite Fund",
+      "asset": "Infosys",
+      "qty": 92,
+      "price": "1270.66",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Gamma Gains",
+      "asset": "Reliance Industries",
+      "qty": 5,
+      "price": "2587.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Equinox",
+      "asset": "Reliance Industries",
+      "qty": 4,
+      "price": "2724.53",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Equinox",
+      "asset": "Reliance Industries",
+      "qty": 70,
+      "price": "2455.62",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Equinox",
+      "asset": "Reliance Industries",
+      "qty": 11,
+      "price": "2605.66",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Nifty Ninjas",
+      "asset": "Hindustan Unilever",
+      "qty": 12,
+      "price": "1650.55",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Alpha Capital",
+      "asset": "Infosys",
+      "qty": 7,
+      "price": "1306.37",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Alpha Capital",
+      "asset": "Infosys",
+      "qty": 75,
+      "price": "1180.02",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Hedgehogs",
+      "asset": "Hindustan Unilever",
+      "qty": 5,
+      "price": "1776.16",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Alpha Capital",
+      "asset": "Hindustan Unilever",
+      "qty": 11,
+      "price": "1754.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Ichimoku",
+      "asset": "Infosys",
+      "qty": 202,
+      "price": "1180.02",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Alpha Capital",
+      "asset": "Reliance Industries",
+      "qty": 166,
+      "price": "2592.63",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Hedgehogs",
+      "asset": "Hindustan Unilever",
+      "qty": 87,
+      "price": "1660.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Ichimoku",
+      "asset": "Infosys",
+      "qty": 202,
+      "price": "1180.02",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Alpha Capital",
+      "asset": "Reliance Industries",
+      "qty": 166,
+      "price": "2592.63",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Hedgehogs",
+      "asset": "Hindustan Unilever",
+      "qty": 87,
+      "price": "1660.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Gamma Gains",
+      "asset": "Infosys",
+      "qty": 1,
+      "price": "1196.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Alpha Capital",
+      "asset": "Hindustan Unilever",
+      "qty": 9,
+      "price": "1736.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Ichimoku",
+      "asset": "Reliance Industries",
+      "qty": 60,
+      "price": "2592.63",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Fibonacci",
+      "asset": "Hindustan Unilever",
+      "qty": 10,
+      "price": "1660.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Kite Fund",
+      "asset": "Hindustan Unilever",
+      "qty": 32,
+      "price": "1761.20",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Jade Traders",
+      "asset": "Infosys",
+      "qty": 3,
+      "price": "1180.02",
+      "cancel": false
+     }
+    ],
+    "B": [
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Momentum",
+      "asset": "Larsen and Toubro",
+      "qty": 5,
+      "price": "3939.57",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Kite Fund",
+      "asset": "Larsen and Toubro",
+      "qty": 10,
+      "price": "4134.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Gamma Gains",
+      "asset": "Sun Pharmaceutical",
+      "qty": 9,
+      "price": "1650.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Equinox",
+      "asset": "Sun Pharmaceutical",
+      "qty": 4,
+      "price": "1572.83",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Jade Traders",
+      "asset": "Mahindra and Mahindra",
+      "qty": 55,
+      "price": "6489.61",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Equinox",
+      "asset": "Larsen and Toubro",
+      "qty": 11,
+      "price": "3722.36",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Fibonacci",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "5554.87",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Ichimoku",
+      "asset": "Mahindra and Mahindra",
+      "qty": 9,
+      "price": "5506.54",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Kite Fund",
+      "asset": "Sun Pharmaceutical",
+      "qty": 1,
+      "price": "1488.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Fibonacci",
+      "asset": "Sun Pharmaceutical",
+      "qty": 3,
+      "price": "1860.26",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Momentum",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "3890.61",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Fibonacci",
+      "asset": "Mahindra and Mahindra",
+      "qty": 10,
+      "price": "5890.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Equinox",
+      "asset": "Mahindra and Mahindra",
+      "qty": 8,
+      "price": "5948.16",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Ichimoku",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "3968.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Kite Fund",
+      "asset": "Infosys",
+      "qty": 4,
+      "price": "3805.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Bull Run",
+      "asset": "Sun Pharmaceutical",
+      "qty": 6,
+      "price": "1826.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Options Club",
+      "asset": "Larsen and Toubro",
+      "qty": 8,
+      "price": "4326.74",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Momentum",
+      "asset": "Mahindra and Mahindra",
+      "qty": 12,
+      "price": "6033.52",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Alpha Capital",
+      "asset": "Larsen and Toubro",
+      "qty": 4,
+      "price": "4004.40",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Options Club",
+      "asset": "Mahindra and Mahindra",
+      "qty": 5,
+      "price": "5527.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Momentum",
+      "asset": "Sun Pharmaceutical",
+      "qty": 3,
+      "price": "1875.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Gamma Gains",
+      "asset": "Larsen and Toubro",
+      "qty": 2000,
+      "price": "4370.01",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Hedgehogs",
+      "asset": "Mahindra and Mahindra",
+      "qty": 5,
+      "price": "5442.23",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Jade Traders",
+      "asset": "Sun Pharmaceutical",
+      "qty": 12,
+      "price": "1727.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Long Haul",
+      "asset": "Sun Pharmaceutical",
+      "qty": 7,
+      "price": "1860.44",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Momentum",
+      "asset": "Larsen and Toubro",
+      "qty": 74,
+      "price": "4256.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Fibonacci",
+      "asset": "Sun Pharmaceutical",
+      "qty": 75,
+      "price": "2218.69",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Bull Run",
+      "asset": "Larsen and Toubro",
+      "qty": 8,
+      "price": "4731.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Hedgehogs",
+      "asset": "Sun Pharmaceutical",
+      "qty": 75,
+      "price": "1991.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Equinox",
+      "asset": "Sun Pharmaceutical",
+      "qty": 108,
+      "price": "1905.46",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Kite Fund",
+      "asset": "Larsen and Toubro",
+      "qty": 6,
+      "price": "4713.78",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Long Haul",
+      "asset": "Sun Pharmaceutical",
+      "qty": 8,
+      "price": "1874.58",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Hedgehogs",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "4755.26",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Momentum",
+      "asset": "Mahindra and Mahindra",
+      "qty": 3,
+      "price": "5917.34",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Long Haul",
+      "asset": "Sun Pharmaceutical",
+      "qty": 10,
+      "price": "1844.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Fibonacci",
+      "asset": "Larsen and Toubro",
+      "qty": 1,
+      "price": "0",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Nifty Ninjas",
+      "asset": "Mahindra and Mahindra",
+      "qty": 11,
+      "price": "5867.04",
+      "cancel": true
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Chartists",
+      "asset": "Larsen and Toubro",
+      "qty": 7,
+      "price": "5152.80",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Fibonacci",
+      "asset": "Sun Pharmaceutical",
+      "qty": 11,
+      "price": "1868.96",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Nifty Ninjas",
+      "asset": "Mahindra and Mahindra",
+      "qty": 10,
+      "price": "6084.71",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Alpha Capital",
+      "asset": "Mahindra and Mahindra",
+      "qty": 7,
+      "price": "7605.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Options Club",
+      "asset": "Sun Pharmaceutical",
+      "qty": 7,
+      "price": "2336.20",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Long Haul",
+      "asset": "Sun Pharmaceutical",
+      "qty": 3,
+      "price": "2352.55",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Jade Traders",
+      "asset": "Larsen and Toubro",
+      "qty": 10,
+      "price": "5370.76",
+      "cancel": true
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Delta Desk",
+      "asset": "Larsen and Toubro",
+      "qty": 2,
+      "price": "5101.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Equinox",
+      "asset": "Larsen and Toubro",
+      "qty": 12,
+      "price": "5583.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Alpha Capital",
+      "asset": "Mahindra and Mahindra",
+      "qty": 10,
+      "price": "6365.22",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Long Haul",
+      "asset": "Sun Pharmaceutical",
+      "qty": 11,
+      "price": "2495.59",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Ichimoku",
+      "asset": "Sun Pharmaceutical",
+      "qty": 10,
+      "price": "2507.82",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Momentum",
+      "asset": "Sun Pharmaceutical",
+      "qty": 3,
+      "price": "2218.69",
+      "cancel": false
+     }
+    ],
+    "C": [
+     {
+      "buyer": "Options Club",
+      "seller": "Fibonacci",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "231557.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Long Haul",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "214190.36",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Hedgehogs",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "12690.66",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Long Haul",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "12493.95",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Alpha Capital",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "217895.85",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Hedgehogs",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1147.08",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Equinox",
+      "asset": "Gold",
+      "qty": 60,
+      "price": "146549.47",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Delta Desk",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "229814.75",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Bull Run",
+      "asset": "Crude Oil",
+      "qty": 10,
+      "price": "12974.97",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Alpha Capital",
+      "asset": "Copper",
+      "qty": 12,
+      "price": "1043.15",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Equinox",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1196.06",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Hedgehogs",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "162331.48",
+      "cancel": false
+     },
+     {
+      "buyer": "Nobody Ltd",
+      "seller": "Gamma Gains",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "147754.11",
+      "cancel": false
+     },
+     {
+      "buyer": "Equinox",
+      "seller": "Jade Traders",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1293.06",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Momentum",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "11883.00",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Options Club",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "13066.17",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Hedgehogs",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "12952.49",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Options Club",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1348.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Nifty Ninjas",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "236852.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Options Club",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "231878.88",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Delta Desk",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "12080.79",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Gamma Gains",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "165967.71",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Jade Traders",
+      "asset": "Copper",
+      "qty": 6,
+      "price": "1356.03",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Jade Traders",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "12808.05",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Chartists",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "11619.30",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Ichimoku",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "179726.43",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Kite Fund",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1223.41",
+      "cancel": false
+     },
+     {
+      "buyer": "Hedgehogs",
+      "seller": "Jade Traders",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "11561.20",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Delta Desk",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "172932.77",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Bull Run",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "188565.89",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Alpha Capital",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "289848.60",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Fibonacci",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "12469.91",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Delta Desk",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1215.70",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Kite Fund",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "172481.22",
+      "cancel": false
+     },
+     {
+      "buyer": "Nifty Ninjas",
+      "seller": "Kite Fund",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "307471.39",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Jade Traders",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "278292.36",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Jade Traders",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "174723.48",
+      "cancel": true
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Gamma Gains",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "170669.90",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Long Haul",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "11453.61",
+      "cancel": false
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Delta Desk",
+      "asset": "Sun Pharmaceutical",
+      "qty": 2,
+      "price": "283051.16",
+      "cancel": false
+     },
+     {
+      "buyer": "Jade Traders",
+      "seller": "Gamma Gains",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1114.68",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Options Club",
+      "asset": "Crude Oil",
+      "qty": 13,
+      "price": "11051.59",
+      "cancel": false
+     },
+     {
+      "buyer": "Options Club",
+      "seller": "Momentum",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "168126.92",
+      "cancel": false
+     },
+     {
+      "buyer": "Fibonacci",
+      "seller": "Delta Desk",
+      "asset": "Silver",
+      "qty": 1,
+      "price": "270388.86",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Kite Fund",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "179878.99",
+      "cancel": false
+     },
+     {
+      "buyer": "Momentum",
+      "seller": "Kite Fund",
+      "asset": "Crude Oil",
+      "qty": 1,
+      "price": "12577.21",
+      "cancel": false
+     },
+     {
+      "buyer": "Ichimoku",
+      "seller": "Alpha Capital",
+      "asset": "Silver",
+      "qty": 2,
+      "price": "337986.08",
+      "cancel": false
+     },
+     {
+      "buyer": "Delta Desk",
+      "seller": "Delta Desk",
+      "asset": "Gold",
+      "qty": 1,
+      "price": "197489.14",
+      "cancel": true
+     },
+     {
+      "buyer": "Alpha Capital",
+      "seller": "Fibonacci",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "12997.29",
+      "cancel": false
+     },
+     {
+      "buyer": "Long Haul",
+      "seller": "Hedgehogs",
+      "asset": "Copper",
+      "qty": 1,
+      "price": "1025.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Gamma Gains",
+      "seller": "Alpha Capital",
+      "asset": "Gold",
+      "qty": 2,
+      "price": "177972.27",
+      "cancel": false
+     },
+     {
+      "buyer": "Bull Run",
+      "seller": "Alpha Capital",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "985.73",
+      "cancel": false
+     },
+     {
+      "buyer": "Kite Fund",
+      "seller": "Ichimoku",
+      "asset": "Copper",
+      "qty": 2,
+      "price": "1056.41",
+      "cancel": false
+     },
+     {
+      "buyer": "Chartists",
+      "seller": "Nifty Ninjas",
+      "asset": "Crude Oil",
+      "qty": 2,
+      "price": "14099.46",
+      "cancel": false
+     }
+    ]
+   },
+   "cutoff": {
+    "A": 0,
+    "B": 0,
+    "C": 0
+   },
+   "impacts": [
+    "0.0532",
+    "0.0532",
+    "0.0532",
+    "0.0532",
+    "0.0532",
+    "0.0532",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "overrides": {}
+  }
+ }
+}

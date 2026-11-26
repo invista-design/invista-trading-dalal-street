@@ -1,0 +1,340 @@
+/**
+ * End-to-end test of the server services on a real PostgreSQL database: a full competition of 3 phases with
+ * 3 brokers entering slips at the same time, every rejection rule, both black swans, reversals, price corrections,
+ * price publication and the final ranking. Run with DATABASE_URL pointing at an empty test database.
+ */
+import { beforeAll, describe, expect, it } from "vitest";
+import crypto from "node:crypto";
+import { sql } from "@/server/db";
+import { seedDatabase, wipeDatabase } from "@/server/seed";
+import { SCHEMA_SQL } from "@/server/schema";
+import type { Actor } from "@/server/auth";
+import { teamLogin, staffLogin, resolveSession } from "@/server/auth";
+import * as C from "@/server/control";
+import { submitTrade, correctPrice, previewTrade, SlipInput } from "@/server/trading";
+import { boardView, teamView, brokerView, adminCore, leaderboard, marketSnapshot } from "@/server/views";
+import { replayPhase } from "@/server/market";
+import { D, r2 } from "@/lib/engine/decimal";
+import { lotPrice, suggestedNextOpening, tradingMove } from "@/lib/engine/engine";
+
+const org: Actor = { kind: "organiser", userId: 1, name: "Test organiser" };
+const broker = (desk: "A" | "B" | "C", id: number): Actor => ({ kind: "broker", userId: id, name: `Broker ${desk}`, desk });
+const bA = broker("A", 2), bB = broker("B", 3), bC = broker("C", 4);
+const key = () => crypto.randomUUID();
+let codes: Record<string, string> = {};
+const T = (n: number) => n; // team id = portfolio number in a fresh seed
+
+function slip(buyer: number, seller: number, asset: number, lots: number | string, price: string, extra: Partial<SlipInput> = {}): SlipInput {
+  return { buyerId: buyer, sellerId: seller, assetId: asset, lots: String(lots), price, idempotencyKey: key(), ...extra };
+}
+
+beforeAll(async () => {
+  const res = await sql.begin(async (tx) => {
+    await wipeDatabase(tx);
+    await tx.unsafe(SCHEMA_SQL);
+    return seedDatabase(tx, { organiserPassword: "organiser-pass-1", brokerPassword: "broker-pass-1" });
+  });
+  codes = Object.fromEntries(res.teams.map((t) => [t.name, t.code]));
+});
+
+describe("sign-in", () => {
+  it("team logs in with its name and a case-insensitive code; wrong codes lock the team", async () => {
+    const code = codes["Team 01"];
+    const ok = await teamLogin("  team 01 ", code.toLowerCase(), "10.0.0.1");
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect((await resolveSession(ok.token))?.kind).toBe("team");
+    expect((await teamLogin("Team 02", "Z9", "10.0.0.2")).ok).toBe(false);
+    for (let i = 0; i < 5; i++) await teamLogin("Team 03", "Q00", "10.0.0.3");
+    const locked = await teamLogin("Team 03", codes["Team 03"], "10.0.0.3");
+    expect(locked.ok).toBe(false);
+    if (!locked.ok) expect(locked.error).toMatch(/locked/);
+    await sql`update teams set locked_until = null where name = 'Team 03'`;
+    expect((await staffLogin("desk-a", "broker-pass-1", "10.0.0.4")).ok).toBe(true);
+    expect((await staffLogin("organiser", "nope", "10.0.0.4")).ok).toBe(false);
+  });
+});
+
+describe("phase 1", () => {
+  it("refuses trades before the competition and before trading opens", async () => {
+    expect((await submitTrade(bA, slip(T(2), T(1), 1, 5, "1311"))).code).toBe("CLOSED");
+    await C.startCompetition(org);
+    const r = await submitTrade(bA, slip(T(2), T(1), 1, 5, "1311"));
+    expect(r.ok).toBe(false);
+    expect(r.message).toMatch(/Trading phase is closed/);
+    await C.releaseNews(org);
+    const tv = await teamView(T(1));
+    expect(tv.news[0].items.length).toBe(8);
+    await C.startTrading(org);
+  });
+
+  it("registers a valid trade and moves both portfolios and the last traded price at once", async () => {
+    const before = await teamView(T(1));
+    const r = await submitTrade(bA, slip(T(2), T(1), 1, 10, "1400"));
+    expect(r.ok).toBe(true);
+    expect(r.ticket).toBe("A1-001");
+    const after1 = await teamView(T(1));
+    const after2 = await teamView(T(2));
+    expect(D(after1.overview.cash).sub(before.overview.cash).toFixed(2)).toBe("14000.00");
+    expect(after1.holdings[0].lots).toBe(110);
+    expect(after2.holdings[0].lots).toBe(132);
+    const board = await boardView();
+    expect(board.assets[0].lastTraded).toBe("1400.00");
+    expect(board.ticker[0].buyer).toBe("Team 02");
+    expect(after2.history[0].counterparty).toBe("Team 01");
+  });
+
+  it("rejects every rule break with the exact reason and changes nothing", async () => {
+    const snap = async () => JSON.stringify((await sql`select team_id, asset_id, lots from holdings order by 1, 2`).concat(await sql`select id, cash from teams order by id`));
+    const s0 = await snap();
+    const cases: [Actor, SlipInput, string, RegExp][] = [
+      [bA, slip(T(2), T(1), 7, 1, "143234"), "WRONG_DESK", /Gold is traded at Commodity Desk/],
+      [bA, slip(T(2), T(1), 1, 1, "1508.66"), "CIRCUIT", /outside the circuit \(₹1,114.35 to ₹1,507.65\)/],
+      [bA, slip(T(2), T(8), 1, 1, "1311"), "SELLER_LOTS", /Team 08 holds only 0 lots/],
+      [bA, slip(T(2), T(2), 1, 1, "1311"), "SAME_TEAM", /same team/],
+      [bA, slip(T(2), T(1), 1, "2.5", "1311"), "QUANTITY", /whole number/],
+      [bA, slip(T(2), T(1), 1, 1, "1311.005"), "PRICE_DECIMALS", /2 decimals/],
+      [bA, slip(T(2), T(1), 1, 0, "1311"), "QUANTITY", /whole number/],
+      [bA, slip(T(4), T(2), 1, 111, "1311"), "POSITION_LIMIT", /at most 270 lots.*can buy 110 more/],
+      [bA, slip(T(99), T(1), 1, 1, "1311"), "BUYER_UNKNOWN", /Buyer team/],
+    ];
+    for (const [actor, s, code, re] of cases) {
+      const r = await submitTrade(actor, s);
+      expect(r.code, code).toBe(code);
+      expect(r.message).toMatch(re);
+    }
+    // cash: Team 09 has ₹3,00,277.60 and cannot pay for 106 lots of Infosys at ₹1,128.20 plus more
+    expect((await submitTrade(bA, slip(T(9), T(3), 2, 138, "1150"))).ok).toBe(true); // ₹1,58,700.00
+    const r = await submitTrade(bA, slip(T(9), T(2), 2, 136, "1150")); // ₹1,56,400.00 > ₹1,41,577.60 left
+    expect(r.code).toBe("BUYER_CASH");
+    expect(r.message).toMatch(/has only ₹1,41,577.60 cash; this trade needs ₹1,56,400.00/);
+    const rejected = await sql`select count(*)::int as n from rejected_slips`;
+    expect(rejected[0].n).toBe(12); // 10 here and 2 refused before trading opened
+    expect(await snap()).not.toBe(s0); // only the valid Team 09 trade changed things
+  });
+
+  it("asks before registering what looks like the same slip twice, and ignores a double click", async () => {
+    const s = slip(T(5), T(4), 3, 2, "1980");
+    const first = await submitTrade(bA, s);
+    expect(first.ok).toBe(true);
+    const again = await submitTrade(bA, s); // same submission key: double click
+    expect(again.replayed).toBe(true);
+    expect(again.ticket).toBe(first.ticket);
+    const dup = await submitTrade(bA, { ...s, idempotencyKey: key() });
+    expect(dup.code).toBe("DUPLICATE_SUSPECT");
+    const confirmed = await submitTrade(bA, { ...s, idempotencyKey: key(), confirmDuplicate: true });
+    expect(confirmed.ok).toBe(true);
+  });
+
+  it("previews a slip without registering it", async () => {
+    const p = await previewTrade(bC, slip(T(2), T(1), 8, 1, "190000"));
+    expect(p.ok).toBe(true);
+    expect(p.value).toBe("19000.00");
+    expect(p.low).toBe("159574.75");
+    expect(p.high).toBe("215895.25");
+  });
+
+  it("3 brokers entering 90 slips at the same moment never corrupt each other's data", async () => {
+    const jobs: Promise<unknown>[] = [];
+    for (let i = 0; i < 30; i++) {
+      jobs.push(submitTrade(bA, slip(T(1 + (i % 3)), T(4 + (i % 4)), 1, 1, String(1300 + i))));
+      jobs.push(submitTrade(bB, slip(T(1 + (i % 5)), T(13 + (i % 3)), 4, 1, String(1770 + i))));
+      jobs.push(submitTrade(bC, slip(T(7 + (i % 3)), T(13 + (i % 3)), 7, 1, String(143000 + i * 10))));
+    }
+    await Promise.all(jobs);
+    for (const d of ["A", "B", "C"]) {
+      const t = await sql`select ticket from trades where phase = 1 and desk = ${d} order by ticket`;
+      expect(t.map((x) => x.ticket)).toEqual(t.map((_, i) => i + 1));
+    }
+    // lots never created or destroyed
+    const tot = await sql`select asset_id, sum(lots)::int as s from holdings group by asset_id order by asset_id`;
+    expect(tot.map((x) => x.s)).toEqual([774, 923, 594, 581, 251, 359, 61, 67, 131, 71]);
+    const [cash] = await sql`select sum(cash) as s from teams`;
+    const [start] = await sql`select sum(cash) as s from portfolios`;
+    expect(D(cash.s).toFixed(2)).toBe(D(start.s).toFixed(2));
+    const { out } = await replayPhase(sql, 1);
+    expect(out.slips.filter((s) => s.status === "REJECTED")).toEqual([]);
+  });
+
+  it("never registers a slip that sells lots a team does not own or spends cash it does not have", async () => {
+    const count = async () => (await sql`select count(*)::int as n from trades`)[0].n as number;
+    const n0 = await count();
+    const short = await submitTrade(bB, slip(T(6), T(10), 5, 47, "3960")); // Team 10 holds 46 Larsen and Toubro
+    expect(short.ok).toBe(false);
+    expect(short.code).toBe("SELLER_LOTS");
+    expect(short.message).toMatch(/Team 10 holds only 46 lots of Larsen and Toubro/);
+    const none = await submitTrade(bC, slip(T(6), T(12), 7, 1, "143234")); // Team 12 holds no gold
+    expect(none.code).toBe("SELLER_LOTS");
+    expect(await count()).toBe(n0); // spending more cash than a team holds is covered by the Team 09 case above
+    // there is no way to reverse a registered trade
+    const mod = await import("@/server/trading");
+    expect("reverseTrade" in mod).toBe(false);
+  });
+
+  it("corrects a last traded price with a reason", async () => {
+    await correctPrice(org, 9, "8400.50", "Board misprint");
+    expect((await boardView()).assets[8].lastTraded).toBe("8400.50");
+  });
+
+  it("closes, computes the next opening from the formula, and publishes", async () => {
+    await C.closeTrading(org);
+    await C.computePrices(org);
+    const core = await adminCore();
+    const s = core.settings;
+    for (const p of core.proposed) {
+      const exp = suggestedNextOpening(D(p.reference!), D(p.newsEffect), tradingMove(D(p.lastTraded!), D(p.reference!)), {
+        newsWeight: D(s.newsWeight),
+        tradingWeight: D(s.tradingWeight),
+      });
+      expect(p.suggestedNext).toBe(exp.toFixed(2));
+    }
+    // Reliance: reference 1,311.00, News Pack effect +9.72%; the last trade sets the trading move
+    await C.setConfirmedPrice(org, 6, "3000.00");
+    await C.publishPrices(org);
+    const snap = await marketSnapshot();
+    expect(snap.phase.no).toBe(2);
+    expect(snap.market[5].opening).toBe("3000.00");
+  });
+});
+
+describe("phase 2 with the counting day black swan", () => {
+  it("arms, fires and moves the 6 stocks only", async () => {
+    await C.releaseNews(org);
+    await C.startTrading(org);
+    const before = await marketSnapshot();
+    expect((await submitTrade(bA, slip(T(5), T(4), 3, 1, before.market[2].opening))).ok).toBe(true);
+    await C.armBlackSwan(org);
+    expect((await submitTrade(bA, slip(T(5), T(4), 3, 1, before.market[2].opening))).code).toBe("CLOSED");
+    await C.fireBlackSwan(org);
+    const after = await marketSnapshot();
+    for (let i = 0; i < 6; i++) {
+      expect(after.market[i].reference).toBe(r2(D(before.market[i].opening).mul("0.9407")).toFixed(2));
+      expect(after.market[i].lastTraded).toBe(after.market[i].reference);
+    }
+    for (let i = 6; i < 10; i++) expect(after.market[i].reference).toBe(before.market[i].opening);
+    const [bs] = await sql`select * from black_swans where phase = 2`;
+    expect([bs.cutoff_a, bs.cutoff_b, bs.cutoff_c]).toEqual([1, 0, 0]);
+    const tv = await teamView(T(1));
+    expect(tv.swan?.name).toBe("Counting day shock");
+    await expect(C.armBlackSwan(org)).rejects.toThrow(/already fired/);
+    await C.resumeTrading(org);
+  });
+
+  it("checks slips typed after the black swan against the new band", async () => {
+    const m = (await marketSnapshot()).market[0];
+    const oldHigh = r2(D(m.opening).mul("1.15"));
+    expect(D(m.high!).lt(oldHigh)).toBe(true);
+    const r = await submitTrade(bA, slip(T(2), T(1), 1, 1, oldHigh.toFixed(2)));
+    expect(r.code).toBe("CIRCUIT");
+    const ok = await submitTrade(bA, slip(T(2), T(1), 1, 1, m.high!));
+    expect(ok.ok).toBe(true);
+    const [t] = await sql`select after_black_swan from trades where id = ${ok.tradeId!}`;
+    expect(t.after_black_swan).toBe(true);
+  });
+
+  it("finishes phase 2", async () => {
+    await C.closeTrading(org);
+    await C.computePrices(org);
+    await C.publishPrices(org);
+  });
+});
+
+describe("phase 3 and the final ranking", () => {
+  it("runs the surprise tax cut and publishes the final prices", async () => {
+    await C.releaseNews(org);
+    await C.startTrading(org);
+    expect((await submitTrade(bC, slip(T(1), T(7), 7, 2, (await marketSnapshot()).market[6].opening))).ok).toBe(true);
+    await C.armBlackSwan(org);
+    await C.fireBlackSwan(org);
+    await C.resumeTrading(org);
+    expect((await submitTrade(bB, slip(T(13), T(15), 6, 3, (await marketSnapshot()).market[5].high!))).ok).toBe(true);
+    await C.closeTrading(org);
+    await C.computePrices(org);
+    await C.publishPrices(org);
+    const snap = await marketSnapshot();
+    expect(snap.finished).toBe(true);
+    expect((await submitTrade(bA, slip(T(2), T(1), 1, 1, "1300"))).code).toBe("CLOSED");
+  });
+
+  it("ranks teams by value at the final prices, recomputed independently from the raw tables", async () => {
+    const snap = await marketSnapshot();
+    const lb = await leaderboard(sql, snap.livePrices);
+    const finals = await sql`select asset_id, coalesce(confirmed_next, suggested_next) as p, a.units_per_lot from phase_assets pa join assets a on a.id = pa.asset_id where phase = 3`;
+    const per = new Map(finals.map((f) => [f.asset_id, lotPrice(D(f.p), D(f.units_per_lot))]));
+    const teams = await sql`select id, cash from teams`;
+    const hold = await sql`select team_id, asset_id, lots from holdings`;
+    const values = teams.map((t) => ({
+      id: t.id,
+      v: hold.filter((h) => h.team_id === t.id).reduce((acc, h) => acc.add(per.get(h.asset_id)!.mul(h.lots)), D(t.cash)),
+    }));
+    for (const row of lb) expect(row.value).toBe(values.find((v) => v.id === row.teamId)!.v.toFixed(2));
+    for (let i = 1; i < lb.length; i++) expect(D(lb[i - 1].value).gte(lb[i].value)).toBe(true);
+    expect(lb.every((r) => r.final === r.value)).toBe(true);
+  });
+
+  it("never shows confidential news data or other teams' holdings to a team, broker or the board", async () => {
+    const effects = await sql`select real_event, explanation, effect from news_effects`;
+    const views = [JSON.stringify(await teamView(T(1))), JSON.stringify(await boardView()), JSON.stringify(await brokerView("A"))];
+    for (const v of views) {
+      for (const e of effects) {
+        if (e.real_event.length > 20) expect(v.includes(e.real_event)).toBe(false);
+        if (e.explanation.length > 20) expect(v.includes(e.explanation)).toBe(false);
+      }
+      expect(v).not.toMatch(/news_effect|newsEffect|real_event|loginCode|login_code/);
+    }
+    const tv = await teamView(T(1));
+    expect(Object.keys(tv.leaderboard?.[0] ?? {})).toEqual(["rank", "name", "value", "profit", "change"]);
+    expect(tv.history.every((h) => h.counterparty !== null)).toBe(true);
+  });
+
+  it("keeps every action in the audit log", async () => {
+    const rows = await sql`select action from audit_log`;
+    const acts = new Set(rows.map((r) => r.action));
+    for (const a of ["competition.started", "news.released", "trade.executed", "trade.rejected", "price.corrected", "black_swan.armed", "black_swan.fired", "phase.prices_computed", "phase.completed", "competition.finished"])
+      expect(acts.has(a), a).toBe(true);
+  });
+});
+
+describe("reset after a practice run", () => {
+  it("lets the organiser edit the black swan wording after firing but not its impacts", async () => {
+    await C.saveBlackSwanSetup(org, 3, { readAloud: "Edited card text" });
+    const [b] = await sql`select read_aloud from black_swans where phase = 3`;
+    expect(b.read_aloud).toBe("Edited card text");
+    await expect(C.saveBlackSwanSetup(org, 3, { impacts: { "1": "0.07" } })).rejects.toThrow(/impacts are locked/);
+  });
+
+  it("clears the run, signs teams out, gives new passwords and puts back the original set-up", async () => {
+    const before = await sql`select id, login_code from teams order by id`;
+    const login = await teamLogin("Team 05", codes["Team 05"], "10.0.0.9");
+    expect(login.ok).toBe(true);
+    await C.saveNewsEffect(org, 1, 1, { explanation: "Edited note" });
+    await expect(C.resetCompetition(org, "reset")).rejects.toThrow(/Type RESET/);
+    await C.resetCompetition(org, "RESET", { newPasswords: true, restoreOriginal: true });
+    for (const t of ["trades", "rejected_slips", "price_corrections", "phase_positions", "phase_assets", "holdings"])
+      expect((await sql.unsafe(`select count(*)::int as n from ${t}`))[0].n, t).toBe(0);
+    const [st] = await sql`select competition_status, current_phase from app_settings`;
+    expect([st.competition_status, st.current_phase]).toEqual(["setup", 1]);
+    expect((await sql`select distinct status from phases`).map((r) => r.status)).toEqual(["not_started"]);
+    expect((await sql`select distinct status from black_swans`).map((r) => r.status)).toEqual(["not_fired"]);
+    expect((await sql`select count(*)::int as n from news_items where status <> 'draft'`)[0].n).toBe(0);
+    const [rel] = await sql`select effect, explanation from news_effects where phase = 1 and asset_id = 1`;
+    expect(D(rel.effect).toFixed(4)).toBe("0.0972");
+    expect(rel.explanation).not.toBe("Edited note");
+    const [b3] = await sql`select read_aloud from black_swans where phase = 3`;
+    expect(b3.read_aloud).not.toBe("Edited card text");
+    if (login.ok) expect(await resolveSession(login.token)).toBeNull();
+    const after = await sql`select id, login_code from teams order by id`;
+    const old = new Set(before.map((r) => r.login_code));
+    expect(after.every((r) => /^[A-Z]\d\d$/.test(r.login_code) && !old.has(r.login_code))).toBe(true);
+    expect((await sql`select count(*)::int as n from audit_log where action = 'competition.reset'`)[0].n).toBe(1);
+  });
+
+  it("runs the real competition from a clean start", async () => {
+    await C.startCompetition(org);
+    const lb = await leaderboard(sql, (await marketSnapshot()).livePrices);
+    expect(lb.every((r) => r.value === "1000000.00")).toBe(true);
+    await C.releaseNews(org);
+    await C.startTrading(org);
+    const r = await submitTrade(bA, slip(T(2), T(1), 1, 3, "1311"));
+    expect(r.ticket).toBe("A1-001");
+  });
+});

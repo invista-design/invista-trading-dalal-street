@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #070b24;
+  --color-navy: #141a4e;
+  --color-navy-2: #1d2563;
+  --color-rule: #2c3679;
+  --color-gold: #c8a35f;
+  --color-gold-soft: #e3c98f;
+  --color-up: #22c27a;
+  --color-down: #f0525b;
+  --color-ink: #eceef8;
+  --color-muted: #98a0cf;
+  --color-warn: #f2b84b;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+}
+
+/* element defaults sit in the base layer, so Tailwind utilities on a page always win */
+@layer base {
+html { color-scheme: dark; }
+body {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+.num { font-variant-numeric: tabular-nums lining-nums; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+
+input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea {
+  background: var(--color-night);
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  color: var(--color-ink);
+  width: 100%;
+}
+input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus { border-color: var(--color-gold); outline: none; }
+input:disabled, select:disabled, textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+label { display: block; font-size: 0.8rem; color: var(--color-muted); margin-bottom: 0.25rem; }
+
+table.grid-t { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.grid-t th { text-align: left; font-weight: 500; color: var(--color-muted); font-size: 0.78rem; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--color-rule); white-space: nowrap; }
+.grid-t td { padding: 0.5rem 0.6rem; border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 55%, transparent); vertical-align: top; }
+.grid-t td.r, .grid-t th.r { text-align: right; }
+.grid-t tbody tr:hover { background: color-mix(in srgb, var(--color-navy-2) 60%, transparent); }
+
+input[type=checkbox], input[type=radio] { accent-color: var(--color-gold); width: 1rem; height: 1rem; }
+}
+
+@keyframes flash-up { from { background: color-mix(in srgb, var(--color-up) 45%, transparent); } to { background: transparent; } }
+@keyframes flash-down { from { background: color-mix(in srgb, var(--color-down) 45%, transparent); } to { background: transparent; } }
+.flash-up { animation: flash-up 1.6s ease-out; }
+.flash-down { animation: flash-down 1.6s ease-out; }
+
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker 60s linear infinite; }
+
+@keyframes swan-in { 0% { opacity: 0; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes swan-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.swan-in { animation: swan-in 0.5s ease-out; }
+.swan-pulse { animation: swan-pulse 1.2s ease-in-out 4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-up, .flash-down, .swan-in, .swan-pulse { animation: none; }
+  .ticker-track { animation-duration: 240s; }
+}
