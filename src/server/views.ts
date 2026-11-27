@@ -163,7 +163,7 @@ export async function boardView() {
     swan: swanPublic(snap.swan, snap.assets),
     assets: snap.market,
     ticker: await tickerRows(sql, settings.tickerShowsTeams),
-    leaderboard: settings.leaderboardVisible || snap.finished ? (await leaderboard(sql, snap.livePrices)).map(publicRow) : null,
+    leaderboard: settings.leaderboardVisible || snap.finished ? publicBoard(await leaderboard(sql, snap.livePrices)) : null,
   };
 }
 
@@ -185,6 +185,7 @@ export async function leaderboard(db: Db, livePrices: Record<number, Dec>) {
   const end2 = await loadPhasePositions(db, 2, "end");
   const end3 = await loadPhasePositions(db, 3, "end");
   const finished = settings.competitionStatus === "finished";
+  const cardValue = await startingValues(db, assets, open1);
   const counts = await db`
     select team, count(*)::int as n from (
       select buyer_id as team from trades where status = 'executed' union all select seller_id from trades where status = 'executed') x
@@ -194,7 +195,8 @@ export async function leaderboard(db: Db, livePrices: Record<number, Dec>) {
     const p = pos.get(t.id) ?? { cash: ZERO, lots: {} };
     const live = portfolioValue(p, assets, livePrices);
     const st = start.get(t.id);
-    const startValue = st ? portfolioValue(st, assets, open1).value : settings.startingValue;
+    // a team that joined after the start is measured against its card at the Phase 1 opening prices
+    const startValue = st ? portfolioValue(st, assets, open1).value : (cardValue.get(t.portfolio_no) ?? settings.startingValue);
     const after = (end: Positions, prices: Record<number, Dec> | null) => {
       const e = end.get(t.id);
       return e && prices ? portfolioValue(e, assets, prices).value : null;
@@ -214,7 +216,9 @@ export async function leaderboard(db: Db, livePrices: Record<number, Dec>) {
       trades: n.get(t.id) ?? 0,
     };
   });
-  return rankTeams(rows).map((r) => ({
+  // only teams still in the competition are ranked; removed teams follow, without a rank
+  const ranked = [...rankTeams(rows.filter((r) => r.active)), ...rows.filter((r) => !r.active).map((r) => ({ ...r, rank: 0 }))];
+  return ranked.map((r) => ({
     rank: r.rank,
     teamId: r.teamId,
     name: r.name,
@@ -233,7 +237,24 @@ export async function leaderboard(db: Db, livePrices: Record<number, Dec>) {
   }));
 }
 
+/** Value of each portfolio card at the given prices, by portfolio number. */
+async function startingValues(db: Db, assets: AssetRow[], prices: Record<number, Dec>) {
+  const cards = await db`select portfolio_no, cash from portfolios`;
+  const lots = await db`select portfolio_no, asset_id, lots from portfolio_lots`;
+  const out = new Map<number, Dec>();
+  for (const c of cards) {
+    const l: Record<number, number> = {};
+    for (const x of lots) if (x.portfolio_no === c.portfolio_no) l[x.asset_id] = x.lots;
+    out.set(c.portfolio_no, portfolioValue({ cash: D(c.cash), lots: l }, assets, prices).value);
+  }
+  return out;
+}
+
 type LbRow = Awaited<ReturnType<typeof leaderboard>>[number];
+/** What teams and the board may see: teams still in the competition, without cash or holdings. */
+function publicBoard(rows: LbRow[]) {
+  return rows.filter((r) => r.active).map(publicRow);
+}
 function publicRow(r: LbRow) {
   return { rank: r.rank, name: r.name, value: r.value, profit: r.profit, change: r.change };
 }
@@ -266,7 +287,7 @@ export async function teamView(teamId: number) {
   const limits = await loadPositionLimits(sql, assets, settings.rules);
   const open1 = Object.fromEntries(assets.map((a) => [a.id, a.phase1Opening]));
   const live = portfolioValue(pos, assets, snap.livePrices);
-  const startValue = start ? portfolioValue(start, assets, open1).value : settings.startingValue;
+  const startValue = start ? portfolioValue(start, assets, open1).value : ((await startingValues(sql, assets, open1)).get(team.portfolio_no) ?? settings.startingValue);
   const holdings = assets.map((a) => {
     const lots = pos.lots[a.id] ?? 0;
     const lp = lotPrice(snap.livePrices[a.id], a.unitsPerLot);
@@ -334,7 +355,7 @@ export async function teamView(teamId: number) {
 
   const news = await publishedNews();
   const lb = settings.leaderboardVisible || snap.finished ? await leaderboard(sql, snap.livePrices) : null;
-  const myRank = lb?.find((r) => r.teamId === teamId)?.rank ?? null;
+  const myRank = lb?.find((r) => r.teamId === teamId)?.rank || null;
   return {
     version: settings.version,
     eventName: settings.eventName,
@@ -352,13 +373,13 @@ export async function teamView(teamId: number) {
       profit: live.value.sub(startValue).toFixed(2),
       change: startValue.isZero() ? "0" : live.value.div(startValue).sub(1).toFixed(8),
       rank: myRank,
-      teams: lb?.length ?? null,
+      teams: lb ? lb.filter((r) => r.active).length : null,
     },
     holdings,
     market: snap.market,
     history,
     news,
-    leaderboard: lb ? lb.map(publicRow) : null,
+    leaderboard: lb ? publicBoard(lb) : null,
   };
 }
 

@@ -60,6 +60,8 @@ export const POST = handle(["organiser"], async (actor, req) => {
     case "deleteTeam": return C.deleteTeam(actor, n("id"));
     case "resetTeamCode": return C.resetTeamCode(actor, n("id"));
     case "savePortfolio": return C.savePortfolio(actor, n("portfolioNo"), b as never);
+    case "addPortfolio": return C.addPortfolio(actor, b.copyFrom ? n("copyFrom") : null);
+    case "deletePortfolio": return C.deletePortfolio(actor, n("portfolioNo"));
     case "saveStaff": return C.saveStaff(actor, b.user as never);
     case "correctPrice": return correctPrice(actor!, n("assetId"), s("price"), s("reason"));
     default: throw new UserError("Unknown action");

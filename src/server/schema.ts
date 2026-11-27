@@ -283,4 +283,8 @@ create table if not exists audit_log (
   note        text
 );
 create index if not exists audit_log_at on audit_log (at desc);
+
+-- Version 2: lots of each asset held by all teams when the competition starts. Position limits use it, so adding
+-- or deleting a team during the competition never moves the limits.
+alter table assets add column if not exists start_total_lots int;
 `;

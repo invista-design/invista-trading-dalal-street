@@ -41,6 +41,15 @@ This is a new website. It shares nothing with the Round 1 Trading Simulation sit
 5. **Black swans.** The cut-off tickets are recorded automatically when the organiser fires. The name, read-aloud text and real event can be edited at any time on the News page or on Prices and rules. The impacts can be edited until the black swan is armed.
 6. **No pending state.** A slip is registered or refused the moment the broker presses Register trade.
 
+## Adding and deleting teams
+
+Under Teams and portfolios:
+
+- **Before the competition starts**: add as many teams as you need, give each a portfolio card, rename them and delete any. Position limits follow the cards of the teams in the competition.
+- **During the competition**: a new team needs a free portfolio card (add 1 with "Add a portfolio card", as a copy of an existing card or filled in by hand). It joins the phase in play straight away with that card's cash and lots, and its return is measured against the card's value at the Phase 1 opening prices. A team with no trades can be deleted; its cash and lots leave the market. A team that has traded cannot be deleted, because its trades belong to the other teams too: untick "In the competition" to remove it. It is signed out, cannot sign in, brokers cannot register its slips and it leaves the ranking. Tick the box again to bring it back.
+- Position limits are fixed when the competition starts, so adding or deleting a team later never moves them.
+- Every addition, deletion and removal is in the audit log.
+
 ## Practice run and reset
 
 Run a full practice with volunteers, then press Reset competition at the bottom of the Control centre and type RESET. Every trade, rejected slip, price and position is cleared, all phases and black swans return to not started, all news returns to draft and every team restarts from its portfolio card. Teams are signed out. Team names, portfolio cards and staff accounts stay, and the audit log keeps a full copy of the practice run.

@@ -337,4 +337,73 @@ describe("reset after a practice run", () => {
     const r = await submitTrade(bA, slip(T(2), T(1), 1, 3, "1311"));
     expect(r.ticket).toBe("A1-001");
   });
+
+  it("adds a team during the competition from a free portfolio card without moving the position limits", async () => {
+    const limitsBefore = (await brokerView(null)).assets.map((a) => a.positionLimit);
+    await expect(C.saveTeam(org, { name: "Late Joiners" })).rejects.toThrow(/free portfolio card/);
+    await expect(C.saveTeam(org, { name: "Late Joiners", portfolioNo: 3 })).rejects.toThrow(/already assigned/);
+    const card = (await C.addPortfolio(org, 1)) as { portfolioNo: number };
+    expect(card.portfolioNo).toBe(16);
+    await expect(C.savePortfolio(org, 1, { cash: "1" })).rejects.toThrow(/in play/);
+    const empty = (await C.addPortfolio(org, null)) as { portfolioNo: number };
+    await expect(C.saveTeam(org, { name: "Empty Hands", portfolioNo: empty.portfolioNo })).rejects.toThrow(/is empty/);
+    await C.deletePortfolio(org, empty.portfolioNo);
+    await C.savePortfolio(org, 16, { cash: "295723.70" });
+    const added = (await C.saveTeam(org, { name: "Late Joiners", portfolioNo: 16 })) as { id: number; message: string };
+    expect(added.message).toMatch(/joins Phase 1 now with Portfolio 16/);
+    const tv = await teamView(added.id);
+    expect(tv.overview.value).toBe("1000000.00");
+    expect(tv.overview.startValue).toBe("1000000.00");
+    expect(tv.holdings.map((h) => h.lots)).toEqual([120, 106, 71, 0, 0, 0, 0, 8, 0, 10]);
+    expect((await brokerView(null)).assets.map((a) => a.positionLimit)).toEqual(limitsBefore);
+    expect((await brokerView("A")).teams.some((t) => t.name === "Late Joiners")).toBe(true);
+    const r = await submitTrade(bA, slip(T(2), added.id, 1, 5, "1311"));
+    expect(r.ok).toBe(true);
+    // a team with trades cannot be deleted: the other team's record depends on it
+    await expect(C.deleteTeam(org, added.id)).rejects.toThrow(/has 1 registered trade/);
+  });
+
+  it("deletes a team with no trades during the competition and frees its card", async () => {
+    const limitsBefore = (await brokerView(null)).assets.map((a) => a.positionLimit);
+    await C.addPortfolio(org, 2);
+    const t = (await C.saveTeam(org, { name: "No Shows", portfolioNo: 17 })) as { id: number };
+    const del = (await C.deleteTeam(org, t.id)) as { message: string };
+    expect(del.message).toMatch(/left the market/);
+    expect((await sql`select count(*)::int as n from teams where id = ${t.id}`)[0].n).toBe(0);
+    expect((await brokerView(null)).assets.map((a) => a.positionLimit)).toEqual(limitsBefore);
+    await C.deletePortfolio(org, 17);
+    expect((await sql`select count(*)::int as n from portfolios`)[0].n).toBe(16);
+  });
+
+  it("removes a team that has traded: no slips, no login, out of the ranking, trades kept", async () => {
+    const [late] = await sql`select id from teams where name = 'Late Joiners'`;
+    await C.saveTeam(org, { id: late.id, name: "Late Joiners", active: false });
+    const r = await submitTrade(bA, slip(late.id, T(1), 1, 1, "1311"));
+    expect(r.code).toBe("BUYER_UNKNOWN");
+    const code = (await sql`select login_code from teams where id = ${late.id}`)[0].login_code;
+    const login = await teamLogin("Late Joiners", code, "10.0.0.20");
+    expect(login.ok).toBe(false);
+    await C.updateSettings(org, { leaderboardVisible: true });
+    const board = await boardView();
+    expect(board.leaderboard!.some((x) => x.name === "Late Joiners")).toBe(false);
+    expect(board.leaderboard!.length).toBe(15);
+    expect(board.leaderboard!.map((x) => x.rank)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
+    const lb = await leaderboard(sql, (await marketSnapshot()).livePrices);
+    expect(lb.find((x) => x.name === "Late Joiners")!.rank).toBe(0);
+    expect((await teamView(T(2))).history.some((h) => h.counterparty === "Late Joiners")).toBe(true);
+    // the phase still closes and checks out with the added and removed teams
+    await C.pauseTrading(org);
+    await C.closeTrading(org);
+    await C.computePrices(org);
+  });
+
+  it("a reset clears the frozen limits, and teams can be added and deleted again in set-up", async () => {
+    await C.resetCompetition(org, "RESET", { newPasswords: false });
+    const [{ n }] = await sql`select count(*)::int as n from assets where start_total_lots is not null`;
+    expect(n).toBe(0);
+    const [late] = await sql`select id from teams where name = 'Late Joiners'`;
+    await C.deleteTeam(org, late.id);
+    const lim = (await brokerView(null)).assets.map((a) => a.positionLimit);
+    expect(lim).toEqual([270, 323, 207, 203, 87, 125, 21, 23, 45, 24]);
+  });
 });

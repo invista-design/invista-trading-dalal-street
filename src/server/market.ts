@@ -114,18 +114,24 @@ export async function loadPhasePositions(db: Db, phase: number, stage: "start" |
 
 /** Position limits: 35% of all the lots of an asset at the start of the competition, unless the organiser set a limit. */
 export async function loadPositionLimits(db: Db, assets: AssetRow[], rules: RuleSettings): Promise<Record<number, number>> {
-  let start = await loadPhasePositions(db, 1, "start");
-  if (start.size === 0) {
-    // before the competition starts, use the portfolio cards
-    const rows = await db`select portfolio_no, asset_id, lots from portfolio_lots`;
-    start = new Map();
+  // Assets!L5: ROUNDDOWN(limit % x lots held by all teams, 0). Once the competition starts the totals are frozen,
+  // so a team added or deleted later does not move the limits.
+  const frozen = await db`select id, start_total_lots from assets where start_total_lots is not null`;
+  let lim: Record<number, number>;
+  if (frozen.length) {
+    const total = new Map(frozen.map((r) => [r.id as number, r.start_total_lots as number]));
+    lim = Object.fromEntries(assets.map((a) => [a.id, D(total.get(a.id) ?? 0).mul(rules.positionLimitPct).toDecimalPlaces(0, 1).toNumber()]));
+  } else {
+    // before the start: the portfolio cards of the teams in the competition
+    const rows = await db`select l.portfolio_no, l.asset_id, l.lots from portfolio_lots l join teams t on t.portfolio_no = l.portfolio_no where t.active`;
+    const start: Positions = new Map();
     for (const r of rows) {
       const p = start.get(r.portfolio_no) ?? { cash: ZERO, lots: {} };
       p.lots[r.asset_id] = r.lots;
       start.set(r.portfolio_no, p);
     }
+    lim = positionLimits(start, assets, rules.positionLimitPct);
   }
-  const lim = positionLimits(start, assets, rules.positionLimitPct);
   for (const a of assets) if (a.limitOverride !== null) lim[a.id] = a.limitOverride;
   return lim;
 }

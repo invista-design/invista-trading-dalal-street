@@ -403,9 +403,9 @@ function Leaderboard({ d }: { d: AdminCore }) {
           <tbody>
             {d.leaderboard.map((r) => (
               <tr key={r.teamId} className={!r.active ? "text-muted" : ""}>
-                <td className="num font-semibold">{r.rank}</td>
+                <td className="num font-semibold">{r.rank || "-"}</td>
                 <td>
-                  {r.name} {!r.active && <Pill>Switched off</Pill>}
+                  {r.name} {!r.active && <Pill>Removed</Pill>}
                 </td>
                 <td className="r">
                   <Money value={r.value} />

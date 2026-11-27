@@ -82,6 +82,7 @@ export function startCompetition(actor: Actor | null) {
       }
     }
     await snapshotPositions(tx, 1, "start");
+    await tx`update assets set start_total_lots = (select coalesce(sum(h.lots), 0) from holdings h where h.asset_id = assets.id)`;
     await tx`delete from phase_assets where phase = 1`;
     for (const asset of assets) {
       const o = asset.phase1Opening.toFixed(2);
@@ -124,6 +125,7 @@ export function resetCompetition(actor: Actor | null, confirmText: string, opts:
     await tx`update news_items set status = 'draft', published_at = null where status in ('published', 'scheduled')`;
     await tx`update news_documents set published = false`;
     await tx`update app_settings set competition_status = 'setup', current_phase = 1, trading_locked = false where id = 1`;
+    await tx`update assets set start_total_lots = null`;
     // a clean start for every team: signed out, no login locks, no failed attempts on record
     await tx`delete from sessions where team_id is not null`;
     await tx`update teams set failed_logins = 0, locked_until = null`;
@@ -639,13 +641,43 @@ export function saveTeam(actor: Actor | null, body: { id?: number; name: string;
       await audit(tx, a, "team.updated", "team", body.id, { ...before, login_code: undefined }, { ...set, login_code: code ? "changed" : undefined });
       return { ok: true, message: `${name} saved`, id: body.id };
     }
-    if (s.competitionStatus !== "setup") throw new UserError("Teams can only be added before the competition starts");
+    if (s.competitionStatus === "finished") throw new UserError("The competition is finished. Teams can no longer be added.");
+    const live = s.competitionStatus === "live";
+    if (live && !body.portfolioNo) throw new UserError("Choose a free portfolio card: a team that joins during the competition starts from that card");
+    if (live) {
+      const [card] = await tx`select p.cash, coalesce(sum(l.lots), 0)::int as lots from portfolios p left join portfolio_lots l on l.portfolio_no = p.portfolio_no
+                              where p.portfolio_no = ${body.portfolioNo!} group by p.cash`;
+      if (card && D(card.cash).isZero() && card.lots === 0)
+        throw new UserError(`Portfolio ${body.portfolioNo} is empty. Fill in its cash and lots under Portfolio cards (or add a card as a copy of another), then add the team.`);
+    }
     const taken = new Set((await tx`select login_code from teams`).map((r) => r.login_code as string));
     const finalCode = code ?? randomTeamCode(taken);
     const [r] = await tx`insert into teams (name, name_key, portfolio_no, login_code, active)
-                         values (${name}, ${key}, ${body.portfolioNo ?? null}, ${finalCode}, ${body.active ?? true}) returning id`;
-    await audit(tx, a, "team.created", "team", r.id, null, { name, portfolioNo: body.portfolioNo ?? null });
-    return { ok: true, message: `${name} added with password ${finalCode}`, id: r.id };
+                         values (${name}, ${key}, ${body.portfolioNo ?? null}, ${finalCode}, true) returning id`;
+    if (live) {
+      // the team joins now with its card's cash and lots; teams already playing are not touched
+      const [pf] = await tx`select cash from portfolios where portfolio_no = ${body.portfolioNo!}`;
+      const lots = await tx`select a.id as asset_id, coalesce(l.lots, 0) as lots from assets a
+                            left join portfolio_lots l on l.asset_id = a.id and l.portfolio_no = ${body.portfolioNo!}`;
+      await tx`update teams set cash = ${pf.cash} where id = ${r.id}`;
+      const map: Record<number, number> = {};
+      for (const l of lots) {
+        await tx`insert into holdings (team_id, asset_id, lots) values (${r.id}, ${l.asset_id}, ${l.lots})`;
+        map[l.asset_id] = l.lots;
+      }
+      // the replay of the phase in play starts from these positions; a closed phase also needs its end positions
+      for (const stage of ["start", "end"] as const) {
+        const [has] = await tx`select 1 from phase_positions where phase = ${s.currentPhase} and stage = ${stage} limit 1`;
+        if (stage === "start" || has)
+          await tx`insert into phase_positions (phase, stage, team_id, cash, lots) values (${s.currentPhase}, ${stage}, ${r.id}, ${pf.cash}, ${tx.json(map)})`;
+      }
+    }
+    await audit(tx, a, "team.created", "team", r.id, null, { name, portfolioNo: body.portfolioNo ?? null, joinedInPhase: live ? s.currentPhase : null });
+    return {
+      ok: true,
+      message: `${name} added with password ${finalCode}${live ? `. It joins Phase ${s.currentPhase} now with Portfolio ${body.portfolioNo}.` : ""}`,
+      id: r.id,
+    };
   });
 }
 
@@ -654,10 +686,20 @@ export function deleteTeam(actor: Actor | null, id: number) {
     const s = await loadSettings(tx);
     const [t] = await tx`select * from teams where id = ${id}`;
     if (!t) throw new UserError("Team not found");
-    if (s.competitionStatus !== "setup") throw new UserError("Teams cannot be deleted once the competition has started. Switch the team off instead.");
+    if (s.competitionStatus !== "setup") {
+      // a trade belongs to both teams: erasing 1 side would leave the other team's record without a counterparty
+      const [{ n }] = await tx`select count(*)::int as n from trades where buyer_id = ${id} or seller_id = ${id}`;
+      if (n > 0)
+        throw new UserError(
+          `${t.name} has ${n} registered trade${n > 1 ? "s" : ""}, which the other teams' records depend on, so it cannot be deleted. Untick Active to remove it from the competition instead: it is signed out, brokers can no longer register its slips and it leaves the ranking.`,
+          "HAS_TRADES",
+          409,
+        );
+    }
+    const before = { name: t.name, portfolio_no: t.portfolio_no, cash: t.cash, holdings: await tx`select asset_id, lots from holdings where team_id = ${id}` };
     await tx`delete from teams where id = ${id}`;
-    await audit(tx, a, "team.deleted", "team", id, { name: t.name, portfolio_no: t.portfolio_no }, null);
-    return { ok: true, message: `${t.name} deleted` };
+    await audit(tx, a, "team.deleted", "team", id, before, null);
+    return { ok: true, message: `${t.name} deleted${s.competitionStatus === "setup" ? "" : ". Its cash and lots have left the market"}` };
   });
 }
 
@@ -676,7 +718,8 @@ export function resetTeamCode(actor: Actor | null, id: number) {
 export function savePortfolio(actor: Actor | null, portfolioNo: number, body: { cash?: string; lots?: Record<string, number> }) {
   return act(actor, "portfolios", async (tx, a) => {
     const s = await loadSettings(tx);
-    if (s.competitionStatus !== "setup") throw new UserError("Portfolios are fixed once the competition starts");
+    const [owner] = await tx`select name from teams where portfolio_no = ${portfolioNo}`;
+    if (s.competitionStatus !== "setup" && owner) throw new UserError(`Portfolio ${portfolioNo} is in play with ${owner.name}, so it is fixed`);
     const [before] = await tx`select cash from portfolios where portfolio_no = ${portfolioNo}`;
     if (!before) throw new UserError("Portfolio not found");
     const beforeLots = await tx`select asset_id, lots from portfolio_lots where portfolio_no = ${portfolioNo}`;
@@ -692,6 +735,35 @@ export function savePortfolio(actor: Actor | null, portfolioNo: number, body: { 
     }
     await audit(tx, a, "portfolio.updated", "portfolio", portfolioNo, { cash: before.cash, lots: beforeLots }, body);
     return { ok: true, message: `Portfolio ${portfolioNo} saved` };
+  });
+}
+
+export function addPortfolio(actor: Actor | null, copyFrom: number | null) {
+  return act(actor, "portfolios", async (tx, a) => {
+    const [{ next }] = await tx`select coalesce(max(portfolio_no), 0) + 1 as next from portfolios`;
+    let cash = "0";
+    if (copyFrom) {
+      const [src] = await tx`select cash from portfolios where portfolio_no = ${copyFrom}`;
+      if (!src) throw new UserError("Portfolio to copy not found");
+      cash = src.cash;
+    }
+    await tx`insert into portfolios (portfolio_no, cash) values (${next}, ${cash})`;
+    await tx`insert into portfolio_lots (portfolio_no, asset_id, lots)
+             select ${next}, a.id, coalesce((select l.lots from portfolio_lots l where l.portfolio_no = ${copyFrom ?? -1} and l.asset_id = a.id), 0) from assets a`;
+    await audit(tx, a, "portfolio.created", "portfolio", next, null, { copyFrom });
+    return { ok: true, message: `Portfolio ${next} added${copyFrom ? ` as a copy of Portfolio ${copyFrom}` : ""}. Edit it, then give it to a team.`, portfolioNo: next };
+  });
+}
+
+export function deletePortfolio(actor: Actor | null, portfolioNo: number) {
+  return act(actor, "portfolios", async (tx, a) => {
+    const [owner] = await tx`select name from teams where portfolio_no = ${portfolioNo}`;
+    if (owner) throw new UserError(`Portfolio ${portfolioNo} belongs to ${owner.name}. Delete that team or give it another card first.`);
+    const before = await tx`select * from portfolio_lots where portfolio_no = ${portfolioNo}`;
+    const [p] = await tx`delete from portfolios where portfolio_no = ${portfolioNo} returning cash`;
+    if (!p) throw new UserError("Portfolio not found");
+    await audit(tx, a, "portfolio.deleted", "portfolio", portfolioNo, { cash: p.cash, lots: before }, null);
+    return { ok: true, message: `Portfolio ${portfolioNo} deleted` };
   });
 }
 

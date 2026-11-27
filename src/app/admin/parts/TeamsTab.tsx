@@ -17,7 +17,7 @@ export default function TeamsTab({ d }: { d: AdminCore }) {
   const [view, setView] = useState<number | null>(null);
   return (
     <div className="space-y-4">
-      <TeamsTable d={d} onView={setView} />
+      <TeamsTable d={d} cards={setup?.portfolios.map((p) => p.portfolioNo) ?? []} onView={setView} />
       {setup && <Portfolios d={d} setup={setup} />}
       {setup && <Staff setup={setup} />}
       {view !== null && <TeamDetail id={view} version={d.version} onClose={() => setView(null)} />}
@@ -25,9 +25,11 @@ export default function TeamsTab({ d }: { d: AdminCore }) {
   );
 }
 
-function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void }) {
+function TeamsTable({ d, cards, onView }: { d: AdminCore; cards: number[]; onView: (id: number) => void }) {
   const { act, confirm } = useAdmin();
   const setupMode = d.settings.competitionStatus === "setup";
+  const finished = d.settings.competitionStatus === "finished";
+  const pad = (n: number) => String(n).padStart(2, "0");
   const [edits, setEdits] = useState<Record<number, { name?: string; portfolioNo?: string; loginCode?: string }>>({});
   const [show, setShow] = useState(false);
   const [add, setAdd] = useState({ name: "", portfolioNo: "", loginCode: "" });
@@ -35,7 +37,7 @@ function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void 
   const used = new Set(d.teams.map((t) => t.portfolioNo));
   return (
     <Panel
-      title={`Teams (${d.teams.length})`}
+      title={`Teams (${d.teams.filter((t) => t.active).length} in the competition${d.teams.some((t) => !t.active) ? `, ${d.teams.filter((t) => !t.active).length} removed` : ""})`}
       action={
         <label className="m-0 flex items-center gap-2 text-sm text-ink">
           <input type="checkbox" className="w-auto" checked={show} onChange={(e) => setShow(e.target.checked)} />
@@ -50,7 +52,7 @@ function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void 
               <th>Portfolio</th>
               <th>Team name</th>
               <th>Password</th>
-              <th>Active</th>
+              <th>In the competition</th>
               <th>Login</th>
               {!setupMode && <th className="r">Value</th>}
               {!setupMode && <th className="r">Cash</th>}
@@ -68,9 +70,9 @@ function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void 
                     {setupMode ? (
                       <select className="w-24" value={e.portfolioNo ?? String(t.portfolioNo ?? "")} onChange={(x) => setEdits({ ...edits, [t.id]: { ...e, portfolioNo: x.target.value } })}>
                         <option value="">None</option>
-                        {Array.from({ length: 15 }, (_, i) => i + 1).map((n) => (
+                        {cards.map((n) => (
                           <option key={n} value={n} disabled={used.has(n) && n !== t.portfolioNo}>
-                            {String(n).padStart(2, "0")}
+                            {pad(n)}
                           </option>
                         ))}
                       </select>
@@ -102,9 +104,18 @@ function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void 
                       type="checkbox"
                       className="w-auto"
                       checked={t.active}
-                      aria-label="Active"
+                      aria-label="In the competition"
                       onChange={async (x) => {
-                        if (!x.target.checked && !(await confirm({ title: `Switch off ${t.name}?`, body: "Brokers can no longer register slips for this team and it is signed out. Its earlier trades stay.", confirmLabel: "Switch off", danger: true }))) return;
+                        if (
+                          !x.target.checked &&
+                          !(await confirm({
+                            title: `Remove ${t.name} from the competition?`,
+                            body: "The team is signed out, brokers can no longer register its slips and it leaves the ranking. Its trades stay on record for the teams it traded with. Tick the box again to bring it back.",
+                            confirmLabel: "Remove from competition",
+                            danger: true,
+                          }))
+                        )
+                          return;
                         act("saveTeam", { team: { id: t.id, name: t.name, active: x.target.checked } });
                       }}
                     />
@@ -137,8 +148,30 @@ function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void 
                         Save
                       </Btn>
                       {!setupMode && <Btn onClick={() => onView(t.id)}>Portfolio</Btn>}
-                      {setupMode && (
-                        <Btn kind="ghost" onClick={async () => (await confirm({ title: `Delete ${t.name}?`, body: "The team and its password are removed.", confirmLabel: "Delete team", danger: true })) && act("deleteTeam", { id: t.id })}>
+                      {!finished && (
+                        <Btn
+                          kind="ghost"
+                          onClick={async () => {
+                            const traded = (r?.trades ?? 0) > 0;
+                            if (!setupMode && traded) {
+                              await confirm({
+                                title: `${t.name} cannot be deleted`,
+                                body: `It has ${r?.trades} registered trade${r?.trades === 1 ? "" : "s"}, which the other teams' records depend on. Untick "In the competition" to remove it instead: it is signed out, brokers can no longer register its slips and it leaves the ranking.`,
+                                confirmLabel: "Understood",
+                              });
+                              return;
+                            }
+                            const ok = await confirm({
+                              title: `Delete ${t.name}?`,
+                              body: setupMode
+                                ? "The team and its password are removed. Its portfolio card becomes free for another team."
+                                : "The team has no trades. It is removed with its password, cash and lots, and its portfolio card becomes free. Position limits stay as they were at the start.",
+                              confirmLabel: "Delete team",
+                              danger: true,
+                            });
+                            if (ok) await act("deleteTeam", { id: t.id });
+                          }}
+                        >
                           Delete
                         </Btn>
                       )}
@@ -150,11 +183,20 @@ function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void 
           </tbody>
         </table>
       </div>
-      {setupMode ? (
+      {!finished ? (
         <form
           className="mt-4 flex flex-wrap items-end gap-2"
           onSubmit={async (e) => {
             e.preventDefault();
+            if (
+              !setupMode &&
+              !(await confirm({
+                title: `Add ${add.name.trim()} during the competition?`,
+                body: `The team joins Phase ${d.phase.no} now with the cash and lots of Portfolio ${add.portfolioNo}. Teams already playing are not changed and position limits stay as they were at the start.`,
+                confirmLabel: "Add team",
+              }))
+            )
+              return;
             const r = await act("saveTeam", { team: { name: add.name, portfolioNo: add.portfolioNo ? Number(add.portfolioNo) : null, loginCode: add.loginCode || undefined } });
             if (r) setAdd({ name: "", portfolioNo: "", loginCode: "" });
           }}
@@ -165,13 +207,13 @@ function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void 
           </div>
           <div>
             <label htmlFor="ap">Portfolio</label>
-            <select id="ap" className="w-24" value={add.portfolioNo} onChange={(e) => setAdd({ ...add, portfolioNo: e.target.value })}>
-              <option value="">None</option>
-              {Array.from({ length: 15 }, (_, i) => i + 1)
+            <select id="ap" className="w-36" value={add.portfolioNo} onChange={(e) => setAdd({ ...add, portfolioNo: e.target.value })}>
+              <option value="">{setupMode ? "None yet" : "Choose a free card"}</option>
+              {cards
                 .filter((n) => !used.has(n))
                 .map((n) => (
                   <option key={n} value={n}>
-                    {String(n).padStart(2, "0")}
+                    {pad(n)}
                   </option>
                 ))}
             </select>
@@ -180,12 +222,19 @@ function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void 
             <label htmlFor="ac">Password (blank = random)</label>
             <input id="ac" className="num w-24" maxLength={3} value={add.loginCode} onChange={(e) => setAdd({ ...add, loginCode: e.target.value.toUpperCase() })} />
           </div>
-          <Btn type="submit" disabled={!add.name.trim()}>
+          <Btn type="submit" disabled={!add.name.trim() || (!setupMode && !add.portfolioNo)}>
             Add team
           </Btn>
+          {cards.every((n) => used.has(n)) && <span className="pb-2 text-xs text-warn">Every portfolio card is in use. Add a card under Portfolio cards first.</span>}
         </form>
       ) : (
-        <p className="mt-3 text-xs text-muted">Teams cannot be added, deleted or given another portfolio once the competition has started. Renaming keeps every trade.</p>
+        <p className="mt-3 text-xs text-muted">The competition is finished, so teams can no longer be added or deleted.</p>
+      )}
+      {!setupMode && !finished && (
+        <p className="mt-3 text-xs text-muted">
+          During the competition a new team needs a free portfolio card and starts from it straight away. A team with no trades can be deleted. A team that has traded can only be
+          removed (untick In the competition), because its trades belong to the other teams too. Renaming keeps every trade.
+        </p>
       )}
       <p className="mt-2 text-xs text-muted">A password is 1 letter and 2 digits, for example A27. The letter is not case-sensitive. 5 wrong tries lock the team for 5 minutes.</p>
     </Panel>
@@ -193,12 +242,28 @@ function TeamsTable({ d, onView }: { d: AdminCore; onView: (id: number) => void 
 }
 
 function Portfolios({ d, setup }: { d: AdminCore; setup: Setup }) {
-  const { act } = useAdmin();
-  const editable = d.settings.competitionStatus === "setup";
+  const { act, confirm } = useAdmin();
+  const setupMode = d.settings.competitionStatus === "setup";
   const [edits, setEdits] = useState<Record<number, { cash?: string; lots: Record<string, number> }>>({});
+  const [copy, setCopy] = useState("1");
   const owner = new Map(d.teams.map((t) => [t.portfolioNo, t.name]));
   return (
-    <Panel title="Portfolio cards" action={<span className="text-xs text-muted">{editable ? "Editable until the competition starts" : "Fixed: the competition has started"}</span>}>
+    <Panel
+      title={`Portfolio cards (${setup.portfolios.length})`}
+      action={
+        <div className="flex items-center gap-2">
+          <select className="w-44" value={copy} onChange={(e) => setCopy(e.target.value)} aria-label="Start the new card from">
+            <option value="">Start from an empty card</option>
+            {setup.portfolios.map((p) => (
+              <option key={p.portfolioNo} value={p.portfolioNo}>
+                Copy of Portfolio {String(p.portfolioNo).padStart(2, "0")}
+              </option>
+            ))}
+          </select>
+          <Btn onClick={() => act("addPortfolio", { copyFrom: copy ? Number(copy) : null })}>Add a portfolio card</Btn>
+        </div>
+      }
+    >
       <div className="overflow-x-auto">
         <table className="grid-t">
           <thead>
@@ -213,13 +278,15 @@ function Portfolios({ d, setup }: { d: AdminCore; setup: Setup }) {
               <th className="r">Cash</th>
               <th className="r">Holdings</th>
               <th className="r">Starting value</th>
-              {editable && <th />}
+              <th />
             </tr>
           </thead>
           <tbody>
             {setup.portfolios.map((p) => {
               const e = edits[p.portfolioNo] ?? { lots: {} };
               const dirty = e.cash !== undefined || Object.keys(e.lots).length > 0;
+              // a card can change before the start, or later while no team holds it
+              const editable = setupMode || !owner.has(p.portfolioNo);
               return (
                 <tr key={p.portfolioNo}>
                   <td className="num">{String(p.portfolioNo).padStart(2, "0")}</td>
@@ -251,24 +318,42 @@ function Portfolios({ d, setup }: { d: AdminCore; setup: Setup }) {
                   <td className="r font-semibold">
                     <Money value={p.value} />
                   </td>
-                  {editable && (
-                    <td>
-                      <Btn
-                        kind={dirty ? "primary" : "default"}
-                        disabled={!dirty}
-                        onClick={async () => (await act("savePortfolio", { portfolioNo: p.portfolioNo, cash: e.cash, lots: e.lots })) && setEdits({ ...edits, [p.portfolioNo]: { lots: {} } })}
-                      >
-                        Save
-                      </Btn>
-                    </td>
-                  )}
+                  <td className="whitespace-nowrap">
+                    {editable ? (
+                      <div className="flex gap-1">
+                        <Btn
+                          kind={dirty ? "primary" : "default"}
+                          disabled={!dirty}
+                          onClick={async () => (await act("savePortfolio", { portfolioNo: p.portfolioNo, cash: e.cash, lots: e.lots })) && setEdits({ ...edits, [p.portfolioNo]: { lots: {} } })}
+                        >
+                          Save
+                        </Btn>
+                        {!owner.has(p.portfolioNo) && (
+                          <Btn
+                            kind="ghost"
+                            onClick={async () =>
+                              (await confirm({ title: `Delete Portfolio ${p.portfolioNo}?`, body: "No team holds this card. It is removed from the list.", confirmLabel: "Delete card", danger: true })) &&
+                              act("deletePortfolio", { portfolioNo: p.portfolioNo })
+                            }
+                          >
+                            Delete
+                          </Btn>
+                        )}
+                      </div>
+                    ) : (
+                      <span className="text-xs text-muted">In play</span>
+                    )}
+                  </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-muted">Starting value at the Phase 1 opening prices. The maximum lots per asset are worked out from the total lots on all cards.</p>
+      <p className="mt-2 text-xs text-muted">
+        Starting value at the Phase 1 opening prices. Before the start, the maximum lots per asset follow the cards of the teams in the competition; when the competition starts
+        they are fixed for the rest of the event. A card held by a team is fixed once the competition starts.
+      </p>
     </Panel>
   );
 }

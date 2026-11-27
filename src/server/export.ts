@@ -51,10 +51,11 @@ export async function buildWorkbook(): Promise<Buffer> {
       { header: "Cash", key: "cash", width: 16, fmt: INR },
       { header: "Holdings", key: "holdings", width: 16, fmt: INR },
       { header: "Valid trades", key: "trades", width: 10 },
-      { header: "Active", key: "active", width: 8 },
+      { header: "In the competition", key: "active", width: 12 },
     ],
     lb.map((r) => ({
       ...r,
+      rank: r.rank || null,
       startValue: num(r.startValue),
       after1: num(r.after1),
       after2: num(r.after2),

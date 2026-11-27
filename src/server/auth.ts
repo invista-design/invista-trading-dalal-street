@@ -67,7 +67,7 @@ export async function resolveSession(token: string | undefined | null): Promise<
   if (!token) return null;
   const rows = await sql`
     select s.kind, u.id as user_id, u.display_name, u.role, u.desk, u.active as user_active,
-           t.id as team_id, t.name as team_name, t.login_enabled
+           t.id as team_id, t.name as team_name, t.login_enabled, t.active as team_active
     from sessions s
     left join users u on u.id = s.user_id
     left join teams t on t.id = s.team_id
@@ -79,7 +79,7 @@ export async function resolveSession(token: string | undefined | null): Promise<
     if (r.role === "organiser") return { kind: "organiser", userId: r.user_id, name: r.display_name };
     return { kind: "broker", userId: r.user_id, name: r.display_name, desk: r.desk };
   }
-  if (!r.team_id || !r.login_enabled) return null;
+  if (!r.team_id || !r.login_enabled || !r.team_active) return null;
   return { kind: "team", teamId: r.team_id, name: r.team_name };
 }
 
@@ -118,6 +118,7 @@ export async function teamLogin(teamName: string, code: string, ip: string): Pro
   if (t.locked_until && new Date(t.locked_until) > new Date()) {
     return { ok: false, error: "This team is locked after too many wrong passwords. Try again in a few minutes or ask an organiser." };
   }
+  if (!t.active) return { ok: false, error: "This team has been removed from the competition. Ask an organiser." };
   if (!t.login_enabled) return { ok: false, error: "Login is switched off for this team. Ask an organiser." };
   const ok = t.login_code === c;
   await sql`insert into login_attempts (ip, ok) values (${ip}, ${ok})`;

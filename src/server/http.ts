@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { Actor, resolveSession } from "./auth";
 import { UserError } from "./market";
+import { ensureSchema } from "./migrate";
 
 export const SESSION_COOKIE = "mm_session";
 
@@ -50,6 +51,7 @@ export function fail(e: unknown) {
 export function handle(roles: Actor["kind"][] | "public", fn: (actor: Actor | null, req: Request) => Promise<unknown>) {
   return async (req: Request) => {
     try {
+      if (!req.url.includes("/api/setup")) await ensureSchema();
       const actor = await currentActor();
       if (roles !== "public" && (!actor || !roles.includes(actor.kind))) {
         return NextResponse.json({ ok: false, code: "UNAUTHORISED", message: "Please sign in again" }, { status: 401, headers: NO_STORE });
