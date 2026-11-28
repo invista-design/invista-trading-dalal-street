@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useLive } from "@/lib/client";
-import { PROFILES } from "@/data/profiles";
 import { formatDateTime, formatINR, formatNum, formatPct, formatTime } from "@/lib/format";
 import {
   BlackSwanOverlay,
@@ -51,6 +50,7 @@ interface TeamData {
     unrealised: string | null;
   }[];
   phaseResults: PhaseResult[];
+  profiles: Profile[];
   market: MarketRow[];
   history: {
     key: string;
@@ -209,7 +209,15 @@ function PhaseResultPanel({ results }: { results: PhaseResult[] }) {
   );
 }
 
-function CompanyProfiles({ market, held }: { market: MarketRow[]; held: Set<number> }) {
+interface Profile {
+  assetId: number;
+  what: string;
+  moneyLabel: string;
+  money: string[];
+  moves: string[];
+}
+
+function CompanyProfiles({ market, held, profiles }: { market: MarketRow[]; held: Set<number>; profiles: Profile[] }) {
   const groups = [
     { title: "Companies", rows: market.filter((m) => m.id <= 6) },
     { title: "Commodities", rows: market.filter((m) => m.id > 6) },
@@ -225,7 +233,7 @@ function CompanyProfiles({ market, held }: { market: MarketRow[]; held: Set<numb
           <h2 className="font-display text-2xl text-gold-soft">{g.title}</h2>
           <div className="grid gap-4 lg:grid-cols-2">
             {g.rows.map((m) => {
-              const p = PROFILES[m.id];
+              const p = profiles.find((x) => x.assetId === m.id);
               if (!p) return null;
               return (
                 <Panel
@@ -393,6 +401,9 @@ export default function TeamPage() {
           <>
             {data.competitionStatus === "setup" ? <Pill>Starts soon</Pill> : <PhaseBadge no={data.phase.no} status={data.phase.status} secondsLeft={data.phase.secondsLeft} finished={finished} />}
             <LiveDot connected={connected} />
+            <a href="/rules" target="_blank" rel="noreferrer" className="text-sm text-muted hover:text-ink">
+              Rulebook
+            </a>
             <SignOut />
           </>
         }
@@ -521,7 +532,7 @@ export default function TeamPage() {
           </Panel>
         )}
 
-        {tab === "Companies" && <CompanyProfiles market={data.market} held={new Set(data.holdings.filter((h) => h.lots > 0).map((h) => h.assetId))} />}
+        {tab === "Companies" && <CompanyProfiles market={data.market} profiles={data.profiles} held={new Set(data.holdings.filter((h) => h.lots > 0).map((h) => h.assetId))} />}
 
         {tab === "News" && (
           <div className="space-y-4">

@@ -13,7 +13,9 @@ import type { Actor } from "@/server/auth";
 import { teamLogin, staffLogin, resolveSession } from "@/server/auth";
 import * as C from "@/server/control";
 import { submitTrade, correctPrice, previewTrade, SlipInput } from "@/server/trading";
-import { boardView, teamView, brokerView, adminCore, leaderboard, marketSnapshot } from "@/server/views";
+import { boardView, teamView, brokerView, adminCore, leaderboard, marketSnapshot, rulebookView } from "@/server/views";
+import { RULEBOOK_BODY } from "@/data/rulebook";
+import { PROFILES } from "@/data/profiles";
 import { replayPhase } from "@/server/market";
 import { D, r2 } from "@/lib/engine/decimal";
 import { lotPrice, suggestedNextOpening, tradingMove } from "@/lib/engine/engine";
@@ -76,6 +78,36 @@ describe("content pack", () => {
     const imp = await sql`select asset_id, impact from black_swan_impacts where phase = 2 order by asset_id`;
     expect(imp.map((r) => D(r.impact).toFixed(4))).toEqual((pack as unknown as { blackSwans: Record<string, { impacts: string[] }> }).blackSwans["2"].impacts.map((x) => D(x).toFixed(4)));
     await sql`update assets set name = 'InfoBhai Systems' where id = 2`;
+  });
+});
+
+describe("rulebook and profiles", () => {
+  it("loads the rulebook and the profiles, which only organisers can edit and restore", async () => {
+    let rb = await rulebookView();
+    expect(rb.body).toBe(RULEBOOK_BODY);
+    expect(rb.body).toContain("The decision of InVista - The Investment Club remains final on all matters relating to the competition.");
+    const tv = await teamView(T(1));
+    expect(tv.profiles.length).toBe(10);
+    expect(tv.profiles[4].what).toBe(PROFILES[5].what);
+
+    await expect(C.saveRulebook(bA, "x", "y")).rejects.toThrow();
+    await expect(C.saveProfile({ kind: "team", teamId: T(1), name: "Team 01" } as unknown as Actor, 1, { what: "x" })).rejects.toThrow();
+    await expect(C.saveRulebook(org, "Rules", "   ")).rejects.toThrow(/cannot be empty/);
+
+    await C.saveRulebook(org, "Finals rules", "# 1. Test\n\n- A rule");
+    rb = await rulebookView();
+    expect([rb.title, rb.body]).toEqual(["Finals rules", "# 1. Test\n\n- A rule"]);
+    await C.saveProfile(org, 5, { what: "Builds things", moneyLabel: "Money", money: "Roads\n\n Metro ", moves: ["Budgets"] });
+    const p5 = (await teamView(T(1))).profiles.find((p) => p.assetId === 5)!;
+    expect([p5.what, p5.moneyLabel, p5.money, p5.moves]).toEqual(["Builds things", "Money", ["Roads", "Metro"], ["Budgets"]]);
+
+    // a reset keeps organiser edits; restore puts back the original text
+    await C.restoreRulebook(org);
+    await C.restoreProfile(org, 5);
+    expect((await rulebookView()).body).toBe(RULEBOOK_BODY);
+    expect((await teamView(T(1))).profiles.find((p) => p.assetId === 5)!.what).toBe(PROFILES[5].what);
+    const log = (await sql`select action from audit_log where action like 'rulebook.%' or action like 'profile.%' order by id`).map((r) => r.action);
+    expect(log).toEqual(["rulebook.saved", "profile.saved", "rulebook.restored", "profile.restored"]);
   });
 });
 

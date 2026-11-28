@@ -117,6 +117,9 @@ export default function BrokerPage() {
           <>
             {data.competitionStatus !== "setup" && <PhaseBadge no={data.phase.no} status={data.phase.status} secondsLeft={data.phase.secondsLeft} finished={data.competitionStatus === "finished"} />}
             <LiveDot connected={connected} />
+            <a href="/rules" target="_blank" rel="noreferrer" className="text-sm text-muted hover:text-ink">
+              Rulebook
+            </a>
             <SignOut />
           </>
         }

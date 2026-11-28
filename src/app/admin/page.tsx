@@ -10,8 +10,9 @@ import TeamsTab from "./parts/TeamsTab";
 import NewsTab from "./parts/NewsTab";
 import SetupTab from "./parts/SetupTab";
 import AuditTab from "./parts/AuditTab";
+import ContentTab from "./parts/ContentTab";
 
-const TABS = ["Control centre", "Trades", "Teams and portfolios", "News", "Prices and rules", "Audit log"] as const;
+const TABS = ["Control centre", "Trades", "Teams and portfolios", "News", "Rulebook and profiles", "Prices and rules", "Audit log"] as const;
 
 export default function AdminPage() {
   const { data, error, reload, connected } = useLive<AdminCore>("/api/admin?part=core");
@@ -69,6 +70,7 @@ export default function AdminPage() {
           {tab === "Trades" && <TradesTab d={data} />}
           {tab === "Teams and portfolios" && <TeamsTab d={data} />}
           {tab === "News" && <NewsTab d={data} />}
+          {tab === "Rulebook and profiles" && <ContentTab d={data} />}
           {tab === "Prices and rules" && <SetupTab d={data} />}
           {tab === "Audit log" && <AuditTab version={data.version} />}
         </main>

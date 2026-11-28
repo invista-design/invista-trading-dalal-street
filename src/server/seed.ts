@@ -1,6 +1,8 @@
 import "server-only";
 import crypto from "node:crypto";
 import { ASSETS, DEFAULT_RULES, PORTFOLIOS, REAL_NAMES } from "@/data/finals";
+import { PROFILES } from "@/data/profiles";
+import { RULEBOOK_BODY, RULEBOOK_TITLE } from "@/data/rulebook";
 import pack from "@/data/news_pack.json";
 import workbook from "@/data/workbook_extract.json";
 import { hashPassword, randomTeamCode } from "./auth";
@@ -17,6 +19,19 @@ interface PackEffect {
   realMove: string;
   source: string;
   assetId?: number;
+}
+
+/** Loads the rulebook and the asset profiles where they are missing. Organiser edits are never overwritten. */
+export async function seedPagesAndProfiles(tx: Db) {
+  await tx`insert into site_pages (slug, title, body, updated_by) values ('rulebook', ${RULEBOOK_TITLE}, ${RULEBOOK_BODY}, 'Website') on conflict (slug) do nothing`;
+  const ids = (await tx`select id from assets`).map((r) => Number(r.id));
+  for (const id of ids) {
+    const p = PROFILES[id];
+    if (!p) continue;
+    await tx`insert into asset_profiles (asset_id, what, money_label, money, moves, updated_by)
+             values (${id}, ${p.what}, ${p.moneyLabel}, ${tx.json(p.money)}, ${tx.json(p.moves)}, 'Website')
+             on conflict (asset_id) do nothing`;
+  }
 }
 
 /** The content the code carries: 2 = Delhi company names and the sector and policy news; 3 = black swans that move each asset, commodities included, by its own real amount. */
@@ -160,12 +175,13 @@ export async function seedDatabase(tx: Tx, opts: { organiserUsername?: string; o
     await tx`insert into teams (name, name_key, portfolio_no, login_code) values (${name}, ${name.toLowerCase()}, ${p.portfolioNo}, ${code})`;
     teams.push({ name, code, portfolioNo: p.portfolioNo });
   }
+  await seedPagesAndProfiles(tx);
   await tx`insert into audit_log (actor_kind, actor_name, action, note) values ('system', 'seed', 'database.seeded', 'Finals reference data loaded')`;
   return { organiser, brokers, teams };
 }
 
 const TABLES = [
-  "audit_log", "price_corrections", "rejected_slips", "trades", "black_swan_impacts", "black_swans", "news_documents",
+  "site_pages", "asset_profiles", "audit_log", "price_corrections", "rejected_slips", "trades", "black_swan_impacts", "black_swans", "news_documents",
   "news_intros", "news_items", "news_effects", "phase_positions", "phase_assets", "phases", "login_attempts", "sessions",
   "users", "holdings", "teams", "portfolio_lots", "portfolios", "assets", "desks", "app_settings",
 ];

@@ -22,7 +22,7 @@ import {
   writeReplay,
 } from "./market";
 import { pushChange } from "./realtime";
-import { applyNewsPreset, restoreBlackSwans, restoreDefaultRules, upgradeContent } from "./seed";
+import { applyNewsPreset, restoreBlackSwans, restoreDefaultRules, seedPagesAndProfiles, upgradeContent } from "./seed";
 
 type Org = Extract<Actor, { kind: "organiser" }>;
 
@@ -817,3 +817,63 @@ export async function phaseClose(phase: number) {
 }
 
 
+
+/* ---------------- rulebook and asset profiles ---------------- */
+
+const MAX_RULEBOOK = 60000;
+const cleanLines = (v: unknown) =>
+  (Array.isArray(v) ? v : String(v ?? "").split("\n"))
+    .map((x) => String(x).trim())
+    .filter(Boolean);
+
+export function saveRulebook(actor: Actor | null, title: string, body: string) {
+  return act(actor, "content", async (tx, a) => {
+    const t = String(title ?? "").trim();
+    const b = String(body ?? "").replace(/\r\n/g, "\n").trim();
+    if (!t) throw new UserError("Give the rulebook a title");
+    if (!b) throw new UserError("The rulebook cannot be empty");
+    if (b.length > MAX_RULEBOOK) throw new UserError(`The rulebook is too long (${b.length} characters, at most ${MAX_RULEBOOK})`);
+    const [before] = await tx`select title, body from site_pages where slug = 'rulebook'`;
+    await tx`insert into site_pages (slug, title, body, updated_at, updated_by) values ('rulebook', ${t}, ${b}, now(), ${a.name})
+             on conflict (slug) do update set title = excluded.title, body = excluded.body, updated_at = now(), updated_by = excluded.updated_by`;
+    await audit(tx, a, "rulebook.saved", "page", null, before ? { title: before.title, characters: before.body.length } : null, { title: t, characters: b.length });
+    return { ok: true, message: "Rulebook saved. Teams see it now." };
+  });
+}
+
+export function restoreRulebook(actor: Actor | null) {
+  return act(actor, "content", async (tx, a) => {
+    await tx`delete from site_pages where slug = 'rulebook'`;
+    await seedPagesAndProfiles(tx);
+    await audit(tx, a, "rulebook.restored", "page", null, null, null);
+    return { ok: true, message: "The original rulebook text is back" };
+  });
+}
+
+export function saveProfile(actor: Actor | null, assetId: number, body: Record<string, unknown>) {
+  return act(actor, "content", async (tx, a) => {
+    const [asset] = await tx`select id, name from assets where id = ${assetId}`;
+    if (!asset) throw new UserError("Asset not found", "NOT_FOUND", 404);
+    const what = String(body.what ?? "").trim();
+    const moneyLabel = String(body.moneyLabel ?? "").trim() || (assetId <= 6 ? "How it makes money" : "What it is used for");
+    const money = cleanLines(body.money);
+    const moves = cleanLines(body.moves);
+    if (!what) throw new UserError("Write at least the short description of the asset");
+    const [before] = await tx`select what, money_label, money, moves from asset_profiles where asset_id = ${assetId}`;
+    await tx`insert into asset_profiles (asset_id, what, money_label, money, moves, updated_at, updated_by)
+             values (${assetId}, ${what}, ${moneyLabel}, ${tx.json(money)}, ${tx.json(moves)}, now(), ${a.name})
+             on conflict (asset_id) do update set what = excluded.what, money_label = excluded.money_label, money = excluded.money,
+               moves = excluded.moves, updated_at = now(), updated_by = excluded.updated_by`;
+    await audit(tx, a, "profile.saved", "asset", assetId, before ?? null, { what, moneyLabel, money, moves });
+    return { ok: true, message: `Profile of ${asset.name} saved` };
+  });
+}
+
+export function restoreProfile(actor: Actor | null, assetId: number) {
+  return act(actor, "content", async (tx, a) => {
+    const [before] = await tx`delete from asset_profiles where asset_id = ${assetId} returning what, money_label, money, moves`;
+    await seedPagesAndProfiles(tx);
+    await audit(tx, a, "profile.restored", "asset", assetId, before ?? null, null);
+    return { ok: true, message: "The original profile is back" };
+  });
+}

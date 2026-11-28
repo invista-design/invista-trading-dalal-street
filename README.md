@@ -11,8 +11,9 @@ This is a new website. It shares nothing with the Round 1 Trading Simulation sit
 | Landing page | / | Everyone |
 | Team sign in and dashboard | /login, /team | 15 teams: portfolio overview, a profile of each company and commodity (Companies tab), holdings with the average buying price and profit or loss of each holding, the result of every finished phase (total and by asset), market watch, news with a popup when the organiser releases it, trade history, leaderboard when switched on, trade notifications and the black swan announcement |
 | Broker desk | /staff, /broker | 3 brokers, 1 per desk: slip entry with a check step, ticket numbers, desk prices and bands, recent tickets and rejections |
-| Organiser control centre | /staff, /admin | Phase control, black swan, live market, next opening prices, leaderboard, trades, teams and passwords, portfolio cards, news and the confidential news key, rules, assets, black swan set-up, staff accounts, audit log, Excel export |
+| Organiser control centre | /staff, /admin | Phase control, rulebook and company profile editing (Rulebook and profiles), black swan, live market, next opening prices, leaderboard, trades, teams and passwords, portfolio cards, news and the confidential news key, rules, assets, black swan set-up, staff accounts, audit log, Excel export |
 | Market board | /board | Projector: prices, changes, circuit bands, countdown, black swan takeover, latest trade, ticker, leaderboard when switched on, winner at the end |
+| Rulebook | /rules | Everyone, no sign-in: the Finals rulebook, linked from the home page, the team dashboard and the broker desk. The organiser edits it under Rulebook and profiles |
 
 ## How the model is replicated
 

@@ -289,4 +289,24 @@ create index if not exists audit_log_at on audit_log (at desc);
 alter table assets add column if not exists start_total_lots int;
 -- Which version of the news and company names the database holds (2 = Finals content pack with the Delhi names)
 alter table app_settings add column if not exists content_version int not null default 1;
+
+-- Pages the organiser writes on the website (the participant rulebook)
+create table if not exists site_pages (
+  slug        text primary key,
+  title       text not null,
+  body        text not null,
+  updated_at  timestamptz not null default now(),
+  updated_by  text
+);
+
+-- Company and commodity profiles shown to teams, editable by the organiser
+create table if not exists asset_profiles (
+  asset_id     int primary key references assets(id) on delete cascade,
+  what         text not null default '',
+  money_label  text not null default '',
+  money        jsonb not null default '[]'::jsonb,
+  moves        jsonb not null default '[]'::jsonb,
+  updated_at   timestamptz not null default now(),
+  updated_by   text
+);
 `;

@@ -503,6 +503,7 @@ export async function teamView(teamId: number) {
     },
     holdings,
     phaseResults: results,
+    profiles: await profilesView(),
     market: snap.market,
     history,
     news,
@@ -811,4 +812,36 @@ export async function adminAudit(limit = 300) {
     after: r.after,
     note: r.note,
   }));
+}
+
+/* ---------------- rulebook and profiles ---------------- */
+
+export async function rulebookView() {
+  const [p] = await sql`select title, body, updated_at from site_pages where slug = 'rulebook'`;
+  const [s] = await sql`select event_name from app_settings where id = 1`;
+  return { eventName: s?.event_name ?? "Market Mayhem", title: p?.title ?? "Rulebook", body: p?.body ?? "", updatedAt: p?.updated_at ?? null };
+}
+
+export async function profilesView() {
+  const rows = await sql`select p.asset_id, p.what, p.money_label, p.money, p.moves, p.updated_at, p.updated_by
+                         from asset_profiles p join assets a on a.id = p.asset_id order by a.id`;
+  return rows.map((r) => ({
+    assetId: Number(r.asset_id),
+    what: r.what as string,
+    moneyLabel: r.money_label as string,
+    money: (r.money ?? []) as string[],
+    moves: (r.moves ?? []) as string[],
+    updatedAt: r.updated_at,
+    updatedBy: r.updated_by as string | null,
+  }));
+}
+
+export async function adminContent() {
+  const [p] = await sql`select title, body, updated_at, updated_by from site_pages where slug = 'rulebook'`;
+  const assets = await sql`select id, name, desk from assets order by id`;
+  return {
+    rulebook: p ? { title: p.title as string, body: p.body as string, updatedAt: p.updated_at, updatedBy: p.updated_by as string | null } : null,
+    assets: assets.map((a) => ({ id: Number(a.id), name: a.name as string, desk: a.desk as string })),
+    profiles: await profilesView(),
+  };
 }
