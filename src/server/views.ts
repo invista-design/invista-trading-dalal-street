@@ -1,6 +1,6 @@
 import "server-only";
 import { D, Dec, ZERO } from "@/lib/engine/decimal";
-import { circuitBand, closePhase, fairnessCheck, lotPrice, portfolioValue, rankTeams } from "@/lib/engine/engine";
+import { circuitBand, closePhase, deskAccepts, fairnessCheck, lotPrice, portfolioValue, rankTeams } from "@/lib/engine/engine";
 import { DESK_NAMES, DeskCode, Positions } from "@/lib/engine/types";
 import { sql, Db } from "./db";
 import {
@@ -97,7 +97,7 @@ export async function marketSnapshot(db: Db = sql) {
       name: a.name,
       code: a.code,
       desk: a.desk,
-      deskName: DESK_NAMES[a.desk],
+      deskName: deskLabel(a.desk, settings.rules.equityDesksShared),
       sector: a.sector,
       quoteUnit: a.quoteUnit,
       unitsPerLot: a.unitsPerLot.toString(),
@@ -277,6 +277,11 @@ const GENERIC_REASON: Record<string, string> = {
   SELLER_UNKNOWN: "Seller team was not active",
 };
 
+/** Desk shown for an asset: with shared equity desks, a stock can go to either equity desk. */
+function deskLabel(desk: DeskCode, shared?: boolean) {
+  return shared && (desk === "A" || desk === "B") ? `${DESK_NAMES.A} or ${DESK_NAMES.B}` : DESK_NAMES[desk];
+}
+
 /* ---------------- team: average buying price and phase results ---------------- */
 
 type TeamTrade = { phase: number; seq: string | number; asset_id: number; buyer_id: number; lots: number; value: string; status: string };
@@ -420,7 +425,7 @@ export async function teamView(teamId: number) {
       unrealised: lots > 0 ? lp.mul(lots).sub(c.cost).toFixed(2) : null,
       assetId: a.id,
       name: a.name,
-      desk: DESK_NAMES[a.desk],
+      desk: deskLabel(a.desk, snap.settings.rules.equityDesksShared),
       quoteUnit: a.quoteUnit,
       lotLabel: a.lotLabel,
       lots,
@@ -560,7 +565,7 @@ export async function brokerView(desk: DeskCode | null) {
     swanArmed: swan?.status === "armed",
     swan: swanPublic(swan, assets),
     assets: snap.market
-      .filter((a) => !desk || a.desk === desk)
+      .filter((a) => !desk || deskAccepts(a.desk, desk, settings.rules.equityDesksShared))
       .map((a) => ({ ...a, positionLimit: limits[a.id] })),
     teams: teams.map((t) => ({ id: t.id, name: t.name, portfolioNo: t.portfolio_no })),
     tickets: trades.map((t) => ({
@@ -608,6 +613,7 @@ export async function adminCore() {
       tradingWeight: settings.rules.tradingWeight.toString(),
       minPriceSettingValue: settings.rules.minPriceSettingValue.toFixed(2),
       positionLimitPct: settings.rules.positionLimitPct.toString(),
+      equityDesksShared: !!settings.rules.equityDesksShared,
       startingValue: settings.startingValue.toFixed(2),
       phaseMinutes: settings.phaseMinutes,
       currentPhase: settings.currentPhase,
@@ -760,7 +766,7 @@ export async function adminSetup() {
       fullName: a.fullName,
       code: a.code,
       desk: a.desk,
-      deskName: DESK_NAMES[a.desk],
+      deskName: deskLabel(a.desk, settings.rules.equityDesksShared),
       sector: a.sector,
       quoteUnit: a.quoteUnit,
       unitsPerLot: a.unitsPerLot.toString(),

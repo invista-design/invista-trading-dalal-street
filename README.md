@@ -19,7 +19,7 @@ This is a new website. It shares nothing with the Round 1 Trading Simulation sit
 
 | Workbook | Website |
 | --- | --- |
-| Desk sheets, column AB: 13 checks in a fixed order | Same order and the same reasons: slip incomplete, buyer or seller not on the list, same team, unknown asset, wrong desk, quantity, price above 0, at most 2 decimals, circuit band, seller lots, buyer cash, position limit |
+| Desk sheets, column AB: 13 checks in a fixed order | Same order and the same reasons, with 1 difference you chose: either equity desk registers all 6 stocks (switch under Prices and rules, before the start; the workbook proof runs with it off). Reasons: slip incomplete, buyer or seller not on the list, same team, unknown asset, wrong desk, quantity, price above 0, at most 2 decimals, circuit band, seller lots, buyer cash, position limit |
 | Trade value = ROUND(lots × price × units per lot, 2) | Same, in exact decimal arithmetic. Prices are typed per quote unit, as on the slip |
 | Circuit band = ROUND(base × (1 ± band), 2), base = phase opening (or the price after a black swan) | Same. The band is 15% and editable; the moving band (last traded price) is also available |
 | Last traded price = price of the latest valid trade of at least the minimum value | Same; the minimum is editable (0 by default) |

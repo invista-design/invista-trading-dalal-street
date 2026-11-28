@@ -35,6 +35,7 @@ export async function loadSettings(db: Db): Promise<Settings> {
       tradingWeight: D(s.trading_weight),
       minPriceSettingValue: D(s.min_price_setting_value),
       positionLimitPct: D(s.position_limit_pct),
+      equityDesksShared: s.equity_desks_shared !== false,
     },
     startingValue: D(s.starting_value),
     phaseMinutes: s.phase_minutes,

@@ -182,11 +182,32 @@ describe("phase 1", () => {
     expect(after2.history[0].counterparty).toBe("Team 01");
   });
 
+  it("lets either equity desk register any of the 6 stocks, with 1 cash and price check across desks", async () => {
+    const before = await marketSnapshot();
+    // Dhoop Pharmaceuticals (home Equity Desk B) at Equity Desk A, and Dilliance Industries (home A) at B
+    const r1 = await submitTrade(bA, slip(T(4), T(7), 4, 2, "1780"));
+    const r2 = await submitTrade(bB, slip(T(3), T(1), 1, 1, "1311"));
+    expect([r1.ok, r2.ok]).toEqual([true, true]);
+    const after = await marketSnapshot();
+    expect(after.market[3].lastTraded).toBe("1780.00");
+    expect(before.market[3].lastTraded).not.toBe("1780.00");
+    const [t1] = await sql`select desk from trades where asset_id = 4 order by seq desc limit 1`;
+    expect(t1.desk).toBe("A");
+    const view = await brokerView("A");
+    expect(view.assets.map((a) => a.id)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect((await brokerView("C")).assets.map((a) => a.id)).toEqual([7, 8, 9, 10]);
+    expect((await teamView(T(4))).market[3].deskName).toBe("Equity Desk A or Equity Desk B");
+    // the setting is fixed once the competition runs
+    await expect(C.updateSettings(org, { equityDesksShared: false })).rejects.toThrow(/only before the competition starts/);
+  });
+
   it("rejects every rule break with the exact reason and changes nothing", async () => {
     const snap = async () => JSON.stringify((await sql`select team_id, asset_id, lots from holdings order by 1, 2`).concat(await sql`select id, cash from teams order by id`));
     const s0 = await snap();
     const cases: [Actor, SlipInput, string, RegExp][] = [
       [bA, slip(T(2), T(1), 7, 1, "143234"), "WRONG_DESK", /Gold is traded at Commodity Desk/],
+      [bC, slip(T(2), T(1), 1, 1, "1311"), "WRONG_DESK", /Dilliance Industries is traded at Equity Desk A or Equity Desk B/],
+      [bB, slip(T(2), T(1), 9, 1, "8364"), "WRONG_DESK", /Crude Oil is traded at Commodity Desk/],
       [bA, slip(T(2), T(1), 1, 1, "1508.66"), "CIRCUIT", /outside the circuit \(₹1,114.35 to ₹1,507.65\)/],
       [bA, slip(T(2), T(8), 1, 1, "1311"), "SELLER_LOTS", /Team 08 holds only 0 lots/],
       [bA, slip(T(2), T(2), 1, 1, "1311"), "SAME_TEAM", /same team/],
@@ -207,7 +228,7 @@ describe("phase 1", () => {
     expect(r.code).toBe("BUYER_CASH");
     expect(r.message).toMatch(/has only ₹1,41,577.60 cash; this trade needs ₹1,56,400.00/);
     const rejected = await sql`select count(*)::int as n from rejected_slips`;
-    expect(rejected[0].n).toBe(12); // 10 here and 2 refused before trading opened
+    expect(rejected[0].n).toBe(14); // 12 here and 2 refused before trading opened
     expect(await snap()).not.toBe(s0); // only the valid Team 09 trade changed things
   });
 

@@ -17,15 +17,15 @@ export const RULEBOOK_BODY = `Market Mayhem · Dalal Street Challenge is organis
 
 # 2. The 10 assets, desks and lots
 
-Each asset is traded at 1 of 3 broker desks. A slip must go to the desk of its asset.
+There are 3 broker desks. Either equity desk registers all 6 stocks. The Commodity Desk registers the 4 commodities.
 
 | Asset | Desk | Price quoted in | 1 lot is |
-| Dilliance Industries | Equity Desk A | ₹ per share | 1 share |
-| InfoBhai Systems | Equity Desk A | ₹ per share | 1 share |
-| Hindustan Funilever | Equity Desk A | ₹ per share | 1 share |
-| Dhoop Pharmaceuticals | Equity Desk B | ₹ per share | 1 share |
-| Larsen and Tubelight | Equity Desk B | ₹ per share | 1 share |
-| Mehnga and Mehnga Motors | Equity Desk B | ₹ per share | 1 share |
+| Dilliance Industries | Equity Desk A or B | ₹ per share | 1 share |
+| InfoBhai Systems | Equity Desk A or B | ₹ per share | 1 share |
+| Hindustan Funilever | Equity Desk A or B | ₹ per share | 1 share |
+| Dhoop Pharmaceuticals | Equity Desk A or B | ₹ per share | 1 share |
+| Larsen and Tubelight | Equity Desk A or B | ₹ per share | 1 share |
+| Mehnga and Mehnga Motors | Equity Desk A or B | ₹ per share | 1 share |
 | Gold | Commodity Desk | ₹ per 10 grams | 1 gram |
 | Silver | Commodity Desk | ₹ per kilogram | 100 grams |
 | Crude Oil | Commodity Desk | ₹ per barrel | 1 barrel |
@@ -66,7 +66,7 @@ Each asset is traded at 1 of 3 broker desks. A slip must go to the desk of its a
 
 ## 5.3 Register the trade at the desk
 
-- Both teams take the slips together to the broker of the asset's desk.
+- Both teams take the slips together to a broker who registers the asset: either equity desk for a stock and the Commodity Desk for a commodity.
 - The broker enters the trade, checks it on screen with both teams and registers it once. The broker writes the ticket number on the slips, for example A1-005 for the 5th ticket of Equity Desk A in Phase 1.
 - The trade happens at the moment of registration. The buyer's cash falls and its lots rise; the seller's cash rises and its lots fall. Both teams receive a notification on their dashboard and the trade appears in their trade history.
 - Trade value = lots × price × size of 1 lot, rounded to 2 decimals. Example: 10 lots of Dilliance Industries at ₹1,350.50 cost ₹13,505.00. No brokerage, taxes, interest or dividends apply.
@@ -85,7 +85,7 @@ The website checks every slip in this order. If a check fails, the trade is not 
 - The buyer or the seller is not a team in the competition.
 - The buyer and the seller are the same team.
 - The asset is not 1 of the 10 assets.
-- The slip was taken to the wrong desk.
+- The slip was taken to the wrong desk: a stock to the Commodity Desk or a commodity to an equity desk.
 - The number of lots is not a whole number above 0.
 - The price is not above 0.
 - The price has more than 2 decimals.
@@ -157,3 +157,44 @@ Slips are also refused while trading is closed or paused. If the same trade betw
 
 - The organisers may correct an error in a price or a result. Every correction is recorded and announced to all teams.
 - The decision of InVista - The Investment Club remains final on all matters relating to the competition.`;
+
+
+/** Changes made to the rulebook when both equity desks began to register all 6 stocks (content version 5). */
+export const SHARED_DESK_EDITS: [string, string][] = [
+  [
+    "Each asset is traded at 1 of 3 broker desks. A slip must go to the desk of its asset.",
+    "There are 3 broker desks. Either equity desk registers all 6 stocks. The Commodity Desk registers the 4 commodities."
+  ],
+  [
+    "| Dilliance Industries | Equity Desk A |",
+    "| Dilliance Industries | Equity Desk A or B |"
+  ],
+  [
+    "| InfoBhai Systems | Equity Desk A |",
+    "| InfoBhai Systems | Equity Desk A or B |"
+  ],
+  [
+    "| Hindustan Funilever | Equity Desk A |",
+    "| Hindustan Funilever | Equity Desk A or B |"
+  ],
+  [
+    "| Dhoop Pharmaceuticals | Equity Desk B |",
+    "| Dhoop Pharmaceuticals | Equity Desk A or B |"
+  ],
+  [
+    "| Larsen and Tubelight | Equity Desk B |",
+    "| Larsen and Tubelight | Equity Desk A or B |"
+  ],
+  [
+    "| Mehnga and Mehnga Motors | Equity Desk B |",
+    "| Mehnga and Mehnga Motors | Equity Desk A or B |"
+  ],
+  [
+    "- Both teams take the slips together to the broker of the asset's desk.",
+    "- Both teams take the slips together to a broker who registers the asset: either equity desk for a stock and the Commodity Desk for a commodity."
+  ],
+  [
+    "- The slip was taken to the wrong desk.",
+    "- The slip was taken to the wrong desk: a stock to the Commodity Desk or a commodity to an equity desk."
+  ]
+];

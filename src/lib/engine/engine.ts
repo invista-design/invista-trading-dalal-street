@@ -105,6 +105,12 @@ export function initialMarket(input: Pick<PhaseInput, "assets" | "opening">): Ma
  * Applies the black swan to the assets of 1 desk: the reference becomes the opening moved by the impact and the
  * running price of every hit asset resets to it (desk sheet AE12: row = cutoff + 1 takes the reference price).
  */
+const EQUITY: DeskCode[] = ["A", "B"];
+/** Whether a desk may register an asset: its own desk, or either equity desk for a stock when the equity desks are shared. */
+export function deskAccepts(assetDesk: DeskCode, slipDesk: DeskCode, equityDesksShared?: boolean) {
+  return assetDesk === slipDesk || (!!equityDesksShared && EQUITY.includes(assetDesk) && EQUITY.includes(slipDesk));
+}
+
 export function applyBlackSwanToDesk(m: MarketState, assets: AssetDef[], desk: DeskCode, impacts: Record<number, Dec>) {
   if (m.swanApplied[desk]) return;
   for (const a of assets) {
@@ -164,7 +170,13 @@ export function validateSlip(slip: Omit<Slip, "key" | "ticket">, ctx: Validation
   if (buyerId === sellerId) return fail("SAME_TEAM", "Buyer and seller are the same team");
   const asset = assetId === null ? undefined : ctx.assets.get(assetId);
   if (!asset) return fail("ASSET_UNKNOWN", "Asset is not on the list");
-  if (asset.desk !== slip.desk) return fail("WRONG_DESK", `${asset.name} is traded at ${DESK_NAMES[asset.desk]}`);
+  if (!deskAccepts(asset.desk, slip.desk, ctx.settings.equityDesksShared))
+    return fail(
+      "WRONG_DESK",
+      ctx.settings.equityDesksShared && EQUITY.includes(asset.desk)
+        ? `${asset.name} is traded at ${DESK_NAMES.A} or ${DESK_NAMES.B}`
+        : `${asset.name} is traded at ${DESK_NAMES[asset.desk]}`,
+    );
 
   // Band for this slip (desk sheet S12 to U12), worked out before the value so it can be shown with any rejection
   const st = ctx.market.assets.get(asset.id)!;
@@ -255,11 +267,16 @@ export function runPhase(input: PhaseInput): PhaseOutput {
     }
     const slip = entry;
     const after = !!swan && slip.ticket > swan.cutoff[slip.desk];
-    if (after) applyBlackSwanToDesk(market, input.assets, slip.desk, swan!.impacts);
+    if (after) {
+      applyBlackSwanToDesk(market, input.assets, slip.desk, swan!.impacts);
+      // with shared equity desks, a stock slip at either equity desk needs the black swan of both
+      if (input.settings.equityDesksShared && EQUITY.includes(slip.desk)) for (const d of EQUITY) applyBlackSwanToDesk(market, input.assets, d, swan!.impacts);
+    }
 
     // Desk sheet R12: a slip counts as after the black swan only for an asset the black swan hit
     const hit = (id: number | null | undefined) => !!swan && id != null && !(swan.impacts[id] ?? ZERO).isZero();
-    const afterHit = after && hit(slip.assetId) && assets.get(slip.assetId!)?.desk === slip.desk;
+    const home = slip.assetId != null ? assets.get(slip.assetId)?.desk : undefined;
+    const afterHit = after && hit(slip.assetId) && !!home && deskAccepts(home, slip.desk, input.settings.equityDesksShared);
     if (slip.cancelled) {
       results.push(blankResult(slip.key, "CANCELLED", "Cancelled", afterHit));
       continue;

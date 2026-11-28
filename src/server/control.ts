@@ -453,6 +453,11 @@ export function updateSettings(actor: Actor | null, body: Record<string, unknown
       if (!Number.isInteger(m) || m < 1 || m > 180) throw new UserError("Phase length must be 1 to 180 minutes");
       set.phase_minutes = m;
     }
+    if ("equityDesksShared" in body) {
+      // changing it mid-competition would change how earlier slips replay, so it is fixed once the competition starts
+      if (s.competitionStatus !== "setup") throw new UserError("Which desks register which stocks can be changed only before the competition starts");
+      set.equity_desks_shared = !!body.equityDesksShared;
+    }
     if ("leaderboardVisible" in body) set.leaderboard_visible = !!body.leaderboardVisible;
     if ("tickerShowsTeams" in body) set.ticker_shows_teams = !!body.tickerShowsTeams;
     if (Object.keys(set).length === 0) throw new UserError("Nothing to change");

@@ -28,6 +28,7 @@ export interface AdminCore {
     tradingWeight: string;
     minPriceSettingValue: string;
     positionLimitPct: string;
+    equityDesksShared: boolean;
     startingValue: string;
     phaseMinutes: number;
     currentPhase: number;

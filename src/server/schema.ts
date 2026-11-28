@@ -289,6 +289,8 @@ create index if not exists audit_log_at on audit_log (at desc);
 alter table assets add column if not exists start_total_lots int;
 -- Which version of the news and company names the database holds (2 = Finals content pack with the Delhi names)
 alter table app_settings add column if not exists content_version int not null default 1;
+-- Equity Desks A and B both register all 6 stocks (the commodity desk keeps the 4 commodities)
+alter table app_settings add column if not exists equity_desks_shared boolean not null default true;
 
 -- Pages the organiser writes on the website (the participant rulebook)
 create table if not exists site_pages (

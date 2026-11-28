@@ -22,6 +22,8 @@ export interface RuleSettings {
   tradingWeight: Dec;
   minPriceSettingValue: Dec; // smallest trade value that updates the last traded price
   positionLimitPct: Dec;
+  /** true: Equity Desks A and B both register all 6 stocks (the website). false or missing: each stock only at its own desk (the workbook). */
+  equityDesksShared?: boolean;
 }
 
 export interface Position {

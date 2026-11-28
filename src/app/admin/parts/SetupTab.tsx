@@ -107,6 +107,21 @@ function Rules({ d }: { d: AdminCore }) {
         <input type="checkbox" className="w-auto" checked={s.tickerShowsTeams} onChange={(e) => act("updateSettings", { settings: { tickerShowsTeams: e.target.checked } })} />
         Show team names in the board ticker
       </label>
+      <label className="mt-2 flex items-center gap-2 text-sm text-ink">
+        <input
+          type="checkbox"
+          className="w-auto"
+          checked={s.equityDesksShared}
+          disabled={s.competitionStatus !== "setup"}
+          onChange={(e) => act("updateSettings", { settings: { equityDesksShared: e.target.checked } })}
+        />
+        Both equity desks register all 6 stocks (the Commodity Desk keeps the 4 commodities)
+      </label>
+      <p className="mt-1 text-xs text-muted">
+        {s.competitionStatus === "setup"
+          ? "Switch it off to make each stock go to its own desk only, as in the model. This can be changed only before the competition starts."
+          : "Fixed for this competition. It can be changed after a reset, before the next start."}
+      </p>
     </Panel>
   );
 }
