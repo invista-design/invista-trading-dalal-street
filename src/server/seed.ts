@@ -19,28 +19,33 @@ interface PackEffect {
   assetId?: number;
 }
 
-/** The content the code carries: 2 = Finals content pack (Delhi company names, sector and policy news). */
-export const CONTENT_VERSION = 2;
+/** The content the code carries: 2 = Delhi company names and the sector and policy news; 3 = black swans that move each asset, commodities included, by its own real amount. */
+export const CONTENT_VERSION = 3;
 
 /**
  * Upgrades a database made with older content: the 6 companies get their game names (only where the organiser has
- * not renamed them) and the news and news effects are replaced by the current News Pack. It runs only before the
- * competition starts, so a running competition is never changed. Black swans, portfolio cards and rules are kept.
+ * not renamed them), the news and news effects are replaced by the current News Pack and the black swans by the
+ * News Pack cards. It runs only before the competition starts, so a running competition is never changed. Portfolio
+ * cards and rules are kept.
  */
 export async function upgradeContent(tx: Db): Promise<boolean> {
   const [s] = await tx`select competition_status, content_version from app_settings where id = 1`;
   if (!s || Number(s.content_version) >= CONTENT_VERSION || s.competition_status !== "setup") return false;
+  const from = Number(s.content_version);
   const renamed: string[] = [];
-  for (const [id, real] of Object.entries(REAL_NAMES)) {
-    const a = ASSETS[Number(id) - 1];
-    const r = await tx`update assets set name = ${a.name}, full_name = ${a.fullName} where id = ${Number(id)} and name = ${real.name} returning id`;
-    if (r.length) renamed.push(`${real.name} is now ${a.name}`);
+  if (from < 2) {
+    for (const [id, real] of Object.entries(REAL_NAMES)) {
+      const a = ASSETS[Number(id) - 1];
+      const r = await tx`update assets set name = ${a.name}, full_name = ${a.fullName} where id = ${Number(id)} and name = ${real.name} returning id`;
+      if (r.length) renamed.push(`${real.name} is now ${a.name}`);
+    }
   }
   await applyNewsPreset(tx, "news_pack");
+  if (from < 3) await restoreBlackSwans(tx);
   await tx`update app_settings set content_version = ${CONTENT_VERSION}, version = version + 1, updated_at = now() where id = 1`;
   await tx`insert into audit_log (actor_kind, actor_name, action, entity, after, note)
-           values ('system', 'Website update', 'content.upgraded', 'news', ${tx.json({ contentVersion: CONTENT_VERSION, renamed })},
-                   'Finals content pack loaded: new company names, news and news effects')`;
+           values ('system', 'Website update', 'content.upgraded', 'news', ${tx.json({ from, contentVersion: CONTENT_VERSION, renamed })},
+                   'Finals content pack loaded: company names, news, news effects and black swans')`;
   return true;
 }
 
@@ -81,9 +86,10 @@ export async function applyNewsPreset(tx: Db, preset: NewsPreset) {
   }
 }
 
-/** Puts back the black swan cards of Round2_Model.xlsx (names, read-aloud text, impacts). */
+/** Puts back the black swan cards of the News Pack (names, read-aloud text, real event, sources, impacts of all 10 assets). */
 export async function restoreBlackSwans(tx: Db) {
-  const swans = workbook.blackSwans as Record<string, { name: string | null; readAloud: string | null; realEvent: string | null; source: string | null; impacts: string[] }>;
+  // the Finals black swans of the News Pack (each asset moves by its own real amount); the workbook's cards are kept in workbook_extract.json
+  const swans = (pack as unknown as { blackSwans: typeof workbook.blackSwans }).blackSwans as Record<string, { name: string | null; readAloud: string | null; realEvent: string | null; source: string | null; impacts: string[] }>;
   for (const ph of [1, 2, 3]) {
     const b = swans[String(ph)];
     await tx`update black_swans set name = ${b.name ?? ""}, read_aloud = ${b.readAloud ?? ""}, real_event = ${b.realEvent ?? ""}, source = ${b.source ?? ""} where phase = ${ph}`;
@@ -128,7 +134,7 @@ export async function seedDatabase(tx: Tx, opts: { organiserUsername?: string; o
     for (let i = 0; i < 10; i++) await tx`insert into portfolio_lots (portfolio_no, asset_id, lots) values (${p.portfolioNo}, ${i + 1}, ${p.lots[i]})`;
   }
   for (const ph of [1, 2, 3]) await tx`insert into phases (no) values (${ph})`;
-  const swans = workbook.blackSwans as Record<string, { name: string | null; readAloud: string | null; realEvent: string | null; source: string | null; impacts: string[] }>;
+  const swans = (pack as unknown as { blackSwans: typeof workbook.blackSwans }).blackSwans as Record<string, { name: string | null; readAloud: string | null; realEvent: string | null; source: string | null; impacts: string[] }>;
   for (const ph of [1, 2, 3]) {
     const b = swans[String(ph)];
     await tx`insert into black_swans (phase, name, read_aloud, real_event, source) values (${ph}, ${b.name ?? ""}, ${b.readAloud ?? ""}, ${b.realEvent ?? ""}, ${b.source ?? ""})`;

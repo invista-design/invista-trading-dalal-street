@@ -9,12 +9,14 @@ import path from "node:path";
 import { D, Dec, r2, ZERO } from "@/lib/engine/decimal";
 import { lotPrice, portfolioValue, positionLimits, rankTeams, runPhase, fairnessCheck } from "@/lib/engine/engine";
 import type { AssetDef, DeskCode, Positions, RejectCode, RuleSettings, Slip } from "@/lib/engine/types";
-import { ASSETS, PORTFOLIOS } from "@/data/finals";
+import { ASSETS, PORTFOLIOS, REAL_NAMES } from "@/data/finals";
 
 const FIX = path.join(__dirname, "../workbook/fixtures");
 const extract = JSON.parse(fs.readFileSync(path.join(__dirname, "../../src/data/workbook_extract.json"), "utf8"));
-const assets: AssetDef[] = ASSETS.map((a) => ({ id: a.id, name: a.name, desk: a.desk, unitsPerLot: D(a.unitsPerLot) }));
-const assetByName = new Map(ASSETS.map((a) => [a.name, a.id]));
+// The workbook names the real companies; the website uses the game names of the Finals content pack
+const workbookName = (a: (typeof ASSETS)[number]) => REAL_NAMES[a.id]?.name ?? a.name;
+const assets: AssetDef[] = ASSETS.map((a) => ({ id: a.id, name: workbookName(a), desk: a.desk, unitsPerLot: D(a.unitsPerLot) }));
+const assetByName = new Map(ASSETS.map((a) => [workbookName(a), a.id]));
 
 const CODE_OF = (check: string): string => {
   if (check === "OK") return "OK";

@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "intros": {
   "1": "The news below does not say which company or commodity it is about. Work out for yourselves whether it matters to any of the 10 assets, in which direction and by how much. The Phase 2 opening prices will depend on this news and on the prices at which the market trades during this phase.",
   "2": "The news below does not say which company or commodity it is about. Work out for yourselves whether it matters to any of the 10 assets, in which direction and by how much. The Phase 3 opening prices will depend on this news and on the prices at which the market trades during this phase.",
@@ -257,7 +257,7 @@
    "asset": "Dilliance Industries",
    "effect": "+5.59",
    "realEvent": "Exit polls after the 2024 general election predicted a large win for the ruling National Democratic Alliance. Indian shares had their best day in 3 years. Market date: 3 June 2024.",
-   "explanation": "Investors bought the largest companies most linked to government policy and spending. How it was hidden: No party, leader, seat count or year. This story is the set-up for the Phase 2 black swan.",
+   "explanation": "Investors bought the largest companies most linked to government policy and spending. How it was hidden: No party, leader, seat count or year.",
    "realMove": "Reliance Industries closed at ₹3,020.65 against ₹2,860.80, up 5.59%. Larsen and Toubro closed at ₹3,897.15 against ₹3,669.30, up 6.21%. Mahindra and Mahindra closed at ₹2,634.00 against ₹2,506.25, up 5.10%.",
    "source": "https://www.business-standard.com/markets/news/modi-3-0-exit-polls-trigger-the-best-day-for-indices-in-three-years-124060301274_1.html\nhttps://www.businesstoday.in/markets/market-perspective/story/exit-polls-2024-abki-baar-400-par-looks-likely-sensex-nifty-hit-fresh-closing-highs-431988-2024-06-03\nNational Stock Exchange of India daily price file (official closing prices)"
   },
@@ -305,7 +305,7 @@
    "asset": "Larsen and Tubelight",
    "effect": "+6.21",
    "realEvent": "Exit polls after the 2024 general election predicted a large win for the ruling National Democratic Alliance. Indian shares had their best day in 3 years. Market date: 3 June 2024.",
-   "explanation": "Investors bought the largest companies most linked to government policy and spending. How it was hidden: No party, leader, seat count or year. This story is the set-up for the Phase 2 black swan.",
+   "explanation": "Investors bought the largest companies most linked to government policy and spending. How it was hidden: No party, leader, seat count or year.",
    "realMove": "Reliance Industries closed at ₹3,020.65 against ₹2,860.80, up 5.59%. Larsen and Toubro closed at ₹3,897.15 against ₹3,669.30, up 6.21%. Mahindra and Mahindra closed at ₹2,634.00 against ₹2,506.25, up 5.10%.",
    "source": "https://www.business-standard.com/markets/news/modi-3-0-exit-polls-trigger-the-best-day-for-indices-in-three-years-124060301274_1.html\nhttps://www.businesstoday.in/markets/market-perspective/story/exit-polls-2024-abki-baar-400-par-looks-likely-sensex-nifty-hit-fresh-closing-highs-431988-2024-06-03\nNational Stock Exchange of India daily price file (official closing prices)"
   },
@@ -317,7 +317,7 @@
    "asset": "Mehnga and Mehnga Motors",
    "effect": "+5.10",
    "realEvent": "Exit polls after the 2024 general election predicted a large win for the ruling National Democratic Alliance. Indian shares had their best day in 3 years. Market date: 3 June 2024.",
-   "explanation": "Investors bought the largest companies most linked to government policy and spending. How it was hidden: No party, leader, seat count or year. This story is the set-up for the Phase 2 black swan.",
+   "explanation": "Investors bought the largest companies most linked to government policy and spending. How it was hidden: No party, leader, seat count or year.",
    "realMove": "Reliance Industries closed at ₹3,020.65 against ₹2,860.80, up 5.59%. Larsen and Toubro closed at ₹3,897.15 against ₹3,669.30, up 6.21%. Mahindra and Mahindra closed at ₹2,634.00 against ₹2,506.25, up 5.10%.",
    "source": "https://www.business-standard.com/markets/news/modi-3-0-exit-polls-trigger-the-best-day-for-indices-in-three-years-124060301274_1.html\nhttps://www.businesstoday.in/markets/market-perspective/story/exit-polls-2024-abki-baar-400-par-looks-likely-sensex-nifty-hit-fresh-closing-highs-431988-2024-06-03\nNational Stock Exchange of India daily price file (official closing prices)"
   },
@@ -492,12 +492,68 @@
  ],
  "swans": {
   "2": {
-   "title": "Counting day shock (-5.93% on all 6 stocks, applied at once)",
-   "notes": "• Real event: 4 June 2024, general election counting day. Early trends showed the ruling party might fall short of a clear majority after exit polls had predicted a big win. The Nifty 50 index fell 1,379.40 points (5.93%) to 21,884.50 and the Sensex fell 5.74%, the biggest one-day fall in 4 years. The model applies the Nifty 50 move to every stock. • Source: https://www.siasat.com/bloodbath-on-d-street-sensex-nifty-tank-nearly-6-biggest-1-day-fall-in-4-years-30 38605/amp/"
+   "title": "A shock vote abroad (United Kingdom votes to leave the European Union, 24 June 2016)",
+   "notes": "The United Kingdom voted to leave the European Union; the result came on 24 June 2016. The pound had its biggest single-day fall on record and reached its lowest level since 1985. Real moves that day. Stocks (official closes, National Stock Exchange of India): Reliance Industries ₹951.45 against ₹980.45, -2.96%. Infosys ₹1,194.55 against ₹1,211.60, -1.41%. Hindustan Unilever ₹859.10 against ₹869.35, -1.18%. Sun Pharmaceutical ₹754.75 against ₹752.60, +0.29%. Larsen and Toubro ₹1,430.60 against ₹1,498.60, -4.54%. Mahindra and Mahindra ₹1,388.90 against ₹1,374.75, +1.03%. Commodities: New York Commodity Exchange gold settled at $1,322.40 an ounce, up $59.30 (+4.69%). Silver settled at $17.789, up 43.6 cents (+2.51%). Brent crude settled at $48.41 a barrel, down $2.50 (-4.91%). London copper was at $4,698 a tonne, down 1.72% on the day (reported by Kontan, citing Bloomberg, without saying it was the closing price). Why they moved differently: investors sold shares across the market, most of all in large companies tied to global growth and investment. The software exporter fell on its exposure to clients in the United Kingdom and Europe. The drug maker and the vehicle maker, which earn little there, ended slightly higher. Gold and silver rose as safe havens; oil and copper fell on fears of slower world growth. How it was hidden: no country, bloc, currency, leader or date is named. Only the length of membership and the record currency fall are kept as clues."
   },
   "3": {
-   "title": "Surprise tax cut (+5.32% on all 6 stocks, applied at once)",
-   "notes": "• Real event: 20 September 2019. The government cut the corporate tax rate to 25.17%. The Nifty 50 rose 569.40 points (5.32%) to 11,274.20 and the Sensex rose 1,921.15 points (5.32%), the biggest one-day gain in 10 years. The model applies the Nifty 50 move to every stock. • Source: https://www.business-standard.com/article/pti-stories/sensex-zooms-1-921-pts-on-fm-s-tax-booster-auto-b ank-stocks-soar-119092000708_1.html"
+   "title": "The world reopens (first coronavirus vaccine result, 9 and 10 November 2020)",
+   "notes": "Pfizer and BioNTech announced on 9 November 2020 that their coronavirus vaccine was more than 90% effective in early trial data. The news came after the Indian market had closed, so Indian stocks reacted on 10 November 2020 and world commodities on 9 November 2020. Real moves. Stocks (official closes on 10 November 2020, National Stock Exchange of India): Reliance Industries ₹2,084.55 against ₹2,050.70, +1.65%. Infosys ₹1,091.05 against ₹1,136.55, -4.00%. Hindustan Unilever ₹2,136.60 against ₹2,132.55, +0.19%. Sun Pharmaceutical ₹490.90 against ₹510.15, -3.77%. Larsen and Toubro ₹1,033.70 against ₹965.85, +7.02%. Mahindra and Mahindra ₹619.95 against ₹616.35, +0.58%. Commodities on 9 November 2020: New York Commodity Exchange gold settled at $1,854.40 an ounce, down $97.30 (-4.99%). Silver settled at $23.701, down $1.96 (-7.64%). Brent crude settled at $42.40 a barrel, up $2.95 (+7.48%). London copper was at $6,949 a tonne at 17:30 London time, up 0.1%. Why they moved differently: investors sold the winners of the lockdown months (software exporters and drug makers) and bought companies that need the economy to reopen, led by the engineering company. Gold and silver lost their safe-haven appeal. Oil jumped on hopes that travel and fuel demand would return. Copper barely moved. How it was hidden: no company, disease, vaccine or date is named. The trap is that a breakthrough by a drug maker pushes the drug maker in this game down."
+  }
+ },
+ "blackSwans": {
+  "1": {
+   "name": null,
+   "readAloud": null,
+   "realEvent": null,
+   "source": null,
+   "impacts": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "2": {
+   "name": "A shock vote abroad",
+   "readAloud": "Breaking news. Overnight, voters in a large European economy chose to leave the trading bloc it has belonged to for more than 40 years, a result the markets had not expected. Its currency has had the biggest single-day fall in its history. Investors are selling shares and buying safe havens. Trading on all desks stops now. New reference prices for the repriced assets will appear on the board.",
+   "realEvent": "The United Kingdom voted to leave the European Union; the result came on 24 June 2016. The pound had its biggest single-day fall on record and reached its lowest level since 1985. Real moves that day. Stocks (official closes, National Stock Exchange of India): Reliance Industries ₹951.45 against ₹980.45, -2.96%. Infosys ₹1,194.55 against ₹1,211.60, -1.41%. Hindustan Unilever ₹859.10 against ₹869.35, -1.18%. Sun Pharmaceutical ₹754.75 against ₹752.60, +0.29%. Larsen and Toubro ₹1,430.60 against ₹1,498.60, -4.54%. Mahindra and Mahindra ₹1,388.90 against ₹1,374.75, +1.03%. Commodities: New York Commodity Exchange gold settled at $1,322.40 an ounce, up $59.30 (+4.69%). Silver settled at $17.789, up 43.6 cents (+2.51%). Brent crude settled at $48.41 a barrel, down $2.50 (-4.91%). London copper was at $4,698 a tonne, down 1.72% on the day (reported by Kontan, citing Bloomberg, without saying it was the closing price). Why they moved differently: investors sold shares across the market, most of all in large companies tied to global growth and investment. The software exporter fell on its exposure to clients in the United Kingdom and Europe. The drug maker and the vehicle maker, which earn little there, ended slightly higher. Gold and silver rose as safe havens; oil and copper fell on fears of slower world growth. How it was hidden: no country, bloc, currency, leader or date is named. Only the length of membership and the record currency fall are kept as clues.",
+   "source": "National Stock Exchange of India daily price files (official closing prices)\nhttps://www.coinnews.net/2016/06/24/gold-rallies-to-2-year-high-after-brexit/\nhttps://www.business-standard.com/article/news-ians/gold-up-4-69-after-britain-votes-to-quit-eu-116062500069_1.html\nhttps://www.ogj.com/general-interest/article/17250499/market-watch-crude-prices-dive-on-results-of-brexit-vote\nhttps://investasi.kontan.co.id/news/brexit-hantam-pergerakan-harga-tembaga",
+   "impacts": [
+    "-0.0296",
+    "-0.0141",
+    "-0.0118",
+    "0.0029",
+    "-0.0454",
+    "0.0103",
+    "0.0469",
+    "0.0251",
+    "-0.0491",
+    "-0.0172"
+   ]
+  },
+  "3": {
+   "name": "The world reopens",
+   "readAloud": "Breaking news. A drug maker and its partner say early trial data show their experimental shot prevents more than 90% of infections of the illness that has kept the world at home for most of the year. Investors expect offices, travel and factories to reopen sooner. Money is moving out of the companies that gained while people stayed home and into those that need the economy to reopen. Trading on all desks stops now. New reference prices for the repriced assets will appear on the board.",
+   "realEvent": "Pfizer and BioNTech announced on 9 November 2020 that their coronavirus vaccine was more than 90% effective in early trial data. The news came after the Indian market had closed, so Indian stocks reacted on 10 November 2020 and world commodities on 9 November 2020. Real moves. Stocks (official closes on 10 November 2020, National Stock Exchange of India): Reliance Industries ₹2,084.55 against ₹2,050.70, +1.65%. Infosys ₹1,091.05 against ₹1,136.55, -4.00%. Hindustan Unilever ₹2,136.60 against ₹2,132.55, +0.19%. Sun Pharmaceutical ₹490.90 against ₹510.15, -3.77%. Larsen and Toubro ₹1,033.70 against ₹965.85, +7.02%. Mahindra and Mahindra ₹619.95 against ₹616.35, +0.58%. Commodities on 9 November 2020: New York Commodity Exchange gold settled at $1,854.40 an ounce, down $97.30 (-4.99%). Silver settled at $23.701, down $1.96 (-7.64%). Brent crude settled at $42.40 a barrel, up $2.95 (+7.48%). London copper was at $6,949 a tonne at 17:30 London time, up 0.1%. Why they moved differently: investors sold the winners of the lockdown months (software exporters and drug makers) and bought companies that need the economy to reopen, led by the engineering company. Gold and silver lost their safe-haven appeal. Oil jumped on hopes that travel and fuel demand would return. Copper barely moved. How it was hidden: no company, disease, vaccine or date is named. The trap is that a breakthrough by a drug maker pushes the drug maker in this game down.",
+   "source": "National Stock Exchange of India daily price files (official closing prices)\nhttps://www.coinnews.net/2020/11/09/gold-tumbles-to-16-week-settlement-low/\nhttps://www.hartenergy.com/news/oil-prices-soar-8-promising-covid-19-vaccine-results-190797\nhttps://www.brecorder.com/news/amp/40031750",
+   "impacts": [
+    "0.0165",
+    "-0.0400",
+    "0.0019",
+    "-0.0377",
+    "0.0702",
+    "0.0058",
+    "-0.0499",
+    "-0.0764",
+    "0.0748",
+    "0.0010"
+   ]
   }
  }
 }

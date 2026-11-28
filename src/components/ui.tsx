@@ -250,7 +250,7 @@ export function MarketTable({ rows, showBand = true, compact }: { rows: MarketRo
               )}
               <td className="r num">{a.trades}</td>
               <td>
-                <Pill tone={a.hitBySwan ? "down" : a.status.startsWith("At upper") ? "up" : a.status.startsWith("At lower") ? "down" : "plain"}>{a.status}</Pill>
+                <Pill tone={a.hitBySwan ? (a.status.includes("+") ? "up" : "down") : a.status.startsWith("At upper") ? "up" : a.status.startsWith("At lower") ? "down" : "plain"}>{a.status}</Pill>
               </td>
             </tr>
           ))}
@@ -269,6 +269,19 @@ export interface SwanInfo {
 }
 
 /** Full-screen announcement, shown once per black swan on each screen, then kept as a banner. */
+/** How a black swan moved the market: every hit asset down, every hit asset up, or a mix. */
+export function swanMood(swan: SwanInfo) {
+  const ups = swan.hits.filter((h) => Number(h.impact) > 0).length;
+  const downs = swan.hits.filter((h) => Number(h.impact) < 0).length;
+  const mood: "down" | "up" | "mixed" = ups && downs ? "mixed" : downs ? "down" : "up";
+  const headline = mood === "mixed" ? "Market shock" : mood === "down" ? "Market crash" : "Market rally";
+  const summary =
+    mood === "mixed"
+      ? `${swan.hits.length} assets repriced: ${ups} up, ${downs} down.`
+      : `${swan.hits.length} assets repriced ${mood === "down" ? "lower" : "higher"}.`;
+  return { mood, headline, summary, ups, downs };
+}
+
 export function BlackSwanOverlay({ swan, storageKey }: { swan: SwanInfo | null; storageKey: string }) {
   const [open, setOpen] = useState(false);
   const id = swan ? `${storageKey}-swan-${swan.phase}-${swan.firedAt}` : null;
@@ -281,8 +294,10 @@ export function BlackSwanOverlay({ swan, storageKey }: { swan: SwanInfo | null; 
     if (!seen) setOpen(true);
   }, [id]);
   if (!swan) return null;
-  const imp = Number(swan.hits[0]?.impact ?? 0);
-  const down = imp < 0;
+  const m = swanMood(swan);
+  const down = m.mood === "down";
+  const ring = m.mood === "mixed" ? "border-warn bg-warn/10" : down ? "border-down bg-down/10" : "border-up bg-up/10";
+  const ink = m.mood === "mixed" ? "text-warn" : down ? "text-down" : "text-up";
   const close = () => {
     setOpen(false);
     try {
@@ -291,13 +306,11 @@ export function BlackSwanOverlay({ swan, storageKey }: { swan: SwanInfo | null; 
   };
   return (
     <>
-      <div className={cx("border-y px-4 py-2 text-sm", down ? "border-down/50 bg-down/10" : "border-up/50 bg-up/10")}>
+      <div className={cx("border-y px-4 py-2 text-sm", m.mood === "mixed" ? "border-warn/50 bg-warn/10" : down ? "border-down/50 bg-down/10" : "border-up/50 bg-up/10")}>
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-3">
-          <Pill tone={down ? "down" : "up"}>Black swan</Pill>
+          <Pill tone={m.mood === "mixed" ? "warn" : down ? "down" : "up"}>Black swan</Pill>
           <span className="font-semibold">{swan.name}</span>
-          <span className="text-muted">
-            {swan.hits.length} assets repriced {formatPct(imp)}. Others unchanged.
-          </span>
+          <span className="text-muted">{m.summary} Others unchanged.</span>
           <button className="ml-auto text-xs text-muted underline" onClick={() => setOpen(true)}>
             Read the announcement
           </button>
@@ -305,19 +318,19 @@ export function BlackSwanOverlay({ swan, storageKey }: { swan: SwanInfo | null; 
       </div>
       {open && (
         <div role="dialog" aria-modal="true" aria-label="Black swan event" className="fixed inset-0 z-50 flex items-center justify-center bg-night/95 p-6" onClick={close}>
-          <div className={cx("swan-in w-full max-w-3xl rounded-2xl border-2 p-8 text-center", down ? "border-down bg-down/10" : "border-up bg-up/10")} onClick={(e) => e.stopPropagation()}>
-            <div className={cx("swan-pulse text-sm font-semibold tracking-wide", down ? "text-down" : "text-up")}>Black swan event</div>
+          <div className={cx("swan-in max-h-full w-full max-w-3xl overflow-y-auto rounded-2xl border-2 p-8 text-center", ring)} onClick={(e) => e.stopPropagation()}>
+            <div className={cx("swan-pulse text-sm font-semibold tracking-wide", ink)}>Black swan event</div>
             <h2 className="font-display mt-3 text-5xl text-gold-soft md:text-6xl">{swan.name}</h2>
-            <p className={cx("mt-4 text-3xl font-bold", down ? "text-down" : "text-up")}>{down ? "Market crash" : "Market rally"}</p>
+            <p className={cx("mt-4 text-3xl font-bold", ink)}>{m.headline}</p>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed">{swan.readAloud}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
               {swan.hits.map((h) => (
-                <Pill key={h.assetId} tone={down ? "down" : "up"}>
+                <Pill key={h.assetId} tone={Number(h.impact) < 0 ? "down" : "up"}>
                   {h.name} {formatPct(h.impact)}
                 </Pill>
               ))}
             </div>
-            <p className="mt-4 text-sm text-muted">The commodities market is unchanged. The circuit band of each stock now centres on its new price.</p>
+            <p className="mt-4 text-sm text-muted">Assets not listed are unchanged. The circuit band of every repriced asset now centres on its new price.</p>
             <Btn kind="primary" className="mt-6" onClick={close}>
               Back to the market
             </Btn>

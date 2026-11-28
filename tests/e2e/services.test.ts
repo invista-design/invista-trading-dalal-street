@@ -58,6 +58,8 @@ describe("content pack", () => {
       await tx`update assets set name = 'My own name' where id = 2`;
       await tx`update news_items set headline = 'Old headline'`;
       await tx`update news_effects set effect = 0.0972 where phase = 1 and asset_id = 1`;
+      await tx`update black_swans set name = 'Counting day shock' where phase = 2`;
+      await tx`update black_swan_impacts set impact = -0.0593 where phase = 2`;
       await tx`update app_settings set content_version = 1, competition_status = 'live'`;
       expect(await upgradeContent(tx)).toBe(false); // a running competition is never changed
       await tx`update app_settings set competition_status = 'setup'`;
@@ -69,6 +71,10 @@ describe("content pack", () => {
     expect((await sql`select count(*)::int as n from news_items where headline = 'Old headline'`)[0].n).toBe(0);
     const [rel] = await sql`select effect from news_effects where phase = 1 and asset_id = 1`;
     expect(D(rel.effect).toFixed(4)).toBe("0.0228");
+    const [b2] = await sql`select name from black_swans where phase = 2`;
+    expect(b2.name).toBe("A shock vote abroad");
+    const imp = await sql`select asset_id, impact from black_swan_impacts where phase = 2 order by asset_id`;
+    expect(imp.map((r) => D(r.impact).toFixed(4))).toEqual((pack as unknown as { blackSwans: Record<string, { impacts: string[] }> }).blackSwans["2"].impacts.map((x) => D(x).toFixed(4)));
     await sql`update assets set name = 'InfoBhai Systems' where id = 2`;
   });
 });
@@ -233,7 +239,7 @@ describe("phase 1", () => {
 });
 
 describe("phase 2 with the counting day black swan", () => {
-  it("arms, fires and moves the 6 stocks only", async () => {
+  it("arms, fires and moves every asset by its own real amount, commodities included", async () => {
     await C.releaseNews(org);
     await C.startTrading(org);
     const before = await marketSnapshot();
@@ -242,15 +248,18 @@ describe("phase 2 with the counting day black swan", () => {
     expect((await submitTrade(bA, slip(T(5), T(4), 3, 1, before.market[2].opening))).code).toBe("CLOSED");
     await C.fireBlackSwan(org);
     const after = await marketSnapshot();
-    for (let i = 0; i < 6; i++) {
-      expect(after.market[i].reference).toBe(r2(D(before.market[i].opening).mul("0.9407")).toFixed(2));
+    const impacts = (pack as unknown as { blackSwans: Record<string, { impacts: string[] }> }).blackSwans["2"].impacts;
+    expect(new Set(impacts).size).toBe(10); // no 2 assets move alike
+    for (let i = 0; i < 10; i++) {
+      expect(after.market[i].reference).toBe(r2(D(before.market[i].opening).mul(D(1).add(impacts[i]))).toFixed(2));
       expect(after.market[i].lastTraded).toBe(after.market[i].reference);
+      expect(after.market[i].hitBySwan).toBe(true);
     }
-    for (let i = 6; i < 10; i++) expect(after.market[i].reference).toBe(before.market[i].opening);
     const [bs] = await sql`select * from black_swans where phase = 2`;
     expect([bs.cutoff_a, bs.cutoff_b, bs.cutoff_c]).toEqual([1, 0, 0]);
     const tv = await teamView(T(1));
-    expect(tv.swan?.name).toBe("Counting day shock");
+    expect(tv.swan?.name).toBe("A shock vote abroad");
+    expect(tv.swan?.hits.length).toBe(10);
     await expect(C.armBlackSwan(org)).rejects.toThrow(/already fired/);
     await C.resumeTrading(org);
   });
@@ -275,7 +284,7 @@ describe("phase 2 with the counting day black swan", () => {
 });
 
 describe("phase 3 and the final ranking", () => {
-  it("runs the surprise tax cut and publishes the final prices", async () => {
+  it("runs the Phase 3 black swan and publishes the final prices", async () => {
     await C.releaseNews(org);
     await C.startTrading(org);
     expect((await submitTrade(bC, slip(T(1), T(7), 7, 2, (await marketSnapshot()).market[6].opening))).ok).toBe(true);
@@ -332,7 +341,7 @@ describe("phase 3 and the final ranking", () => {
       expect(res[0].assets.map((a) => a.nextPrice)).toEqual(p2.map((p) => D(p.opening).toFixed(2)));
       // Phase 2 had a black swan: it is named and its impact is shown on the stocks only
       expect(res[1].swanName).not.toBeNull();
-      expect(res[1].assets.filter((a) => a.swanImpact !== null && Number(a.swanImpact) !== 0).map((a) => a.assetId)).toEqual([1, 2, 3, 4, 5, 6]);
+      expect(res[1].assets.filter((a) => a.swanImpact !== null && Number(a.swanImpact) !== 0).map((a) => a.assetId)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
       expect(res[0].swanName).toBeNull();
     }
   });

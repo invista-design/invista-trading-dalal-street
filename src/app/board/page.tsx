@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { clock, useCountdown, useLive } from "@/lib/client";
 import { formatINR, formatNum, formatPct, formatTime } from "@/lib/format";
-import { Change, Flash, LiveDot, MarketRow, PHASE_STATUS, Pill, SwanInfo, Ticker, TickerItem, cx } from "@/components/ui";
+import { Change, Flash, LiveDot, MarketRow, PHASE_STATUS, Pill, SwanInfo, Ticker, TickerItem, cx, swanMood } from "@/components/ui";
 
 interface BoardData {
   version: number;
@@ -35,17 +35,22 @@ function SwanTakeover({ swan }: { swan: SwanInfo | null }) {
     }
   }, [swan]);
   if (!swan || !show) return null;
-  const down = Number(swan.hits[0]?.impact ?? 0) < 0;
+  const m = swanMood(swan);
+  const ink = m.mood === "mixed" ? "text-warn" : m.mood === "down" ? "text-down" : "text-up";
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-night/95 p-10" onClick={() => setShow(false)}>
-      <div className={cx("swan-in w-full max-w-5xl rounded-3xl border-4 p-12 text-center", down ? "border-down bg-down/10" : "border-up bg-up/10")}>
-        <div className={cx("swan-pulse text-2xl font-semibold", down ? "text-down" : "text-up")}>Black swan event</div>
+      <div className={cx("swan-in w-full max-w-6xl rounded-3xl border-4 p-12 text-center", m.mood === "mixed" ? "border-warn bg-warn/10" : m.mood === "down" ? "border-down bg-down/10" : "border-up bg-up/10")}>
+        <div className={cx("swan-pulse text-2xl font-semibold", ink)}>Black swan event</div>
         <h2 className="font-display mt-4 text-8xl text-gold-soft">{swan.name}</h2>
-        <p className={cx("mt-6 text-6xl font-bold", down ? "text-down" : "text-up")}>{down ? "Market crash" : "Market rally"}</p>
-        <p className="mt-8 text-3xl">
-          All {swan.hits.length} equity stocks have {down ? "fallen" : "risen"} by {formatPct(Math.abs(Number(swan.hits[0]?.impact ?? 0)), 2, false)}.
-        </p>
-        <p className="mt-3 text-2xl text-muted">The commodities market remains unchanged.</p>
+        <p className={cx("mt-6 text-6xl font-bold", ink)}>{m.headline}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {swan.hits.map((h) => (
+            <span key={h.assetId} className={cx("rounded-lg border px-4 py-2 text-2xl font-semibold", Number(h.impact) < 0 ? "border-down/60 text-down" : "border-up/60 text-up")}>
+              {h.name} {formatPct(h.impact)}
+            </span>
+          ))}
+        </div>
+        <p className="mt-6 text-2xl text-muted">Assets not listed are unchanged.</p>
       </div>
     </div>
   );
@@ -80,7 +85,7 @@ export default function Board() {
         <td className="num py-3 pr-4 text-right text-xl">{a.trades}</td>
         <td className="num py-3 pr-4 text-right text-xl">{a.lots}</td>
         <td className="py-3">
-          <Pill tone={a.hitBySwan ? "down" : a.status.startsWith("At upper") ? "up" : a.status.startsWith("At lower") ? "down" : "plain"}>{a.status}</Pill>
+          <Pill tone={a.hitBySwan ? (a.status.includes("+") ? "up" : "down") : a.status.startsWith("At upper") ? "up" : a.status.startsWith("At lower") ? "down" : "plain"}>{a.status}</Pill>
         </td>
       </tr>
     );
@@ -145,8 +150,8 @@ export default function Board() {
       </header>
 
       {data.swan && !finished && (
-        <div className={cx("px-8 py-3 text-xl", Number(data.swan.hits[0]?.impact) < 0 ? "bg-down/15 text-down" : "bg-up/15 text-up")}>
-          Black swan: {data.swan.name}. {data.swan.hits.length} stocks repriced {formatPct(data.swan.hits[0]?.impact)} at {formatTime(data.swan.firedAt)}.
+        <div className={cx("px-8 py-3 text-xl", { mixed: "bg-warn/15 text-warn", down: "bg-down/15 text-down", up: "bg-up/15 text-up" }[swanMood(data.swan).mood])}>
+          Black swan: {data.swan.name}. {swanMood(data.swan).summary} Fired at {formatTime(data.swan.firedAt)}.
         </div>
       )}
       {data.tradingLocked && <div className="bg-warn/15 px-8 py-3 text-xl text-warn">Transactions are locked by the organisers.</div>}
