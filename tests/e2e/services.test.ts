@@ -111,6 +111,31 @@ describe("rulebook and profiles", () => {
   });
 });
 
+describe("rulebook rule on 3 trades per phase", () => {
+  it("is in the rulebook and is added once to a rulebook saved before it, even during the competition, without touching the news", async () => {
+    expect((await rulebookView()).body).toContain("It is compulsory for every team to take part in at least 3 registered trades in each phase");
+    const old = RULEBOOK_BODY.replace(
+      "\n\n## 5.4 Minimum number of trades\n\n- It is compulsory for every team to take part in at least 3 registered trades in each phase, as the buyer or the seller. Refused slips do not count.",
+      "",
+    );
+    expect(old).not.toBe(RULEBOOK_BODY);
+    await sql.begin(async (tx) => {
+      await tx`update site_pages set body = ${old} where slug = 'rulebook'`;
+      await tx`update news_items set headline = 'Organiser headline' where id = (select min(id) from news_items)`;
+      await tx`update app_settings set content_version = 3, competition_status = 'live'`;
+      expect(await upgradeContent(tx)).toBe(true);
+      expect(await upgradeContent(tx)).toBe(false);
+      await tx`update app_settings set competition_status = 'setup'`;
+    });
+    expect((await rulebookView()).body).toBe(RULEBOOK_BODY);
+    expect((await sql`select count(*)::int as n from news_items where headline = 'Organiser headline'`)[0].n).toBe(1);
+    await sql.begin(async (tx) => {
+      await tx`update app_settings set content_version = 1`;
+      await upgradeContent(tx); // put the pack news back for the rest of the run
+    });
+  });
+});
+
 describe("sign-in", () => {
   it("team logs in with its name and a case-insensitive code; wrong codes lock the team", async () => {
     const code = codes["Team 01"];

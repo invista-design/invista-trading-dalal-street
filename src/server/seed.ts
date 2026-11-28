@@ -34,8 +34,23 @@ export async function seedPagesAndProfiles(tx: Db) {
   }
 }
 
-/** The content the code carries: 2 = Delhi company names and the sector and policy news; 3 = black swans that move each asset, commodities included, by its own real amount. */
-export const CONTENT_VERSION = 3;
+/**
+ * Adds the rule on at least 3 trades per phase to a rulebook saved before it existed, right after section 5.3.
+ * It is a written rule only: the website does not count or enforce it.
+ */
+const MIN_TRADES_ANCHOR = "- Deals made without registered slips do not count.";
+const MIN_TRADES_TEXT =
+  "\n\n## 5.4 Minimum number of trades\n\n- It is compulsory for every team to take part in at least 3 registered trades in each phase, as the buyer or the seller. Refused slips do not count.";
+export async function addMinimumTradesRule(tx: Db) {
+  const [p] = await tx`select body from site_pages where slug = 'rulebook'`;
+  if (!p || String(p.body).includes("at least 3 registered trades")) return;
+  const body = String(p.body);
+  const next = body.includes(MIN_TRADES_ANCHOR) ? body.replace(MIN_TRADES_ANCHOR, MIN_TRADES_ANCHOR + MIN_TRADES_TEXT) : body + MIN_TRADES_TEXT;
+  await tx`update site_pages set body = ${next}, updated_at = now(), updated_by = 'Website update' where slug = 'rulebook'`;
+}
+
+/** The content the code carries: 2 = Delhi company names and the sector and policy news; 3 = black swans that move each asset, commodities included, by its own real amount; 4 = rulebook rule on at least 3 trades per phase. */
+export const CONTENT_VERSION = 4;
 
 /**
  * Upgrades a database made with older content: the 6 companies get their game names (only where the organiser has
@@ -45,8 +60,10 @@ export const CONTENT_VERSION = 3;
  */
 export async function upgradeContent(tx: Db): Promise<boolean> {
   const [s] = await tx`select competition_status, content_version from app_settings where id = 1`;
-  if (!s || Number(s.content_version) >= CONTENT_VERSION || s.competition_status !== "setup") return false;
-  const from = Number(s.content_version);
+  const from = Number(s?.content_version ?? CONTENT_VERSION);
+  if (!s || from >= CONTENT_VERSION) return false;
+  // names, news and black swans change only before the start; the rulebook line can be added at any time
+  if (from < 3 && s.competition_status !== "setup") return false;
   const renamed: string[] = [];
   if (from < 2) {
     for (const [id, real] of Object.entries(REAL_NAMES)) {
@@ -55,12 +72,18 @@ export async function upgradeContent(tx: Db): Promise<boolean> {
       if (r.length) renamed.push(`${real.name} is now ${a.name}`);
     }
   }
-  await applyNewsPreset(tx, "news_pack");
-  if (from < 3) await restoreBlackSwans(tx);
+  if (from < 3) {
+    await applyNewsPreset(tx, "news_pack");
+    await restoreBlackSwans(tx);
+  }
+  if (from < 4) {
+    await seedPagesAndProfiles(tx);
+    await addMinimumTradesRule(tx);
+  }
   await tx`update app_settings set content_version = ${CONTENT_VERSION}, version = version + 1, updated_at = now() where id = 1`;
   await tx`insert into audit_log (actor_kind, actor_name, action, entity, after, note)
            values ('system', 'Website update', 'content.upgraded', 'news', ${tx.json({ from, contentVersion: CONTENT_VERSION, renamed })},
-                   'Finals content pack loaded: company names, news, news effects and black swans')`;
+                   ${`Content upgraded from version ${from} to ${CONTENT_VERSION}`})`;
   return true;
 }
 

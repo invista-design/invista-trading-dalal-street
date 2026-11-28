@@ -73,6 +73,10 @@ Each asset is traded at 1 of 3 broker desks. A slip must go to the desk of its a
 - A registered trade is final. It cannot be cancelled or reversed. Check every detail on the broker's screen before the broker registers it.
 - Deals made without registered slips do not count.
 
+## 5.4 Minimum number of trades
+
+- It is compulsory for every team to take part in at least 3 registered trades in each phase, as the buyer or the seller. Refused slips do not count.
+
 # 6. When a slip is refused
 
 The website checks every slip in this order. If a check fails, the trade is not registered, nothing changes for either team and the broker tells both teams the exact reason. The teams may correct the slip and come back.
