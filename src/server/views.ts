@@ -277,6 +277,124 @@ const GENERIC_REASON: Record<string, string> = {
   SELLER_UNKNOWN: "Seller team was not active",
 };
 
+/* ---------------- team: average buying price and phase results ---------------- */
+
+type TeamTrade = { phase: number; seq: string | number; asset_id: number; buyer_id: number; lots: number; value: string; status: string };
+
+/**
+ * Average buying price per asset, weighted by cost. Lots on the starting card count at the opening price of the
+ * phase the team started in. A purchase adds its value to the cost. A sale removes lots at the average cost,
+ * so the average does not change; when a team sells everything the cost restarts from 0.
+ */
+async function averageCosts(teamId: number, assets: AssetRow[], trades: TeamTrade[]) {
+  const [first] = await sql`select phase, lots from phase_positions where team_id = ${teamId} and stage = 'start' order by phase limit 1`;
+  const openings: Record<number, Dec> = Object.fromEntries(assets.map((a) => [a.id, a.phase1Opening]));
+  if (first && first.phase > 1) {
+    for (const r of await sql`select asset_id, opening from phase_assets where phase = ${first.phase}`) if (r.opening !== null) openings[r.asset_id] = D(r.opening);
+  }
+  const lots: Record<number, number> = {};
+  const cost: Record<number, Dec> = {};
+  for (const a of assets) {
+    const n = Number(first?.lots?.[a.id] ?? first?.lots?.[String(a.id)] ?? 0);
+    lots[a.id] = n;
+    cost[a.id] = lotPrice(openings[a.id], a.unitsPerLot).mul(n);
+  }
+  const ordered = trades.filter((t) => t.status === "executed" && (!first || t.phase >= first.phase)).sort((x, y) => Number(x.seq) - Number(y.seq));
+  for (const t of ordered) {
+    const id = t.asset_id;
+    if (t.buyer_id === teamId) {
+      cost[id] = cost[id].add(D(t.value));
+      lots[id] += t.lots;
+    } else {
+      const avg = lots[id] > 0 ? cost[id].div(lots[id]) : ZERO;
+      lots[id] -= t.lots;
+      cost[id] = lots[id] > 0 ? avg.mul(lots[id]) : ZERO;
+    }
+  }
+  const out: Record<number, { avgPrice: Dec | null; cost: Dec }> = {};
+  for (const a of assets) {
+    const n = lots[a.id];
+    out[a.id] = { avgPrice: n > 0 ? cost[a.id].div(a.unitsPerLot.mul(n)) : null, cost: n > 0 ? cost[a.id] : ZERO };
+  }
+  return out;
+}
+
+/**
+ * Result of every completed phase for 1 team: value at the phase opening prices against value at the next opening
+ * (the final prices after Phase 3), split by asset. Profit on an asset = value held at the end - value held at the
+ * start + money received from sales - money paid for purchases, so the assets add up to the total change.
+ */
+async function phaseResults(teamId: number, assets: AssetRow[], trades: TeamTrade[]) {
+  const done = await sql`select no from phases where status = 'completed' order by no`;
+  const results = [];
+  for (const { no: ph } of done) {
+    const start = (await loadPhasePositions(sql, ph, "start")).get(teamId);
+    if (!start) continue;
+    const end = (await loadPhasePositions(sql, ph, "end")).get(teamId) ?? (ph < 3 ? (await loadPhasePositions(sql, ph + 1, "start")).get(teamId) : undefined);
+    if (!end) continue;
+    const pa = await sql`select asset_id, opening, coalesce(confirmed_next, suggested_next) as next from phase_assets where phase = ${ph}`;
+    const open: Record<number, Dec> = {};
+    const next: Record<number, Dec> = {};
+    for (const a of assets) {
+      const r = pa.find((x) => x.asset_id === a.id);
+      open[a.id] = r?.opening != null ? D(r.opening) : a.phase1Opening;
+      next[a.id] = r?.next != null ? D(r.next) : open[a.id];
+    }
+    const swan = await loadSwan(sql, ph);
+    const swanFired = swan?.status === "fired";
+    const rows = assets.map((a) => {
+      const s = start.lots[a.id] ?? 0;
+      const e = end.lots[a.id] ?? 0;
+      let bought = ZERO;
+      let sold = ZERO;
+      let lotsBought = 0;
+      let lotsSold = 0;
+      for (const t of trades) {
+        if (t.phase !== ph || t.asset_id !== a.id || t.status !== "executed") continue;
+        if (t.buyer_id === teamId) (bought = bought.add(D(t.value))), (lotsBought += t.lots);
+        else (sold = sold.add(D(t.value))), (lotsSold += t.lots);
+      }
+      const startValue = lotPrice(open[a.id], a.unitsPerLot).mul(s);
+      const endValue = lotPrice(next[a.id], a.unitsPerLot).mul(e);
+      const profit = endValue.sub(startValue).add(sold).sub(bought);
+      return {
+        assetId: a.id,
+        name: a.name,
+        quoteUnit: a.quoteUnit,
+        startLots: s,
+        endLots: e,
+        lotsBought,
+        lotsSold,
+        openPrice: open[a.id].toFixed(2),
+        nextPrice: next[a.id].toFixed(2),
+        priceChange: open[a.id].isZero() ? "0" : next[a.id].div(open[a.id]).sub(1).toFixed(8),
+        swanImpact: swanFired ? (swan!.impacts[a.id] ?? ZERO).toFixed(6) : null,
+        startValue: startValue.toFixed(2),
+        endValue: endValue.toFixed(2),
+        bought: bought.toFixed(2),
+        sold: sold.toFixed(2),
+        profit: profit.toFixed(2),
+        involved: s > 0 || e > 0 || lotsBought > 0 || lotsSold > 0,
+      };
+    });
+    const startValue = portfolioValue(start, assets, open).value;
+    const endValue = portfolioValue(end, assets, next).value;
+    results.push({
+      phase: ph,
+      final: ph === 3,
+      swanName: swanFired ? swan!.name : null,
+      startValue: startValue.toFixed(2),
+      startCash: start.cash.toFixed(2),
+      endValue: endValue.toFixed(2),
+      endCash: end.cash.toFixed(2),
+      change: endValue.sub(startValue).toFixed(2),
+      changePct: startValue.isZero() ? "0" : endValue.div(startValue).sub(1).toFixed(8),
+      assets: rows,
+    });
+  }
+  return results.sort((a, b) => b.phase - a.phase);
+}
+
 export async function teamView(teamId: number) {
   const snap = await marketSnapshot();
   const { settings, assets, phase } = snap;
@@ -288,10 +406,18 @@ export async function teamView(teamId: number) {
   const open1 = Object.fromEntries(assets.map((a) => [a.id, a.phase1Opening]));
   const live = portfolioValue(pos, assets, snap.livePrices);
   const startValue = start ? portfolioValue(start, assets, open1).value : ((await startingValues(sql, assets, open1)).get(team.portfolio_no) ?? settings.startingValue);
+  const myTrades = (await sql`
+    select phase, seq, asset_id, buyer_id, lots, value, status from trades where buyer_id = ${teamId} or seller_id = ${teamId}`) as unknown as TeamTrade[];
+  const costs = await averageCosts(teamId, assets, myTrades);
+  const results = await phaseResults(teamId, assets, myTrades);
   const holdings = assets.map((a) => {
     const lots = pos.lots[a.id] ?? 0;
     const lp = lotPrice(snap.livePrices[a.id], a.unitsPerLot);
+    const c = costs[a.id];
     return {
+      avgPrice: c.avgPrice ? c.avgPrice.toFixed(2) : null,
+      cost: c.cost.toFixed(2),
+      unrealised: lots > 0 ? lp.mul(lots).sub(c.cost).toFixed(2) : null,
       assetId: a.id,
       name: a.name,
       desk: DESK_NAMES[a.desk],
@@ -376,6 +502,7 @@ export async function teamView(teamId: number) {
       teams: lb ? lb.filter((r) => r.active).length : null,
     },
     holdings,
+    phaseResults: results,
     market: snap.market,
     history,
     news,

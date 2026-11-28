@@ -45,7 +45,11 @@ interface TeamData {
     value: string;
     maxLots: number;
     room: number;
+    avgPrice: string | null;
+    cost: string;
+    unrealised: string | null;
   }[];
+  phaseResults: PhaseResult[];
   market: MarketRow[];
   history: {
     key: string;
@@ -66,14 +70,230 @@ interface TeamData {
   leaderboard: { rank: number; name: string; value: string; profit: string; change: string }[] | null;
 }
 
+interface PhaseResult {
+  phase: number;
+  final: boolean;
+  swanName: string | null;
+  startValue: string;
+  startCash: string;
+  endValue: string;
+  endCash: string;
+  change: string;
+  changePct: string;
+  assets: {
+    assetId: number;
+    name: string;
+    quoteUnit: string;
+    startLots: number;
+    endLots: number;
+    lotsBought: number;
+    lotsSold: number;
+    openPrice: string;
+    nextPrice: string;
+    priceChange: string;
+    swanImpact: string | null;
+    startValue: string;
+    endValue: string;
+    bought: string;
+    sold: string;
+    profit: string;
+    involved: boolean;
+  }[];
+}
+
 const TABS = ["Portfolio", "Market", "News", "Trades", "Leaderboard"] as const;
+type Tab = (typeof TABS)[number];
+
+const tone = (v: string | number) => (Number(v) > 0.004 ? "text-up" : Number(v) < -0.004 ? "text-down" : "text-muted");
+const signedINR = (v: string) => `${Number(v) > 0.004 ? "+" : ""}${formatINR(v)}`;
+
+function PhaseResultPanel({ results }: { results: PhaseResult[] }) {
+  const [pick, setPick] = useState<number | null>(null);
+  const r = results.find((x) => x.phase === pick) ?? results[0];
+  const [all, setAll] = useState(false);
+  if (!r) return null;
+  const nextLabel = r.final ? "Final price" : `Phase ${r.phase + 1} opening`;
+  const rows = all ? r.assets : r.assets.filter((a) => a.involved);
+  const showSwan = r.assets.some((a) => a.swanImpact !== null);
+  const cashLine = Number(r.endCash) - Number(r.startCash);
+  return (
+    <Panel
+      tone="gold"
+      title={r.final ? `Phase ${r.phase} and final result` : `How Phase ${r.phase} changed your portfolio`}
+      action={
+        results.length > 1 ? (
+          <div className="flex gap-1">
+            {[...results].reverse().map((x) => (
+              <button
+                key={x.phase}
+                onClick={() => setPick(x.phase)}
+                className={cx("rounded-md border px-2.5 py-1 text-xs", x.phase === r.phase ? "border-gold text-ink" : "border-rule text-muted hover:text-ink")}
+              >
+                Phase {x.phase}
+              </button>
+            ))}
+          </div>
+        ) : undefined
+      }
+    >
+      <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+        <Stat label={`Value at Phase ${r.phase} opening`} value={formatINR(r.startValue)} />
+        <Stat label={`Value at ${r.final ? "the final prices" : `Phase ${r.phase + 1} opening`}`} value={formatINR(r.endValue)} />
+        <Stat label="Total effect" value={signedINR(r.change)} tone={Number(r.change) > 0.004 ? "up" : Number(r.change) < -0.004 ? "down" : null} />
+        <Stat label="Return in the phase" value={formatPct(r.changePct)} tone={Number(r.changePct) > 0 ? "up" : Number(r.changePct) < 0 ? "down" : null} />
+      </div>
+      {r.swanName && <p className="mt-3 text-sm text-muted">Includes the black swan of this phase: {r.swanName}.</p>}
+      <div className="mt-4 overflow-x-auto">
+        <table className="grid-t">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th className="r hidden md:table-cell">Lots at start</th>
+              <th className="r hidden md:table-cell">Bought</th>
+              <th className="r hidden md:table-cell">Sold</th>
+              <th className="r">
+                <span className="sm:hidden">Lots</span>
+                <span className="hidden sm:inline">Lots at end</span>
+              </th>
+              <th className="r hidden md:table-cell">Phase {r.phase} opening</th>
+              <th className="r hidden sm:table-cell">{nextLabel}</th>
+              <th className="r">
+                <span className="sm:hidden">Price</span>
+                <span className="hidden sm:inline">Price change</span>
+              </th>
+              {showSwan && <th className="r hidden md:table-cell">Black swan</th>}
+              <th className="r">
+                <span className="sm:hidden">Effect</span>
+                <span className="hidden sm:inline">Effect on your portfolio</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((a) => (
+              <tr key={a.assetId}>
+                <td>
+                  <div className={cx("font-medium", !a.involved && "text-muted")}>{a.name}</div>
+                  <div className="text-xs text-muted">{a.quoteUnit}</div>
+                </td>
+                <td className="r num hidden md:table-cell">{a.startLots}</td>
+                <td className="r num hidden md:table-cell">{a.lotsBought ? <span title={formatINR(a.bought)}>{a.lotsBought}</span> : <span className="text-muted">0</span>}</td>
+                <td className="r num hidden md:table-cell">{a.lotsSold ? <span title={formatINR(a.sold)}>{a.lotsSold}</span> : <span className="text-muted">0</span>}</td>
+                <td className="r num font-semibold">{a.endLots}</td>
+                <td className="r num hidden md:table-cell">{formatNum(a.openPrice)}</td>
+                <td className="r num hidden sm:table-cell">{formatNum(a.nextPrice)}</td>
+                <td className="r">
+                  <Change value={a.priceChange} />
+                </td>
+                {showSwan && <td className="r num hidden text-muted md:table-cell">{a.swanImpact && Number(a.swanImpact) !== 0 ? formatPct(a.swanImpact) : "-"}</td>}
+                <td className={cx("r num font-semibold whitespace-nowrap", tone(a.profit))}>{a.involved ? signedINR(a.profit) : "-"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex items-baseline justify-end gap-4 border-t border-rule px-2.5 pt-3">
+        <span className="text-muted">Total effect on your portfolio</span>
+        <span className={cx("num font-semibold whitespace-nowrap", tone(r.change))}>{signedINR(r.change)}</span>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+        <span>
+          Effect on an asset = value of the lots you held at the end, at the {r.final ? "final price" : "new opening price"}, minus their value at the start, plus money from sales, minus money paid
+          for purchases. Cash {cashLine >= 0 ? "rose" : "fell"} by {formatINR(Math.abs(cashLine).toFixed(2))} through trading in this phase.
+        </span>
+        <button className="underline hover:text-ink" onClick={() => setAll(!all)}>
+          {all ? "Show only my assets" : "Show all 10 assets"}
+        </button>
+      </div>
+    </Panel>
+  );
+}
+
+function NewsAlert({ phase, items, onRead, onClose }: { phase: number; items: { id: number; number: number; headline: string }[]; onRead: () => void; onClose: () => void }) {
+  return (
+    <div role="dialog" aria-modal="true" aria-label="News released" className="fixed inset-0 z-50 flex items-center justify-center bg-night/80 p-6" onClick={onClose}>
+      <div className="swan-in w-full max-w-lg rounded-2xl border-2 border-gold bg-navy p-7" onClick={(e) => e.stopPropagation()}>
+        <div className="text-sm font-semibold text-gold-soft">News released</div>
+        <h2 className="font-display mt-2 text-3xl">Phase {phase} news is out</h2>
+        <p className="mt-2 text-muted">
+          The organisers have released {items.length} new {items.length === 1 ? "item" : "items"}. Read {items.length === 1 ? "it" : "them"} before you trade.
+        </p>
+        <ul className="mt-4 space-y-1.5">
+          {items.slice(0, 6).map((n) => (
+            <li key={n.id} className="flex gap-2 text-sm">
+              <span className="shrink-0 text-gold-soft">News {n.number}</span>
+              <span>{n.headline}</span>
+            </li>
+          ))}
+          {items.length > 6 && <li className="text-sm text-muted">and {items.length - 6} more</li>}
+        </ul>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href="#news"
+            onClick={(e) => {
+              e.preventDefault();
+              onRead();
+            }}
+            className="rounded-md bg-gold px-5 py-2.5 font-semibold text-night hover:bg-gold-soft"
+          >
+            Go to the news page
+          </a>
+          <button onClick={onClose} className="rounded-md border border-rule px-5 py-2.5 text-muted hover:text-ink">
+            Later
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function TeamPage() {
   const { data, error, connected } = useLive<TeamData>("/api/team");
-  const [tab, setTab] = useState<(typeof TABS)[number]>("Portfolio");
+  const [tab, setTabState] = useState<Tab>("Portfolio");
   const toasts = useToasts();
   const seen = useRef<Set<string> | null>(null);
-  const newsSeen = useRef<number | null>(null);
+  const resultsSeen = useRef<number | null>(null);
+  const [alert, setAlert] = useState<{ phase: number; items: { id: number; number: number; headline: string }[] } | null>(null);
+
+  const setTab = (t: Tab) => {
+    setTabState(t);
+    try {
+      history.replaceState(null, "", t === "Portfolio" ? location.pathname : `#${t.toLowerCase()}`);
+    } catch {}
+  };
+  // A link to /team#news (or any tab) opens that tab
+  useEffect(() => {
+    const open = () => {
+      const h = location.hash.slice(1).toLowerCase();
+      const t = TABS.find((x) => x.toLowerCase() === h);
+      if (t) setTabState(t);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
+
+  // News popup: every news item a team has not yet been shown opens the popup once
+  const seenKey = data ? `team-${data.team.id}-news-seen` : null;
+  const markNewsSeen = () => {
+    if (!data || !seenKey) return;
+    try {
+      const ids = data.news.flatMap((p) => p.items.map((i) => i.id));
+      localStorage.setItem(seenKey, JSON.stringify(ids));
+    } catch {}
+    setAlert(null);
+  };
+  useEffect(() => {
+    if (!data || !seenKey) return;
+    let seenIds: number[] = [];
+    try {
+      seenIds = JSON.parse(localStorage.getItem(seenKey) ?? "[]");
+    } catch {}
+    const fresh = data.news.flatMap((p) => p.items.filter((i) => !seenIds.includes(i.id)).map((i) => ({ ...i, phase: p.phase })));
+    if (fresh.length === 0) return;
+    const phase = Math.max(...fresh.map((f) => f.phase));
+    setAlert({ phase, items: fresh.filter((f) => f.phase === phase).sort((a, b) => a.number - b.number) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, seenKey]);
 
   useEffect(() => {
     if (!data) return;
@@ -90,9 +310,10 @@ export default function TeamPage() {
       }
     }
     seen.current = keys;
-    const n = data.news.reduce((s, p) => s + p.items.length, 0);
-    if (newsSeen.current !== null && n > newsSeen.current) toasts.push("New news has been released. Open the News tab.", "plain");
-    newsSeen.current = n;
+    const done = data.phaseResults.length;
+    if (resultsSeen.current !== null && done > resultsSeen.current)
+      toasts.push(`Phase ${data.phaseResults[0].phase} result is ready. See how it changed your portfolio on the Portfolio tab.`, "plain");
+    resultsSeen.current = done;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
@@ -117,6 +338,18 @@ export default function TeamPage() {
         }
       />
       <BlackSwanOverlay swan={data.swan} storageKey={`team-${data.team.id}`} />
+      {alert && (
+        <NewsAlert
+          phase={alert.phase}
+          items={alert.items}
+          onRead={() => {
+            markNewsSeen();
+            setTab("News");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          onClose={markNewsSeen}
+        />
+      )}
 
       <main className="mx-auto max-w-[1500px] space-y-4 px-4 py-4">
         {data.tradingLocked && <Notice tone="warn">The organisers have locked all transactions for now. Brokers cannot register slips.</Notice>}
@@ -145,6 +378,8 @@ export default function TeamPage() {
           ))}
         </nav>
 
+        {tab === "Portfolio" && data.phaseResults.length > 0 && <PhaseResultPanel results={data.phaseResults} />}
+
         {tab === "Portfolio" && (
           <Panel title="My holdings" action={<span className="text-xs text-muted">Values at the last traded price of each asset</span>}>
             <div className="overflow-x-auto">
@@ -155,9 +390,11 @@ export default function TeamPage() {
                     <th className="hidden md:table-cell">Desk</th>
                     <th className="r">Lots held</th>
                     <th className="r">Change this phase</th>
+                    <th className="r">Average buying price</th>
                     <th className="r">Current price</th>
                     <th className="r">Price per lot</th>
                     <th className="r">Holding value</th>
+                    <th className="r">Profit or loss on holding</th>
                     <th className="r">Maximum lots</th>
                     <th className="r">You can still buy</th>
                   </tr>
@@ -176,9 +413,11 @@ export default function TeamPage() {
                           <Flash value={String(h.lots)}>{h.lots === 0 ? <span className="text-muted">0</span> : h.lots}</Flash>
                         </td>
                         <td className="r num">{d === 0 ? <span className="text-muted">0</span> : <span className={d > 0 ? "text-up" : "text-down"}>{d > 0 ? `+${d}` : d}</span>}</td>
+                        <td className="r num">{h.avgPrice ? formatNum(h.avgPrice) : <span className="text-muted">-</span>}</td>
                         <td className="r num">{formatNum(h.price)}</td>
                         <td className="r num text-muted">{formatNum(h.lotPrice)}</td>
                         <td className="r num">{formatNum(h.value)}</td>
+                        <td className={cx("r num whitespace-nowrap", h.unrealised ? tone(h.unrealised) : "text-muted")}>{h.unrealised ? signedINR(h.unrealised) : "-"}</td>
                         <td className="r num text-muted">{h.maxLots}</td>
                         <td className="r num">{h.room === 0 ? <Pill tone="warn">At the limit</Pill> : h.room}</td>
                       </tr>
@@ -188,24 +427,28 @@ export default function TeamPage() {
                 <tfoot>
                   <tr>
                     <td className="hidden md:table-cell" />
-                    <td colSpan={5} className="pt-3 text-right text-muted">
+                    <td colSpan={6} className="pt-3 text-right text-muted">
                       Holdings
                     </td>
                     <td className="r num pt-3 font-semibold">{formatNum(o.holdings)}</td>
-                    <td colSpan={2} />
+                    <td colSpan={3} />
                   </tr>
                   <tr>
                     <td className="hidden md:table-cell" />
-                    <td colSpan={5} className="text-right text-muted">
+                    <td colSpan={6} className="text-right text-muted">
                       Cash
                     </td>
                     <td className="r num font-semibold">{formatNum(o.cash)}</td>
-                    <td colSpan={2} />
+                    <td colSpan={3} />
                   </tr>
                 </tfoot>
               </table>
             </div>
             <p className="mt-3 text-xs text-muted">
+              Average buying price is per quote unit, weighted by cost. Lots on your starting card count at the Phase 1 opening price. A sale does not change the average
+              of the lots you keep.
+            </p>
+            <p className="mt-2 text-xs text-muted">
               You can buy any of the 10 assets, but you cannot sell lots you do not hold and you cannot hold more than the maximum lots of an asset. Slips must be priced
               within {formatPct(data.circuitPct, 0, false)} of the reference price shown in the Market tab.
             </p>

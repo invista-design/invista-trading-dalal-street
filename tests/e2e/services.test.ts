@@ -271,6 +271,65 @@ describe("phase 3 and the final ranking", () => {
     expect(lb.every((r) => r.final === r.value)).toBe(true);
   });
 
+  it("shows each team how every phase changed its portfolio, adding up to the final value", async () => {
+    const snap = await marketSnapshot();
+    const lb = await leaderboard(sql, snap.livePrices);
+    for (const row of lb) {
+      const tv = await teamView(row.teamId);
+      const res = [...tv.phaseResults].sort((a, b) => a.phase - b.phase);
+      expect(res.map((r) => r.phase)).toEqual([1, 2, 3]);
+      for (const r of res) {
+        // the assets add up to the total, and the total is end value minus start value
+        const sum = r.assets.reduce((acc, a) => acc.add(a.profit), D(0));
+        expect(sum.toFixed(2)).toBe(r.change);
+        expect(D(r.endValue).sub(r.startValue).toFixed(2)).toBe(r.change);
+        // lots at the end = lots at the start + bought - sold
+        for (const a of r.assets) expect(a.endLots).toBe(a.startLots + a.lotsBought - a.lotsSold);
+      }
+      // each phase ends where the next one starts, and the last one ends at the final ranking value
+      expect(res[0].startValue).toBe(D(1000000).toFixed(2));
+      expect(res[0].endValue).toBe(res[1].startValue);
+      expect(res[1].endValue).toBe(res[2].startValue);
+      expect(res[2].endValue).toBe(row.value);
+      // the published opening prices are the ones shown
+      const p2 = await sql`select asset_id, opening from phase_assets where phase = 2 order by asset_id`;
+      expect(res[0].assets.map((a) => a.nextPrice)).toEqual(p2.map((p) => D(p.opening).toFixed(2)));
+      // Phase 2 had a black swan: it is named and its impact is shown on the stocks only
+      expect(res[1].swanName).not.toBeNull();
+      expect(res[1].assets.filter((a) => a.swanImpact !== null && Number(a.swanImpact) !== 0).map((a) => a.assetId)).toEqual([1, 2, 3, 4, 5, 6]);
+      expect(res[0].swanName).toBeNull();
+    }
+  });
+
+  it("shows the average buying price, weighted by cost, from the starting card and the team's own trades", async () => {
+    const assets = await sql`select id, phase1_opening, units_per_lot from assets order by id`;
+    for (const team of [1, 7, 13, 15]) {
+      const tv = await teamView(T(team));
+      const [first] = await sql`select lots from phase_positions where team_id = ${T(team)} and phase = 1 and stage = 'start'`;
+      const trades = await sql`select * from trades where (buyer_id = ${T(team)} or seller_id = ${T(team)}) and status = 'executed' order by seq`;
+      for (const a of assets) {
+        let lots = Number(first.lots[a.id] ?? 0);
+        let cost = lotPrice(D(a.phase1_opening), D(a.units_per_lot)).mul(lots);
+        for (const t of trades.filter((x) => x.asset_id === a.id)) {
+          if (t.buyer_id === T(team)) (cost = cost.add(t.value)), (lots += t.lots);
+          else {
+            const avg = cost.div(lots);
+            lots -= t.lots;
+            cost = lots > 0 ? avg.mul(lots) : D(0);
+          }
+        }
+        const h = tv.holdings.find((x) => x.assetId === a.id)!;
+        expect(h.lots).toBe(lots);
+        if (lots === 0) expect(h.avgPrice).toBeNull();
+        else {
+          expect(h.avgPrice).toBe(cost.div(D(a.units_per_lot).mul(lots)).toFixed(2));
+          expect(D(h.value).sub(cost).toFixed(2)).toBe(h.unrealised);
+          if (!trades.some((x) => x.asset_id === a.id)) expect(h.avgPrice).toBe(D(a.phase1_opening).toFixed(2));
+        }
+      }
+    }
+  });
+
   it("never shows confidential news data or other teams' holdings to a team, broker or the board", async () => {
     const effects = await sql`select real_event, explanation, effect from news_effects`;
     const views = [JSON.stringify(await teamView(T(1))), JSON.stringify(await boardView()), JSON.stringify(await brokerView("A"))];
