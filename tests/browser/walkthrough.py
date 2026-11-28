@@ -65,7 +65,7 @@ with sync_playwright() as p:
     k.wait_for_url("**/broker")
     k.select_option("#buyer", label="Team 02")
     k.select_option("#seller", label="Bull Run Capital")
-    k.get_by_label("Reliance Industries").check()
+    k.get_by_label("Dilliance Industries").check()
     k.fill("#lots", "10"); k.fill("#price", "1400")
     expect(k.get_by_text("₹14,000.00")).to_be_visible()
     k.get_by_role("button", name="Check slip").click()
@@ -77,13 +77,13 @@ with sync_playwright() as p:
     # a rejected slip: price outside the circuit
     k.get_by_role("button", name="Next slip").click()
     k.select_option("#buyer", label="Team 02"); k.select_option("#seller", label="Bull Run Capital")
-    k.get_by_label("Infosys").check(); k.fill("#lots", "5"); k.fill("#price", "1500")
+    k.get_by_label("InfoBhai Systems").check(); k.fill("#lots", "5"); k.fill("#price", "1500")
     k.get_by_role("button", name="Check slip").click()
     expect(k.get_by_text("Price outside the circuit")).to_be_visible()
     shot(k, "08_broker_rejected")
 
     # the team sees the trade appear without refreshing
-    expect(t.get_by_text("Trade executed: you sold 10 lots of Reliance Industries to Team 02")).to_be_visible(timeout=8000)
+    expect(t.get_by_text("Trade executed: you sold 10 lots of Dilliance Industries to Team 02")).to_be_visible(timeout=8000)
     expect(t.locator("text=110").first).to_be_visible()
     shot(t, "09_team_mobile_toast")
     t.get_by_role("button", name="News").click()

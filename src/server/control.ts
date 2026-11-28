@@ -22,7 +22,7 @@ import {
   writeReplay,
 } from "./market";
 import { pushChange } from "./realtime";
-import { applyNewsPreset, restoreBlackSwans, restoreDefaultRules } from "./seed";
+import { applyNewsPreset, restoreBlackSwans, restoreDefaultRules, upgradeContent } from "./seed";
 
 type Org = Extract<Actor, { kind: "organiser" }>;
 
@@ -146,6 +146,7 @@ export function resetCompetition(actor: Actor | null, confirmText: string, opts:
       await restoreBlackSwans(tx);
       await restoreDefaultRules(tx);
     }
+    await upgradeContent(tx); // a database still on older content gets the current names and news once it is back in set-up
     await audit(tx, a, "competition.reset", "competition", null, archive, { newPasswords: !!opts.newPasswords, restoreOriginal: !!opts.restoreOriginal }, "Everything before the reset is stored in this entry");
     const kept = opts.restoreOriginal ? "Teams, portfolios and staff accounts are kept; news, black swans and rules are back to the original set-up." : "Teams, portfolios, news, black swans and rules are kept.";
     return { ok: true, message: `Competition reset. ${kept}${opts.newPasswords ? " Every team has a new password: see Teams and portfolios." : ""}` };

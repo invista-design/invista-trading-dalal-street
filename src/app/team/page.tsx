@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useLive } from "@/lib/client";
+import { PROFILES } from "@/data/profiles";
 import { formatDateTime, formatINR, formatNum, formatPct, formatTime } from "@/lib/format";
 import {
   BlackSwanOverlay,
@@ -101,7 +102,7 @@ interface PhaseResult {
   }[];
 }
 
-const TABS = ["Portfolio", "Market", "News", "Trades", "Leaderboard"] as const;
+const TABS = ["Portfolio", "Market", "Companies", "News", "Trades", "Leaderboard"] as const;
 type Tab = (typeof TABS)[number];
 
 const tone = (v: string | number) => (Number(v) > 0.004 ? "text-up" : Number(v) < -0.004 ? "text-down" : "text-muted");
@@ -205,6 +206,65 @@ function PhaseResultPanel({ results }: { results: PhaseResult[] }) {
         </button>
       </div>
     </Panel>
+  );
+}
+
+function CompanyProfiles({ market, held }: { market: MarketRow[]; held: Set<number> }) {
+  const groups = [
+    { title: "Companies", rows: market.filter((m) => m.id <= 6) },
+    { title: "Commodities", rows: market.filter((m) => m.id > 6) },
+  ];
+  return (
+    <div className="space-y-5">
+      <p className="max-w-[80ch] text-sm text-muted">
+        The 6 companies carry Delhi-flavoured names, but each is modelled on a real Indian business and its profile is accurate. Use these profiles to work out which
+        news touches which asset.
+      </p>
+      {groups.map((g) => (
+        <section key={g.title} className="space-y-3">
+          <h2 className="font-display text-2xl text-gold-soft">{g.title}</h2>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {g.rows.map((m) => {
+              const p = PROFILES[m.id];
+              if (!p) return null;
+              return (
+                <Panel
+                  key={m.id}
+                  tone={held.has(m.id) ? "gold" : undefined}
+                  title={m.name}
+                  action={
+                    <span className="text-xs text-muted">
+                      {m.deskName}, {m.quoteUnit}
+                      {held.has(m.id) ? ", you hold it" : ""}
+                    </span>
+                  }
+                >
+                  <p className="leading-relaxed">{p.what}</p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <h3 className="text-sm font-semibold text-gold-soft">{p.moneyLabel}</h3>
+                      <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm">
+                        {p.money.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold text-gold-soft">What moves the price</h3>
+                      <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm">
+                        {p.moves.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </Panel>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -460,6 +520,8 @@ export default function TeamPage() {
             <MarketTable rows={data.market} />
           </Panel>
         )}
+
+        {tab === "Companies" && <CompanyProfiles market={data.market} held={new Set(data.holdings.filter((h) => h.lots > 0).map((h) => h.assetId))} />}
 
         {tab === "News" && (
           <div className="space-y-4">

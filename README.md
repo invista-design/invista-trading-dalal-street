@@ -9,7 +9,7 @@ This is a new website. It shares nothing with the Round 1 Trading Simulation sit
 | Part | Path | Who uses it |
 | --- | --- | --- |
 | Landing page | / | Everyone |
-| Team sign in and dashboard | /login, /team | 15 teams: portfolio overview, holdings with the average buying price and profit or loss of each holding, the result of every finished phase (total and by asset), market watch, news with a popup when the organiser releases it, trade history, leaderboard when switched on, trade notifications and the black swan announcement |
+| Team sign in and dashboard | /login, /team | 15 teams: portfolio overview, a profile of each company and commodity (Companies tab), holdings with the average buying price and profit or loss of each holding, the result of every finished phase (total and by asset), market watch, news with a popup when the organiser releases it, trade history, leaderboard when switched on, trade notifications and the black swan announcement |
 | Broker desk | /staff, /broker | 3 brokers, 1 per desk: slip entry with a check step, ticket numbers, desk prices and bands, recent tickets and rejections |
 | Organiser control centre | /staff, /admin | Phase control, black swan, live market, next opening prices, leaderboard, trades, teams and passwords, portfolio cards, news and the confidential news key, rules, assets, black swan set-up, staff accounts, audit log, Excel export |
 | Market board | /board | Projector: prices, changes, circuit bands, countdown, black swan takeover, latest trade, ticker, leaderboard when switched on, winner at the end |
@@ -35,6 +35,8 @@ This is a new website. It shares nothing with the Round 1 Trading Simulation sit
 ## Decisions approved on 26 November 2026
 
 1. **News.** The site uses the final News Pack: its unnamed stories and the news effects of its organiser pages. The workbook's own News sheet can still be loaded before the start, under News.
+
+**Content pack (29 November 2026).** The 6 companies now carry Delhi names (Dilliance Industries, InfoBhai Systems, Hindustan Funilever, Dhoop Pharmaceuticals, Larsen and Tubelight, Mehnga and Mehnga Motors) with a profile each, and the News Pack holds the 23 sector, policy and political stories of the Organiser Reference Key with their real one-day moves as news effects. A database made earlier is upgraded by itself the first time the new version runs, but only while the competition is in set-up. Black swans, portfolio cards and rules are not changed by this upgrade.
 2. **Invalid slips are never registered.** A slip that spends more cash than the buyer holds (checked across all 3 desks), sells lots the seller does not own, breaks the circuit band or the position limit is refused and the broker sees the exact reason. Nothing changes for either team.
 3. **No reversals.** A registered trade is final. Brokers check every slip on screen before they register it.
 4. **Prices are published by the organiser.** The next phase opens only after the organiser reviews the suggested prices, overrides any if needed, and publishes.

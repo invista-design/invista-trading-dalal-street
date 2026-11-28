@@ -1,6 +1,6 @@
 import "server-only";
 import crypto from "node:crypto";
-import { ASSETS, DEFAULT_RULES, PORTFOLIOS } from "@/data/finals";
+import { ASSETS, DEFAULT_RULES, PORTFOLIOS, REAL_NAMES } from "@/data/finals";
 import pack from "@/data/news_pack.json";
 import workbook from "@/data/workbook_extract.json";
 import { hashPassword, randomTeamCode } from "./auth";
@@ -16,6 +16,32 @@ interface PackEffect {
   explanation: string;
   realMove: string;
   source: string;
+  assetId?: number;
+}
+
+/** The content the code carries: 2 = Finals content pack (Delhi company names, sector and policy news). */
+export const CONTENT_VERSION = 2;
+
+/**
+ * Upgrades a database made with older content: the 6 companies get their game names (only where the organiser has
+ * not renamed them) and the news and news effects are replaced by the current News Pack. It runs only before the
+ * competition starts, so a running competition is never changed. Black swans, portfolio cards and rules are kept.
+ */
+export async function upgradeContent(tx: Db): Promise<boolean> {
+  const [s] = await tx`select competition_status, content_version from app_settings where id = 1`;
+  if (!s || Number(s.content_version) >= CONTENT_VERSION || s.competition_status !== "setup") return false;
+  const renamed: string[] = [];
+  for (const [id, real] of Object.entries(REAL_NAMES)) {
+    const a = ASSETS[Number(id) - 1];
+    const r = await tx`update assets set name = ${a.name}, full_name = ${a.fullName} where id = ${Number(id)} and name = ${real.name} returning id`;
+    if (r.length) renamed.push(`${real.name} is now ${a.name}`);
+  }
+  await applyNewsPreset(tx, "news_pack");
+  await tx`update app_settings set content_version = ${CONTENT_VERSION}, version = version + 1, updated_at = now() where id = 1`;
+  await tx`insert into audit_log (actor_kind, actor_name, action, entity, after, note)
+           values ('system', 'Website update', 'content.upgraded', 'news', ${tx.json({ contentVersion: CONTENT_VERSION, renamed })},
+                   'Finals content pack loaded: new company names, news and news effects')`;
+  return true;
 }
 
 export type NewsPreset = "news_pack" | "workbook";
@@ -36,7 +62,7 @@ export async function applyNewsPreset(tx: Db, preset: NewsPreset) {
     for (const e of pack.effects as PackEffect[]) {
       await tx`
         insert into news_effects (phase, asset_id, effect, story_no, headline, real_event, explanation, real_move, source)
-        values (${e.phase}, ${assetId.get(e.asset)!}, ${(Number(e.effect) / 100).toFixed(6)}, ${e.story}, ${e.headline},
+        values (${e.phase}, ${e.assetId ?? assetId.get(e.asset)!}, ${(Number(e.effect) / 100).toFixed(6)}, ${e.story}, ${e.headline},
                 ${e.realEvent}, ${e.explanation}, ${e.realMove}, ${e.source})`;
     }
   } else {
@@ -89,6 +115,7 @@ export async function seedDatabase(tx: Tx, opts: { organiserUsername?: string; o
            values (1, ${DEFAULT_RULES.circuitPct}, ${DEFAULT_RULES.circuitBase}, ${DEFAULT_RULES.newsWeight}, ${DEFAULT_RULES.tradingWeight},
                    ${DEFAULT_RULES.minPriceSettingValue}, ${DEFAULT_RULES.positionLimitPct}, ${DEFAULT_RULES.startingValue})
            on conflict (id) do nothing`;
+  await tx`update app_settings set content_version = ${CONTENT_VERSION} where id = 1`;
   for (const [code, name] of [["A", "Equity Desk A"], ["B", "Equity Desk B"], ["C", "Commodity Desk"]])
     await tx`insert into desks (code, name) values (${code}, ${name}) on conflict do nothing`;
   for (const a of ASSETS) {

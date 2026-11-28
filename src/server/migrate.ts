@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "./db";
 import { SCHEMA_SQL } from "./schema";
+import { upgradeContent } from "./seed";
 
 let done: Promise<void> | null = null;
 
@@ -14,6 +15,8 @@ export function ensureSchema(): Promise<void> {
       .begin(async (tx) => {
         await tx`select pg_advisory_xact_lock(742003)`;
         await tx.unsafe(SCHEMA_SQL);
+        const [has] = await tx`select 1 from app_settings where id = 1`;
+        if (has) await upgradeContent(tx);
       })
       .then(() => undefined)
       .catch((e) => {

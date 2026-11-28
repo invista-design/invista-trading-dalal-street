@@ -287,4 +287,6 @@ create index if not exists audit_log_at on audit_log (at desc);
 -- Version 2: lots of each asset held by all teams when the competition starts. Position limits use it, so adding
 -- or deleting a team during the competition never moves the limits.
 alter table assets add column if not exists start_total_lots int;
+-- Which version of the news and company names the database holds (2 = Finals content pack with the Delhi names)
+alter table app_settings add column if not exists content_version int not null default 1;
 `;

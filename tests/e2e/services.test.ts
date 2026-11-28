@@ -6,7 +6,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import crypto from "node:crypto";
 import { sql } from "@/server/db";
-import { seedDatabase, wipeDatabase } from "@/server/seed";
+import { seedDatabase, wipeDatabase, upgradeContent, CONTENT_VERSION } from "@/server/seed";
+import pack from "@/data/news_pack.json";
 import { SCHEMA_SQL } from "@/server/schema";
 import type { Actor } from "@/server/auth";
 import { teamLogin, staffLogin, resolveSession } from "@/server/auth";
@@ -35,6 +36,41 @@ beforeAll(async () => {
     return seedDatabase(tx, { organiserPassword: "organiser-pass-1", brokerPassword: "broker-pass-1" });
   });
   codes = Object.fromEntries(res.teams.map((t) => [t.name, t.code]));
+});
+
+describe("content pack", () => {
+  it("seeds the Delhi company names, the new news and its effects", async () => {
+    const names = (await sql`select name from assets order by id`).map((r) => r.name);
+    expect(names.slice(0, 6)).toEqual(["Dilliance Industries", "InfoBhai Systems", "Hindustan Funilever", "Dhoop Pharmaceuticals", "Larsen and Tubelight", "Mehnga and Mehnga Motors"]);
+    const [{ n }] = await sql`select count(*)::int as n from news_items`;
+    expect(n).toBe(23);
+    const eff = await sql`select phase, asset_id, effect from news_effects order by phase, asset_id`;
+    expect(eff.length).toBe(30);
+    for (const e of pack.effects as { phase: number; assetId: number; effect: string }[])
+      expect(D(eff.find((x) => x.phase === e.phase && x.asset_id === e.assetId)!.effect).mul(100).toFixed(2)).toBe(D(e.effect).toFixed(2));
+    const [st] = await sql`select content_version from app_settings`;
+    expect(st.content_version).toBe(CONTENT_VERSION);
+  });
+
+  it("upgrades a database with the old names and news once, only before the start, keeping organiser renames", async () => {
+    await sql.begin(async (tx) => {
+      await tx`update assets set name = 'Reliance Industries' where id = 1`;
+      await tx`update assets set name = 'My own name' where id = 2`;
+      await tx`update news_items set headline = 'Old headline'`;
+      await tx`update news_effects set effect = 0.0972 where phase = 1 and asset_id = 1`;
+      await tx`update app_settings set content_version = 1, competition_status = 'live'`;
+      expect(await upgradeContent(tx)).toBe(false); // a running competition is never changed
+      await tx`update app_settings set competition_status = 'setup'`;
+      expect(await upgradeContent(tx)).toBe(true);
+      expect(await upgradeContent(tx)).toBe(false); // only once
+    });
+    const names = (await sql`select name from assets where id in (1, 2) order by id`).map((r) => r.name);
+    expect(names).toEqual(["Dilliance Industries", "My own name"]);
+    expect((await sql`select count(*)::int as n from news_items where headline = 'Old headline'`)[0].n).toBe(0);
+    const [rel] = await sql`select effect from news_effects where phase = 1 and asset_id = 1`;
+    expect(D(rel.effect).toFixed(4)).toBe("0.0228");
+    await sql`update assets set name = 'InfoBhai Systems' where id = 2`;
+  });
 });
 
 describe("sign-in", () => {
@@ -161,7 +197,7 @@ describe("phase 1", () => {
     const short = await submitTrade(bB, slip(T(6), T(10), 5, 47, "3960")); // Team 10 holds 46 Larsen and Toubro
     expect(short.ok).toBe(false);
     expect(short.code).toBe("SELLER_LOTS");
-    expect(short.message).toMatch(/Team 10 holds only 46 lots of Larsen and Toubro/);
+    expect(short.message).toMatch(/Team 10 holds only 46 lots of Larsen and Tubelight/);
     const none = await submitTrade(bC, slip(T(6), T(12), 7, 1, "143234")); // Team 12 holds no gold
     expect(none.code).toBe("SELLER_LOTS");
     expect(await count()).toBe(n0); // spending more cash than a team holds is covered by the Team 09 case above
@@ -187,7 +223,7 @@ describe("phase 1", () => {
       });
       expect(p.suggestedNext).toBe(exp.toFixed(2));
     }
-    // Reliance: reference 1,311.00, News Pack effect +9.72%; the last trade sets the trading move
+    // Dilliance Industries: reference 1,311.00, News Pack effect +2.28%; the last trade sets the trading move
     await C.setConfirmedPrice(org, 6, "3000.00");
     await C.publishPrices(org);
     const snap = await marketSnapshot();
@@ -376,7 +412,7 @@ describe("reset after a practice run", () => {
     expect((await sql`select distinct status from black_swans`).map((r) => r.status)).toEqual(["not_fired"]);
     expect((await sql`select count(*)::int as n from news_items where status <> 'draft'`)[0].n).toBe(0);
     const [rel] = await sql`select effect, explanation from news_effects where phase = 1 and asset_id = 1`;
-    expect(D(rel.effect).toFixed(4)).toBe("0.0972");
+    expect(D(rel.effect).toFixed(4)).toBe("0.0228");
     expect(rel.explanation).not.toBe("Edited note");
     const [b3] = await sql`select read_aloud from black_swans where phase = 3`;
     expect(b3.read_aloud).not.toBe("Edited card text");
