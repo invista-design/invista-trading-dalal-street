@@ -2,7 +2,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { ASSETS, DEFAULT_RULES, PORTFOLIOS, REAL_NAMES } from "@/data/finals";
 import { PROFILES } from "@/data/profiles";
-import { RULEBOOK_BODY, RULEBOOK_TITLE, SHARED_DESK_EDITS } from "@/data/rulebook";
+import { RULEBOOK_BODY, RULEBOOK_TITLE, SHARED_DESK_EDITS, TIE_RULE_EDITS } from "@/data/rulebook";
 import pack from "@/data/news_pack.json";
 import workbook from "@/data/workbook_extract.json";
 import { hashPassword, randomTeamCode } from "./auth";
@@ -49,8 +49,8 @@ export async function addMinimumTradesRule(tx: Db) {
   await tx`update site_pages set body = ${next}, updated_at = now(), updated_by = 'Website update' where slug = 'rulebook'`;
 }
 
-/** The content the code carries: 2 = Delhi company names and the sector and policy news; 3 = black swans that move each asset, commodities included, by its own real amount; 4 = rulebook rule on at least 3 trades per phase; 5 = rulebook says both equity desks register all 6 stocks. */
-export const CONTENT_VERSION = 5;
+/** The content the code carries: 2 = Delhi company names and the sector and policy news; 3 = black swans that move each asset, commodities included, by its own real amount; 4 = rulebook rule on at least 3 trades per phase; 5 = rulebook says both equity desks register all 6 stocks; 6 = new tie rule in the rulebook. */
+export const CONTENT_VERSION = 6;
 
 /**
  * Upgrades a database made with older content: the 6 companies get their game names (only where the organiser has
@@ -87,6 +87,16 @@ export async function upgradeContent(tx: Db): Promise<boolean> {
     if (p) {
       let body = String(p.body);
       for (const [oldText, newText] of SHARED_DESK_EDITS) body = body.split(oldText).join(newText);
+      if (body !== p.body) await tx`update site_pages set body = ${body}, updated_at = now(), updated_by = 'Website update' where slug = 'rulebook'`;
+    }
+  }
+  if (from < 6) {
+    await seedPagesAndProfiles(tx);
+    // the old tie sentence is replaced only where it is still worded as before
+    const [p] = await tx`select body from site_pages where slug = 'rulebook'`;
+    if (p) {
+      let body = String(p.body);
+      for (const [oldText, newText] of TIE_RULE_EDITS) body = body.split(oldText).join(newText);
       if (body !== p.body) await tx`update site_pages set body = ${body}, updated_at = now(), updated_by = 'Website update' where slug = 'rulebook'`;
     }
   }

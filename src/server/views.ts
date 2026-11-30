@@ -1,6 +1,6 @@
 import "server-only";
 import { D, Dec, ZERO } from "@/lib/engine/decimal";
-import { circuitBand, closePhase, deskAccepts, fairnessCheck, lotPrice, portfolioValue, rankTeams } from "@/lib/engine/engine";
+import { circuitBand, closePhase, deskAccepts, fairnessCheck, lotPrice, portfolioValue, rankWithTieRule } from "@/lib/engine/engine";
 import { DESK_NAMES, DeskCode, Positions } from "@/lib/engine/types";
 import { sql, Db } from "./db";
 import {
@@ -191,6 +191,15 @@ export async function leaderboard(db: Db, livePrices: Record<number, Dec>) {
       select buyer_id as team from trades where status = 'executed' union all select seller_id from trades where status = 'executed') x
     group by team`;
   const n = new Map(counts.map((c) => [c.team, c.n]));
+  // tie rule: value after the previous phase, then the earlier last registered trade in the current phase
+  const ph = Math.min(3, Math.max(1, Number(settings.currentPhase) || 1));
+  const lastRows = await db`
+    select team, (extract(epoch from max(created_at)) * 1000000)::bigint as last from (
+      select buyer_id as team, created_at from trades where status = 'executed' and phase = ${ph}
+      union all select seller_id, created_at from trades where status = 'executed' and phase = ${ph}) x
+    group by team`;
+  const lastTrade = new Map(lastRows.map((r) => [r.team as number, Number(r.last)]));
+  const tieOrder = settings.tieOrder;
   const rows = teams.map((t) => {
     const p = pos.get(t.id) ?? { cash: ZERO, lots: {} };
     const live = portfolioValue(p, assets, livePrices);
@@ -201,25 +210,30 @@ export async function leaderboard(db: Db, livePrices: Record<number, Dec>) {
       const e = end.get(t.id);
       return e && prices ? portfolioValue(e, assets, prices).value : null;
     };
+    const after1 = open2 ? after(end1, open2) : null;
+    const after2 = open3 ? after(end2, open3) : null;
     return {
       teamId: t.id as number,
       name: t.name as string,
       portfolioNo: (t.portfolio_no ?? 999) as number,
       active: t.active as boolean,
+      prevValue: ph === 1 ? startValue : ph === 2 ? after1 : after2,
+      lastTradeAt: lastTrade.get(t.id) ?? null,
       value: live.value,
       cash: live.cash,
       holdings: live.holdings,
       startValue,
-      after1: open2 ? after(end1, open2) : null,
-      after2: open3 ? after(end2, open3) : null,
+      after1,
+      after2,
       final: finished ? after(end3, livePrices) : null,
       trades: n.get(t.id) ?? 0,
     };
   });
   // only teams still in the competition are ranked; removed teams follow, without a rank
-  const ranked = [...rankTeams(rows.filter((r) => r.active)), ...rows.filter((r) => !r.active).map((r) => ({ ...r, rank: 0 }))];
+  const ranked = [...rankWithTieRule(rows.filter((r) => r.active), tieOrder), ...rows.filter((r) => !r.active).map((r) => ({ ...r, rank: 0, tied: false }))];
   return ranked.map((r) => ({
     rank: r.rank,
+    tied: r.tied,
     teamId: r.teamId,
     name: r.name,
     portfolioNo: r.portfolioNo === 999 ? null : r.portfolioNo,
@@ -256,7 +270,7 @@ function publicBoard(rows: LbRow[]) {
   return rows.filter((r) => r.active).map(publicRow);
 }
 function publicRow(r: LbRow) {
-  return { rank: r.rank, name: r.name, value: r.value, profit: r.profit, change: r.change };
+  return { rank: r.rank, tied: r.tied, name: r.name, value: r.value, profit: r.profit, change: r.change };
 }
 
 /* ---------------- team dashboard ---------------- */
@@ -486,7 +500,8 @@ export async function teamView(teamId: number) {
 
   const news = await publishedNews();
   const lb = settings.leaderboardVisible || snap.finished ? await leaderboard(sql, snap.livePrices) : null;
-  const myRank = lb?.find((r) => r.teamId === teamId)?.rank || null;
+  const myRow = lb?.find((r) => r.teamId === teamId);
+  const myRank = myRow?.rank || null;
   return {
     version: settings.version,
     eventName: settings.eventName,
@@ -504,6 +519,7 @@ export async function teamView(teamId: number) {
       profit: live.value.sub(startValue).toFixed(2),
       change: startValue.isZero() ? "0" : live.value.div(startValue).sub(1).toFixed(8),
       rank: myRank,
+      rankTied: !!myRow?.tied,
       teams: lb ? lb.filter((r) => r.active).length : null,
     },
     holdings,
@@ -621,6 +637,7 @@ export async function adminCore() {
       tradingLocked: settings.tradingLocked,
       leaderboardVisible: settings.leaderboardVisible,
       tickerShowsTeams: settings.tickerShowsTeams,
+      tieOrder: settings.tieOrder,
     },
     phase,
     phases: phases.map((p) => ({ no: p.no, status: p.status, newsReleasedAt: p.news_released_at, tradingStartedAt: p.trading_started_at, closedAt: p.closed_at, completedAt: p.completed_at })),

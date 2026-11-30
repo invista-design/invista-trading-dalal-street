@@ -21,6 +21,7 @@ export interface Settings {
   tradingLocked: boolean;
   leaderboardVisible: boolean;
   tickerShowsTeams: boolean;
+  tieOrder: number[];
   version: number;
 }
 
@@ -44,6 +45,7 @@ export async function loadSettings(db: Db): Promise<Settings> {
     tradingLocked: s.trading_locked,
     leaderboardVisible: s.leaderboard_visible,
     tickerShowsTeams: s.ticker_shows_teams,
+    tieOrder: Array.isArray(s.tie_order) ? s.tie_order.map(Number) : [],
     version: Number(s.version),
   };
 }

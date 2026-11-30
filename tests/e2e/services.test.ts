@@ -14,7 +14,7 @@ import { teamLogin, staffLogin, resolveSession } from "@/server/auth";
 import * as C from "@/server/control";
 import { submitTrade, correctPrice, previewTrade, SlipInput } from "@/server/trading";
 import { boardView, teamView, brokerView, adminCore, leaderboard, marketSnapshot, rulebookView } from "@/server/views";
-import { RULEBOOK_BODY } from "@/data/rulebook";
+import { RULEBOOK_BODY, TIE_RULE_EDITS } from "@/data/rulebook";
 import { PROFILES } from "@/data/profiles";
 import { replayPhase } from "@/server/market";
 import { D, r2 } from "@/lib/engine/decimal";
@@ -133,6 +133,25 @@ describe("rulebook rule on 3 trades per phase", () => {
       await tx`update app_settings set content_version = 1`;
       await upgradeContent(tx); // put the pack news back for the rest of the run
     });
+  });
+});
+
+describe("rulebook tie rule", () => {
+  it("is in the rulebook and replaces the old tie sentence once, even during the competition, keeping other edits", async () => {
+    const body = (await rulebookView()).body;
+    expect(body).toContain("The team with the higher portfolio value after the previous phase ranks higher");
+    expect(body).not.toContain("the team with the lower portfolio number ranks higher");
+    const [[oldText, newText]] = TIE_RULE_EDITS;
+    const old = RULEBOOK_BODY.replace(newText, oldText) + "\n\nOrganiser note.";
+    await sql.begin(async (tx) => {
+      await tx`update site_pages set body = ${old} where slug = 'rulebook'`;
+      await tx`update app_settings set content_version = 5, competition_status = 'live'`;
+      expect(await upgradeContent(tx)).toBe(true);
+      expect(await upgradeContent(tx)).toBe(false);
+      await tx`update app_settings set competition_status = 'setup'`;
+    });
+    expect((await rulebookView()).body).toBe(RULEBOOK_BODY + "\n\nOrganiser note.");
+    await sql`update site_pages set body = ${RULEBOOK_BODY} where slug = 'rulebook'`;
   });
 });
 
@@ -394,6 +413,34 @@ describe("phase 3 and the final ranking", () => {
     expect(lb.every((r) => r.final === r.value)).toBe(true);
   });
 
+  it("breaks a tie in value by the value after Phase 2, and records the organisers' decision on a tie the rule cannot break", async () => {
+    const snap = await marketSnapshot();
+    await sql
+      .begin(async (tx) => {
+        const lb0 = await leaderboard(tx, snap.livePrices);
+        const [a, b] = [lb0[2], lb0[5]];
+        // give team b exactly team a's value now
+        await tx`update teams set cash = cash + ${D(a.value).sub(b.value).toFixed(2)} where id = ${b.teamId}`;
+        const lb = await leaderboard(tx, snap.livePrices);
+        const ra = lb.find((r) => r.teamId === a.teamId)!, rb = lb.find((r) => r.teamId === b.teamId)!;
+        expect(ra.value).toBe(rb.value);
+        const higher = D(ra.after2!).gt(rb.after2!) ? ra : rb;
+        const lower = higher === ra ? rb : ra;
+        expect(D(ra.after2!).eq(rb.after2!)).toBe(false);
+        expect(higher.rank).toBe(lower.rank - 1);
+        expect(ra.tied || rb.tied).toBe(false);
+        throw new Error("roll back");
+      })
+      .catch((e) => expect(String(e)).toContain("roll back"));
+    await C.setTieOrder(org, [T(3), T(5)]);
+    expect((await adminCore()).settings.tieOrder).toEqual([T(3), T(5)]);
+    await C.setTieOrder(org, [T(7), T(3)]);
+    expect((await adminCore()).settings.tieOrder).toEqual([T(5), T(7), T(3)]);
+    await expect(C.setTieOrder(org, [T(3)])).rejects.toThrow("at least 2");
+    await C.setTieOrder(org, []);
+    expect((await adminCore()).settings.tieOrder).toEqual([]);
+  });
+
   it("shows each team how every phase changed its portfolio, adding up to the final value", async () => {
     const snap = await marketSnapshot();
     const lb = await leaderboard(sql, snap.livePrices);
@@ -464,7 +511,7 @@ describe("phase 3 and the final ranking", () => {
       expect(v).not.toMatch(/news_effect|newsEffect|real_event|loginCode|login_code/);
     }
     const tv = await teamView(T(1));
-    expect(Object.keys(tv.leaderboard?.[0] ?? {})).toEqual(["rank", "name", "value", "profit", "change"]);
+    expect(Object.keys(tv.leaderboard?.[0] ?? {})).toEqual(["rank", "tied", "name", "value", "profit", "change"]);
     expect(tv.history.every((h) => h.counterparty !== null)).toBe(true);
   });
 
@@ -569,7 +616,9 @@ describe("reset after a practice run", () => {
     const board = await boardView();
     expect(board.leaderboard!.some((x) => x.name === "Late Joiners")).toBe(false);
     expect(board.leaderboard!.length).toBe(15);
-    expect(board.leaderboard!.map((x) => x.rank)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
+    // every card is worth exactly the same and most teams have not traded yet, so under the tie rule all 15 share rank 1
+    expect(board.leaderboard!.map((x) => x.rank)).toEqual(Array.from({ length: 15 }, () => 1));
+    expect(board.leaderboard!.every((x) => x.tied)).toBe(true);
     const lb = await leaderboard(sql, (await marketSnapshot()).livePrices);
     expect(lb.find((x) => x.name === "Late Joiners")!.rank).toBe(0);
     expect((await teamView(T(2))).history.some((h) => h.counterparty === "Late Joiners")).toBe(true);

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { formatDateTime, formatNum, formatPct } from "@/lib/format";
 import { Btn, Change, MarketTable, Money, Notice, PHASE_STATUS, Panel, Pill, cx } from "@/components/ui";
 import { useAdmin } from "./common";
-import type { AdminCore } from "./types";
+import type { AdminCore, LeaderRow } from "./types";
 
 export default function ControlTab({ d }: { d: AdminCore }) {
   const { act, confirm } = useAdmin();
@@ -383,6 +383,7 @@ function Leaderboard({ d }: { d: AdminCore }) {
         </>
       }
     >
+      <TieDecisions d={d} />
       <div className="overflow-x-auto">
         <table className="grid-t">
           <thead>
@@ -403,7 +404,9 @@ function Leaderboard({ d }: { d: AdminCore }) {
           <tbody>
             {d.leaderboard.map((r) => (
               <tr key={r.teamId} className={!r.active ? "text-muted" : ""}>
-                <td className="num font-semibold">{r.rank || "-"}</td>
+                <td className="num font-semibold">
+                  {r.rank || "-"} {r.tied && <Pill tone="warn">Tied</Pill>}
+                </td>
                 <td>
                   {r.name} {!r.active && <Pill>Removed</Pill>}
                 </td>
@@ -437,8 +440,71 @@ function Leaderboard({ d }: { d: AdminCore }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-muted">Value = cash + lots × price per lot at the last traded prices. After Phase 1 is valued at the Phase 2 opening prices, as in the model. Ties go to the lower portfolio number.</p>
+      <p className="mt-2 text-xs text-muted">Value = cash + lots × price per lot at the last traded prices. After Phase 1 is valued at the Phase 2 opening prices, as in the model. Tie rule: equal values are ordered by the value after the previous phase, then by the earlier last registered trade in the current phase. Teams still level, or with no trade in the current phase, stay tied until you decide the order.</p>
     </Panel>
+  );
+}
+
+/** Ties the rule cannot settle: the organisers decide the order here. */
+function TieDecisions({ d }: { d: AdminCore }) {
+  const { act } = useAdmin();
+  const groups: LeaderRow[][] = [];
+  for (const r of d.leaderboard) {
+    if (!r.tied || !r.active) continue;
+    const g = groups.find((x) => x[0].rank === r.rank);
+    if (g) g.push(r);
+    else groups.push([r]);
+  }
+  const recorded = d.settings.tieOrder.length > 0;
+  if (!groups.length && !recorded) return null;
+  return (
+    <div className="mb-4 space-y-3">
+      {groups.map((g) => (
+        <TieGroup key={g.map((r) => r.teamId).join("-")} group={g} onSave={(ids) => act("setTieOrder", { teamIds: ids })} />
+      ))}
+      {recorded && (
+        <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
+          Your recorded tie decisions are in use on the leaderboard.
+          <Btn kind="ghost" onClick={() => act("setTieOrder", { teamIds: [] })}>
+            Clear recorded tie decisions
+          </Btn>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function TieGroup({ group, onSave }: { group: LeaderRow[]; onSave: (ids: number[]) => void }) {
+  const [order, setOrder] = useState(group.map((r) => r.teamId));
+  const name = (id: number) => group.find((r) => r.teamId === id)?.name ?? "";
+  const move = (i: number) => setOrder((o) => { const n = [...o]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; return n; });
+  return (
+    <Notice tone="warn">
+      <div className="font-semibold">
+        Tie at rank {group[0].rank}: {group.map((r) => r.name).join(", ")}
+      </div>
+      <p className="mt-1">
+        The tie rule cannot separate these teams: same value, same value after the previous phase, and either the same time of last trade or no registered trade in the current phase. The rulebook says the organisers decide. Put the teams in order and save.
+      </p>
+      <ol className="mt-2 space-y-1">
+        {order.map((id, i) => (
+          <li key={id} className="flex items-center gap-3">
+            <span className="num w-6 text-right">{group[0].rank + i}</span>
+            <span className="min-w-40">{name(id)}</span>
+            {i > 0 && (
+              <Btn kind="ghost" onClick={() => move(i)}>
+                Move up
+              </Btn>
+            )}
+          </li>
+        ))}
+      </ol>
+      <div className="mt-2">
+        <Btn kind="primary" onClick={() => onSave(order)}>
+          Save this order
+        </Btn>
+      </div>
+    </Notice>
   );
 }
 

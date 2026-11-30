@@ -51,6 +51,7 @@ export async function buildWorkbook(): Promise<Buffer> {
       { header: "Cash", key: "cash", width: 16, fmt: INR },
       { header: "Holdings", key: "holdings", width: 16, fmt: INR },
       { header: "Valid trades", key: "trades", width: 10 },
+      { header: "Tied (organisers decide)", key: "tied", width: 12 },
       { header: "In the competition", key: "active", width: 12 },
     ],
     lb.map((r) => ({
@@ -65,6 +66,7 @@ export async function buildWorkbook(): Promise<Buffer> {
       cash: num(r.cash),
       holdings: num(r.holdings),
       active: r.active ? "Yes" : "No",
+      tied: r.tied ? "Yes" : "",
     })),
   );
 

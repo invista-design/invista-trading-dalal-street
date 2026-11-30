@@ -389,7 +389,7 @@ export function portfolioValue(pos: Position, assets: AssetDef[], pricePerQuote:
   return { cash: pos.cash, holdings, value: pos.cash.add(holdings) };
 }
 
-/** Leaderboard!X8: rank by value rounded to 2 decimals, a tie goes to the lower portfolio number */
+/** Leaderboard!X8 of the workbook: rank by value rounded to 2 decimals, a tie goes to the lower portfolio number. Kept for the workbook test; the website ranks with rankWithTieRule. */
 export function rankTeams<T extends { portfolioNo: number; value: Dec }>(rows: T[]): (T & { rank: number })[] {
   return [...rows]
     .sort((x, y) => {
@@ -397,6 +397,64 @@ export function rankTeams<T extends { portfolioNo: number; value: Dec }>(rows: T
       return c !== 0 ? c : x.portfolioNo - y.portfolioNo;
     })
     .map((r, i) => ({ ...r, rank: i + 1 }));
+}
+
+/**
+ * Round 2 tie rule. Teams are ranked by value. Teams with exactly the same value (to the paisa) are ordered by:
+ * 1. the higher value after the previous phase (prevValue);
+ * 2. if still equal, the earlier last registered trade in the current phase (lastTradeAt, in milliseconds);
+ * 3. if still equal, or if any team in the group made no trade in the current phase, the organisers decide:
+ *    their recorded order (tieOrder, team ids, first ranks highest) is used when it covers the whole group,
+ *    otherwise the group shares 1 rank and is marked tied.
+ * Ranks are shared in the usual way (1, 1, 3).
+ */
+export function rankWithTieRule<T extends { teamId: number; portfolioNo: number; value: Dec; prevValue: Dec | null; lastTradeAt: number | null }>(
+  rows: T[],
+  tieOrder: number[] = [],
+): (T & { rank: number; tied: boolean })[] {
+  const pv = (r: T) => (r.prevValue === null ? null : r2(r.prevValue));
+  const sorted = [...rows].sort((x, y) => {
+    const c = r2(y.value).cmp(r2(x.value));
+    if (c !== 0) return c;
+    const a = pv(x), b = pv(y);
+    if (a !== null && b !== null && !a.eq(b)) return b.cmp(a);
+    if (a === null && b !== null) return 1;
+    if (a !== null && b === null) return -1;
+    return x.portfolioNo - y.portfolioNo;
+  });
+  // groups with the same value and the same previous-phase value
+  const out: (T & { rank: number; tied: boolean })[] = [];
+  let i = 0;
+  while (i < sorted.length) {
+    let j = i + 1;
+    const same = (a: T, b: T) => r2(a.value).eq(r2(b.value)) && ((pv(a) === null && pv(b) === null) || (pv(a) !== null && pv(b) !== null && pv(a)!.eq(pv(b)!)));
+    while (j < sorted.length && same(sorted[i], sorted[j])) j++;
+    const group = sorted.slice(i, j);
+    const start = i + 1;
+    // the organisers' recorded order settles a group that the rule cannot; without it the group shares 1 rank
+    const settle = (g: T[], first: number) => {
+      if (g.length === 1) return void out.push({ ...g[0], rank: first, tied: false });
+      if (g.every((x) => tieOrder.includes(x.teamId))) {
+        [...g].sort((a, b) => tieOrder.indexOf(a.teamId) - tieOrder.indexOf(b.teamId)).forEach((x, k) => out.push({ ...x, rank: first + k, tied: false }));
+      } else {
+        g.forEach((x) => out.push({ ...x, rank: first, tied: true }));
+      }
+    };
+    if (group.length === 1 || group.some((g) => g.lastTradeAt === null)) {
+      settle(group, start);
+    } else {
+      group.sort((a, b) => a.lastTradeAt! - b.lastTradeAt! || a.portfolioNo - b.portfolioNo);
+      let k = 0;
+      while (k < group.length) {
+        let m = k + 1;
+        while (m < group.length && group[m].lastTradeAt === group[k].lastTradeAt) m++;
+        settle(group.slice(k, m), start + k);
+        k = m;
+      }
+    }
+    i = j;
+  }
+  return out;
 }
 
 /* ------------------------------------------------------------------ */

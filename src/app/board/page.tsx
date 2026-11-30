@@ -16,7 +16,7 @@ interface BoardData {
   swan: SwanInfo | null;
   assets: (MarketRow & { desk: string })[];
   ticker: (TickerItem & { ticket: string; at: string })[];
-  leaderboard: { rank: number; name: string; value: string; profit: string; change: string }[] | null;
+  leaderboard: { rank: number; tied?: boolean; name: string; value: string; profit: string; change: string }[] | null;
 }
 
 function SwanTakeover({ swan }: { swan: SwanInfo | null }) {
@@ -186,10 +186,17 @@ export default function Board() {
         {lb && (
           <aside className="rounded-xl border border-gold/50 bg-navy p-5">
             <h2 className="font-display text-3xl text-gold-soft">{finished ? "Final ranking" : "Leaderboard"}</h2>
-            {finished && lb[0] && (
+            {finished && lb[0] && !lb[0].tied && (
               <div className="mt-3 rounded-lg bg-gold/15 p-4">
                 <div className="text-sm text-muted">Winner</div>
                 <div className="font-display text-4xl text-gold-soft">{lb[0].name}</div>
+                <div className="num mt-1 text-xl">{formatINR(lb[0].value)}</div>
+              </div>
+            )}
+            {finished && lb[0]?.tied && (
+              <div className="mt-3 rounded-lg bg-gold/15 p-4">
+                <div className="text-sm text-muted">Tie for 1st place: the organisers decide</div>
+                <div className="font-display text-3xl text-gold-soft">{lb.filter((r) => r.rank === 1).map((r) => r.name).join(" and ")}</div>
                 <div className="num mt-1 text-xl">{formatINR(lb[0].value)}</div>
               </div>
             )}
@@ -197,7 +204,10 @@ export default function Board() {
               {lb.map((r) => (
                 <li key={r.name} className="flex items-baseline gap-3 text-lg">
                   <span className="num w-7 text-right text-muted">{r.rank}</span>
-                  <span className="truncate">{r.name}</span>
+                  <span className="truncate">
+                    {r.name}
+                    {r.tied && <span className="ml-2 text-sm text-warn">tied</span>}
+                  </span>
                   <span className="num ml-auto">{formatINR(r.value, 0)}</span>
                   <span className="w-20 text-right text-base">
                     <Change value={r.change} />

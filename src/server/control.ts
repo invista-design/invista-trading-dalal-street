@@ -124,7 +124,7 @@ export function resetCompetition(actor: Actor | null, confirmText: string, opts:
     await tx`update black_swans set status = 'not_fired', armed_at = null, fired_at = null, fired_by = null, cutoff_a = null, cutoff_b = null, cutoff_c = null, fire_seq = null`;
     await tx`update news_items set status = 'draft', published_at = null where status in ('published', 'scheduled')`;
     await tx`update news_documents set published = false`;
-    await tx`update app_settings set competition_status = 'setup', current_phase = 1, trading_locked = false where id = 1`;
+    await tx`update app_settings set competition_status = 'setup', current_phase = 1, trading_locked = false, tie_order = '[]'::jsonb where id = 1`;
     await tx`update assets set start_total_lots = null`;
     // a clean start for every team: signed out, no login locks, no failed attempts on record
     await tx`delete from sessions where team_id is not null`;
@@ -830,6 +830,31 @@ const cleanLines = (v: unknown) =>
   (Array.isArray(v) ? v : String(v ?? "").split("\n"))
     .map((x) => String(x).trim())
     .filter(Boolean);
+
+/**
+ * Records the organisers' decision on a tie the rule cannot settle: the given teams rank in this order. Earlier
+ * decisions for other teams are kept. An empty list clears every recorded decision.
+ */
+export function setTieOrder(actor: Actor | null, teamIds: unknown) {
+  return act(actor, "settings", async (tx, a) => {
+    const ids = (Array.isArray(teamIds) ? teamIds : []).map(Number);
+    if (ids.some((x) => !Number.isInteger(x) || x <= 0) || new Set(ids).size !== ids.length) throw new UserError("Choose each tied team once");
+    const [s] = await tx`select tie_order from app_settings where id = 1`;
+    const before = (Array.isArray(s?.tie_order) ? s.tie_order : []).map(Number) as number[];
+    let next: number[] = [];
+    let names: string[] = [];
+    if (ids.length) {
+      if (ids.length < 2) throw new UserError("A tie needs at least 2 teams");
+      const rows = await tx`select id, name from teams where id in ${tx(ids)}`;
+      if (rows.length !== ids.length) throw new UserError("A team in this tie is not in the competition");
+      names = ids.map((id) => rows.find((r) => r.id === id)!.name as string);
+      next = [...before.filter((x) => !ids.includes(x)), ...ids];
+    }
+    await tx`update app_settings set tie_order = ${tx.json(next)} where id = 1`;
+    await audit(tx, a, ids.length ? "ranking.tie_decided" : "ranking.tie_cleared", "settings", null, { tieOrder: before }, { tieOrder: next, order: names });
+    return { ok: true, message: ids.length ? `Tie decided: ${names.join(", then ")}` : "Recorded tie decisions cleared" };
+  });
+}
 
 export function saveRulebook(actor: Actor | null, title: string, body: string) {
   return act(actor, "content", async (tx, a) => {

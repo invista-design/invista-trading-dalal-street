@@ -136,7 +136,10 @@ Slips are also refused while trading is closed or paused. If the same trade betw
 - Portfolio value = cash + the lots of every asset × the price of 1 lot at the last traded price.
 - The organisers decide when the leaderboard is shown to teams and on the market board.
 - The final ranking uses portfolio values at the final prices published after Phase 3. The winner is announced on the market board.
-- If 2 teams have exactly the same portfolio value, the team with the lower portfolio number ranks higher.
+- If 2 or more teams have exactly the same portfolio value, the tie is broken in this order:
+- **Step 1.** The team with the higher portfolio value after the previous phase ranks higher. For the final ranking, this is the value after Phase 2, at the Phase 3 opening prices.
+- **Step 2.** If they are still equal, the team whose last registered trade in the current phase was registered earlier ranks higher. For the final ranking, this is Phase 3.
+- **Step 3.** If they are still equal, or if any of them made no registered trade in that phase, the organisers decide the order. Until they do, the website shows those teams as tied.
 - Any query about a trade, a price or a result must be raised at the organisers' desk within 10 minutes of the leaderboard being displayed.
 
 # 11. Fair play
@@ -196,5 +199,17 @@ export const SHARED_DESK_EDITS: [string, string][] = [
   [
     "- The slip was taken to the wrong desk.",
     "- The slip was taken to the wrong desk: a stock to the Commodity Desk or a commodity to an equity desk."
+  ]
+];
+
+
+/** Changes made to the rulebook when the tie rule changed (content version 6). */
+export const TIE_RULE_EDITS: [string, string][] = [
+  [
+    "- If 2 teams have exactly the same portfolio value, the team with the lower portfolio number ranks higher.",
+    `- If 2 or more teams have exactly the same portfolio value, the tie is broken in this order:
+- **Step 1.** The team with the higher portfolio value after the previous phase ranks higher. For the final ranking, this is the value after Phase 2, at the Phase 3 opening prices.
+- **Step 2.** If they are still equal, the team whose last registered trade in the current phase was registered earlier ranks higher. For the final ranking, this is Phase 3.
+- **Step 3.** If they are still equal, or if any of them made no registered trade in that phase, the organisers decide the order. Until they do, the website shows those teams as tied.`
   ]
 ];

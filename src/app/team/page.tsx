@@ -31,7 +31,7 @@ interface TeamData {
   team: { id: number; name: string; portfolioNo: number | null };
   phase: { no: number; status: string; secondsLeft: number | null };
   swan: SwanInfo | null;
-  overview: { startValue: string; value: string; cash: string; holdings: string; profit: string; change: string; rank: number | null; teams: number | null };
+  overview: { startValue: string; value: string; cash: string; holdings: string; profit: string; change: string; rank: number | null; rankTied?: boolean; teams: number | null };
   holdings: {
     assetId: number;
     name: string;
@@ -68,7 +68,7 @@ interface TeamData {
     note: string;
   }[];
   news: { phase: number; intro: string; items: { id: number; number: number; headline: string; body: string; publishedAt: string }[]; documents: { id: number; filename: string }[] }[];
-  leaderboard: { rank: number; name: string; value: string; profit: string; change: string }[] | null;
+  leaderboard: { rank: number; tied?: boolean; name: string; value: string; profit: string; change: string }[] | null;
 }
 
 interface PhaseResult {
@@ -432,7 +432,7 @@ export default function TeamPage() {
             <Stat label="Cash available" value={formatINR(o.cash)} />
             <Stat label="Holdings value" value={formatINR(o.holdings)} />
             <Stat label="Starting value" value={formatINR(o.startValue)} />
-            <Stat label="Rank" value={o.rank ? `${o.rank} of ${o.teams}` : "Hidden"} sub={o.rank ? (finished ? "Final" : "Live") : "Shown when the organisers publish it"} />
+            <Stat label="Rank" value={o.rank ? `${o.rank} of ${o.teams}` : "Hidden"} sub={o.rank ? (o.rankTied ? "Tied: the organisers decide" : finished ? "Final" : "Live") : "Shown when the organisers publish it"} />
           </div>
         </Panel>
 
@@ -631,7 +631,9 @@ export default function TeamPage() {
               <tbody>
                 {data.leaderboard.map((r) => (
                   <tr key={r.name} className={r.name === data.team.name ? "bg-gold/10" : ""}>
-                    <td className="num font-semibold">{r.rank}</td>
+                    <td className="num font-semibold">
+                      {r.rank} {r.tied && <Pill tone="warn">Tied</Pill>}
+                    </td>
                     <td>{r.name}</td>
                     <td className="r">
                       <Money value={r.value} />

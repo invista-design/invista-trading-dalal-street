@@ -291,6 +291,8 @@ alter table assets add column if not exists start_total_lots int;
 alter table app_settings add column if not exists content_version int not null default 1;
 -- Equity Desks A and B both register all 6 stocks (the commodity desk keeps the 4 commodities)
 alter table app_settings add column if not exists equity_desks_shared boolean not null default true;
+-- tie rule: the order the organisers recorded for teams the rule cannot separate (team ids, first ranks highest)
+alter table app_settings add column if not exists tie_order jsonb not null default '[]'::jsonb;
 
 -- Pages the organiser writes on the website (the participant rulebook)
 create table if not exists site_pages (

@@ -2,6 +2,7 @@ import type { MarketRow, SwanInfo } from "@/components/ui";
 
 export interface LeaderRow {
   rank: number;
+  tied: boolean;
   teamId: number;
   name: string;
   portfolioNo: number | null;
@@ -36,6 +37,7 @@ export interface AdminCore {
     tradingLocked: boolean;
     leaderboardVisible: boolean;
     tickerShowsTeams: boolean;
+    tieOrder: number[];
   };
   phase: { no: number; status: string; secondsLeft: number | null };
   phases: { no: number; status: string; newsReleasedAt: string | null; tradingStartedAt: string | null; closedAt: string | null; completedAt: string | null }[];
